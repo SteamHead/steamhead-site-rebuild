@@ -406,15 +406,15 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"tai", net:"2026-11-29T03:50:00Z", p:"time", veh:"Long March 6C", who:"China Aerospace Science and Technology Corporation",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
-  {site:"vsfb", net:"2026-11-29T04:39:03Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-380", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"A classified mission for the United States Space Force."},
-  {site:"ccsfs", net:"2026-11-29T15:47:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"tai", net:"2026-11-29T03:53:00Z", p:"time", veh:"Long March 6C", who:"China Aerospace Science and Technology Corporation",
+   mission:"4 satellites", orbit:"Sun-Synchronous Orbit", status:"Launch Successful",
+   brief:"Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites."},
+  {site:"ccsfs", net:"2026-11-29T15:47:23Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Cygnus CRS-2 NG-25", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."},
+  {site:"vsfb", net:"2026-11-30T02:26:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-380", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A classified mission for the United States Space Force."},
   {site:"x3", net:"2026-12-01T01:45:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 28 Nov 2026';
+    : '<b>Snapshot</b> · 29 Nov 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
