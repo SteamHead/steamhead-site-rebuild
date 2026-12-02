@@ -15,12 +15,15 @@ What it changes, and nothing else (the copy is fact-checked and final):
     dropped in from uploads/: new photographs of people need James's
     clearance (CLAUDE.md, "Post header images"). Slots with no cleared image
     stay as empty frames showing their caption.
+  * A few agreed copy corrections (CORRECTIONS) are applied, and slots the
+    source leaves empty get the photos listed in EXTRA_PHOTOS.
   * Hex colours become tokens from src/styles/global.css (CLAUDE.md rule 6).
   * [S##] source marks become links to /field-record-sources/#sNN.
   * Absolute steamhead.space links become root-relative.
   * Headline divs become <h2>s so the page has a document outline.
   * The <x-import> map becomes a marker the page swaps for a build-time SVG.
 """
+import html
 import json
 import os
 import re
@@ -79,6 +82,26 @@ PORTRAITS = {
 # The handoff's "Crew Placeholder" is the site's existing no-photo image.
 PLACEHOLDER = '/images/2024/01/hr-nologo-1015396-scaled.jpg'
 
+# Photos the handoff's source file leaves empty but its standalone bundle
+# fills, added to public/images/field-record/ from that bundle. slot -> (src,
+# alt). American Icons 2026 (Ulloa Elementary BSU, published by MakeFashion
+# Edu on Instagram): added 2026-12-02 on staff confirmation that media
+# releases cover every student pictured.
+EXTRA_PHOTOS = {
+    'bk-icons-1': ('/images/field-record/american-icons-gavel.webp',
+                   'A student in a black robe trimmed with blue lights, holding a gavel'),
+    'bk-icons-2': ('/images/field-record/american-icons-runway.webp',
+                   'Three students in their American Icons outfits, with light-up trims'),
+}
+
+# Copy corrections agreed after the handoff, applied to the source verbatim
+# (each must match exactly once). (old, new, why)
+CORRECTIONS = [
+    (' · <a href="https://steamhead.space/nsmf/">steamhead.space/nsmf</a>', '',
+     'S25: /nsmf/ does not exist on the new site; listed as information only '
+     'until there is a page to link (decided 2026-12-02)'),
+]
+
 
 def person_image(slug):
     text = open(os.path.join(PEOPLE, slug + '.md'), encoding='utf-8').read()
@@ -112,6 +135,10 @@ def image_slot(m):
     src = slot_src(sid, a.get('src', ''))
     style = a.get('style', '')
     cap = a.get('placeholder', '')  # already HTML-escaped in the source
+    alt = cap
+    if sid in EXTRA_PHOTOS and not src:
+        src, alt = EXTRA_PHOTOS[sid]
+        alt = html.escape(alt)
     style_attr = f' style="{style}"' if style else ''
     if not src:
         return (f'<div class="fr-slot fr-slot-empty" data-slot="{sid}"{style_attr}>'
@@ -120,7 +147,7 @@ def image_slot(m):
     credit = a.get('credit', '').strip()
     credit_html = f'<span class="fr-credit">{credit}</span>' if credit else ''
     return (f'<div class="fr-slot{fit}" data-slot="{sid}"{style_attr}>'
-            f'<img src="{src}" alt="{cap}" loading="lazy" decoding="async">'
+            f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async">'
             f'{credit_html}</div>')
 
 
@@ -138,6 +165,11 @@ def main(src_path):
     end = doc.index('<template id="__bundler_thumbnail">')
     end = doc.rindex('</div>', start, end)  # closes #bookroot
     book = doc[start:end]
+
+    for old, new, why in CORRECTIONS:
+        if book.count(old) != 1:
+            sys.exit(f'correction no longer matches exactly once: {why}')
+        book = book.replace(old, new)
 
     # Drop the editor's draft note ("Photo frames are drop slots...").
     book = re.sub(r'^\s*<div style="width: 1224px; display: flex; flex-direction: column; gap: 6px;">.*?</div>\s*</div>\s*',
