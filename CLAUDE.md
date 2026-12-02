@@ -207,6 +207,18 @@ drawing.
   `src/components/FieldRecordMap.astro`, drawn at build time. Portraits use
   the images on `src/content/people/`, not the handoff's own uploads; frames
   with no cleared photo show their caption. Prints as 17×11 in spreads.
+  Page shell, zoom-to-fit and print CSS: `src/layouts/FieldRecordLayout.astro`;
+  sources list: `src/components/FieldRecordSources.astro` (both shared).
+- **Field Record 2026** (`/field-record/2026/`, sources at
+  `/field-record/2026/sources/`): SH-DOC/002, the annual edition, in the same
+  page designs. No handoff exists, so the copy lives as data in
+  `tools/field-record/build_2026.py`, which GENERATES
+  `src/field-record/2026/book.html` and `sources.json` — edit the script and
+  re-run, never the output. Editorial rules (agreed 2026-12-02, in the
+  script's docstring): programme events only; only items with a firm source;
+  private Drive records cited as text, not linked; no student names; no
+  photos beyond those already cleared. Unverified items stay out, held as
+  unnamed "reserved" cards in the Field Addenda spread.
 
 ## Rules
 

@@ -1,0 +1,230 @@
+---
+/*
+  FieldRecordLayout.astro — the shell shared by every Field Record edition:
+  SH-DOC/001 (/field-record/) and the annual editions (/field-record/2026/).
+
+  The book itself is the default slot: fixed 612 x 792 px pages (8.5 x 11 in
+  at 72 px/in) in the design handoff's markup. On screen, a small script zooms
+  each spread down to fit narrow windows. Printed, each spread fills one
+  17 x 11 in landscape sheet (two letter pages side by side), so a print shop
+  can cut or impose it. The "intro" slot is the one-line strip above the book.
+*/
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+
+  <div class="fr-desk">
+    <p class="fr-intro"><slot name="intro" /></p>
+    <div class="fr-book" id="fr-book">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Zoom each sheet down to fit the window. Sheets are a fixed 612 or 1224 px
+  // wide; without this they would overflow sideways on anything narrower.
+  const book = document.getElementById('fr-book');
+  if (book) {
+    const sheets = [...book.querySelectorAll<HTMLElement>('.fr-sheet')];
+    const fit = () => {
+      const room = book.clientWidth;
+      for (const s of sheets) {
+        const w = parseFloat(s.style.width) || s.offsetWidth;
+        const z = Math.min(1, room / w);
+        if (z < 1) s.style.setProperty('zoom', String(z));
+        else s.style.removeProperty('zoom');
+      }
+    };
+    fit();
+    new ResizeObserver(fit).observe(book);
+  }
+</script>
+
+<style>
+  .fr-desk {
+    background: var(--fr-desk);
+    padding: 32px 16px 120px;
+  }
+
+  .fr-intro {
+    max-width: 1224px;
+    margin: 0 auto 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    color: var(--fr-muted);
+  }
+  .fr-intro :global(a) {
+    color: var(--fr-violet);
+  }
+
+  /* The handoff's #bookroot. Its pages were written against a bare browser
+     default, so undo the site's body type and element styles inside it. */
+  .fr-book {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    font-family: Montserrat, sans-serif;
+    font-size: 16px;
+    line-height: normal;
+    color: var(--color-black);
+    overflow-x: auto; /* fallback until the zoom script has run */
+  }
+
+  /* The cover and "How to read" pages: a pair of 612 px pages, 24 px apart.
+     They stack when the window is too narrow for both. */
+  .fr-book > :global(div:not(.fr-sheet)) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .fr-book :global(.fr-sheet) {
+    max-width: none;
+  }
+  .fr-book :global(img) {
+    border-radius: 0;
+  }
+
+  .fr-book :global(h1),
+  .fr-book :global(h2) {
+    margin: 0;
+    line-height: normal;
+  }
+
+  .fr-book :global(a) {
+    color: var(--fr-violet);
+    font-weight: inherit;
+    text-decoration: none;
+  }
+  .fr-book :global(a:hover),
+  .fr-book :global(a:focus-visible) {
+    color: var(--color-coral);
+    opacity: 1;
+  }
+  .fr-book :global(a.fr-src) {
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Photo frames (the handoff's <image-slot>): fill the box they are given. */
+  .fr-book :global(.fr-slot) {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.04);
+  }
+  .fr-book :global(.fr-slot img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .fr-book :global(.fr-contain img) {
+    object-fit: contain;
+  }
+  .fr-book :global(.fr-credit) {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    padding: 3px 7px;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--color-white);
+    font: 10px/1.2 system-ui, -apple-system, sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A frame with no cleared photo yet: show its caption, as the handoff's
+     empty drop slot does. */
+  .fr-book :global(.fr-slot-empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    outline: 1.5px dashed rgba(58, 58, 58, 0.35);
+    outline-offset: -8px;
+  }
+  .fr-book :global(.fr-slot-cap) {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--fr-muted);
+  }
+
+  @media print {
+    @page {
+      size: 17in 11in;
+      margin: 0;
+    }
+
+    :global(.skip-link),
+    :global(.site-header),
+    :global(.site-footer),
+    .fr-intro {
+      display: none !important;
+    }
+
+    .fr-desk {
+      background: none;
+      padding: 0;
+    }
+
+    .fr-book {
+      display: block;
+      overflow: visible;
+    }
+    .fr-book,
+    .fr-book :global(*) {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* One spread per sheet. The handoff draws at 72 px per inch; print CSS
+       has 96, so zoom by 4/3: 1224 × 792 px becomes exactly 17 × 11 in.
+       The cover pair prints side by side with no gap; the back cover, a
+       lone page, prints centred. */
+    .fr-book > :global(*) {
+      break-after: page;
+      break-inside: avoid;
+    }
+    .fr-book > :global(*:last-child) {
+      break-after: auto;
+    }
+    .fr-book > :global(div:not(.fr-sheet)) {
+      gap: 0 !important;
+      flex-wrap: nowrap;
+    }
+    .fr-book > :global(.fr-sheet) {
+      margin: 0 auto;
+    }
+    .fr-book :global(.fr-sheet) {
+      zoom: 1.3333 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>

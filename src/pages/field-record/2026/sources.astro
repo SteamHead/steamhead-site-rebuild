@@ -1,0 +1,32 @@
+---
+/*
+  /field-record/2026/sources/ — the Sources appendix of Field Record 2026
+  (SH-DOC/002). Every [S##] mark in the book links to its entry here.
+
+  Entries come from src/field-record/2026/sources.json, generated with the
+  book by tools/field-record/build_2026.py. Don't edit that file by hand.
+*/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FieldRecordSources from '../../../components/FieldRecordSources.astro';
+import sources from '../../../field-record/2026/sources.json';
+---
+
+<BaseLayout
+  title="Field Record 2026 — Sources"
+  description="Sources for Field Record 2026 (SH-DOC/002), the SteamHead network's annual record. Every claim in the book links to one of these entries."
+>
+  <section class="hero" aria-label="Field Record 2026 sources">
+    <div class="container hero__content">
+      <h1>Field Record 2026: Sources</h1>
+      <p class="hero__tagline">
+        The entries behind the <code>[S##]</code> marks in
+        <a href="/field-record/2026/">Field Record 2026</a> (SH-DOC/002).
+        Most are SteamHead's own working records — teaching journals, sign-up
+        sheets, event notes. Those are private, so they are cited here so a
+        claim can be checked, not linked.
+      </p>
+    </div>
+  </section>
+
+  <FieldRecordSources sources={sources} />
+</BaseLayout>
