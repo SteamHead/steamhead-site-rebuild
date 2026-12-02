@@ -8,14 +8,8 @@
   tools/field-record/convert.py. Don't edit that file by hand.
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FieldRecordSources from '../components/FieldRecordSources.astro';
 import sources from '../field-record/sources.json';
-
-const SITE = 'https://steamhead.space';
-
-// Links in the appendix are root-relative; list each one's full URL too, so a
-// printed copy of this page still works.
-const fullUrls = (html: string) =>
-  [...html.matchAll(/href="([^"]+)"/g)].map(m => (m[1].startsWith('/') ? SITE + m[1] : m[1]));
 ---
 
 <BaseLayout
@@ -34,52 +28,5 @@ const fullUrls = (html: string) =>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <ol class="fr-sources">
-        {sources.map(s => (
-          <li id={s.id.toLowerCase()}>
-            <span class="fr-sources__id">{s.id}</span>
-            <div>
-              <Fragment set:html={s.html} />
-              {fullUrls(s.html).map(u => (
-                <a class="fr-sources__url" href={u}>{u}</a>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+    <FieldRecordSources sources={sources} />
 </BaseLayout>
-
-<style>
-  .fr-sources {
-    list-style: none;
-    max-width: 68rem;
-  }
-  .fr-sources li {
-    display: flex;
-    gap: var(--space-sm);
-    align-items: baseline;
-    padding: 0.4rem 0.75rem;
-    scroll-margin-top: calc(var(--nav-height) + var(--space-sm));
-  }
-  .fr-sources li:nth-child(even) {
-    background: rgba(124, 77, 232, 0.045);
-  }
-  .fr-sources li:target {
-    outline: 2px solid var(--fr-violet);
-  }
-  .fr-sources__id {
-    flex: 0 0 3rem;
-    font-weight: 700;
-    color: var(--fr-violet);
-    font-variant-numeric: tabular-nums;
-  }
-  .fr-sources__url {
-    display: block;
-    font-size: var(--text-sm);
-    overflow-wrap: anywhere;
-  }
-</style>
