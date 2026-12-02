@@ -20,7 +20,11 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.3.2",
-    "marked": "^18.0.13"
+    "d3-force": "^3.0.1",
+    "d3-geo": "^3.1.2",
+    "marked": "^18.0.13",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "mdast-util-to-string": "^4.0.0",

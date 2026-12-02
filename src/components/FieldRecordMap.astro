@@ -1,0 +1,144 @@
+---
+/*
+  FieldRecordMap.astro — the Network Chart on /field-record/.
+
+  A port of the design handoff's network-map.js, drawn at build time instead
+  of in the browser: same pins, projection, framing and collision layout, but
+  it ships as plain SVG, so it needs no JavaScript or CDN and prints.
+  Hovering a pin shows its place label (CSS only; see the <style> below).
+
+  W and H are the size of the chart frame on the 1224 × 792 spread. If the
+  spread's layout changes, re-measure the frame and update them.
+*/
+import { geoEquirectangular, geoPath } from 'd3-geo';
+import { forceSimulation, forceX, forceY, forceCollide } from 'd3-force';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+
+const W = 1108;
+const H = 505;
+
+// [longitude, latitude, label]
+const TAUGHT: [number, number, string][] = [
+  [-122.42, 37.77, 'San Francisco / San Jose'],
+  [-110.97, 32.22, 'Tucson'],
+  [-116.03, 50.51, 'Invermere BC'],
+  [-114.07, 51.05, 'Calgary'],
+  [-46.63, -23.55, 'São Paulo'],
+  [14.44, 50.08, 'Prague'],
+  [11.26, 43.77, 'Florence'],
+  [106.85, -6.21, 'Jakarta'],
+  [113.26, 23.13, 'Guangzhou'],
+  [114.06, 22.54, 'Shenzhen'],
+  [114.17, 22.32, 'Hong Kong'],
+  [103.82, 1.35, 'Singapore'],
+  [139.65, 35.68, 'Tokyo'],
+  [90.43, 27.51, 'Bhutan'],
+  [80.77, 7.87, 'Sri Lanka'],
+];
+const TALKED: [number, number, string][] = [
+  [-9.14, 38.72, 'Lisbon'],
+  [-0.13, 51.51, 'London'],
+  [13.4, 52.52, 'Berlin'],
+  [12.37, 51.34, 'Leipzig'],
+  [126.98, 37.57, 'Seoul'],
+  [121.47, 31.23, 'Shanghai'],
+  [116.41, 39.9, 'Beijing'],
+];
+
+// Teardrop pin, tip at (0,0).
+const PIN = 'M0,0 C-3.4,-5.2 -7.2,-7.6 -7.2,-12.2 A7.2,7.2 0 0 1 7.2,-12.2 C7.2,-7.6 3.4,-5.2 0,0 Z';
+
+// Frame the pin extent arithmetically: fitExtent on a >180° ring degenerates
+// to the whole sphere.
+const pts = TAUGHT.concat(TALKED);
+const PAD = 8;
+const x0 = Math.min(...pts.map(d => d[0])) - PAD, x1 = Math.max(...pts.map(d => d[0])) + PAD;
+const y0 = Math.min(...pts.map(d => d[1])) - PAD, y1 = Math.max(...pts.map(d => d[1])) + PAD;
+const pxPerDeg = W / (x1 - x0);
+const halfLat = H / pxPerDeg / 2;
+const lat0 = Math.max(-90 + halfLat, Math.min(90 - halfLat, (y0 + y1) / 2));
+const projection = geoEquirectangular()
+  .scale((pxPerDeg * 180) / Math.PI)
+  .center([(x0 + x1) / 2, lat0])
+  .translate([W / 2, H / 2]);
+const path = geoPath(projection);
+const r = (n: number) => Math.round(n * 10) / 10;
+
+const countries = (feature(world as any, (world as any).objects.countries) as any).features;
+const land = countries.map((f: any) => path(f)).filter(Boolean) as string[];
+
+type Node = { d: [number, number, string]; filled: boolean; ax: number; ay: number; x: number; y: number };
+const nodes: Node[] = TALKED.map(d => ({ d, filled: false }))
+  .concat(TAUGHT.map(d => ({ d, filled: true })))
+  .map(n => {
+    const [ax, ay] = projection([n.d[0], n.d[1]])!;
+    return { ...n, ax, ay, x: ax, y: ay };
+  });
+forceSimulation(nodes as any)
+  .force('x', forceX((n: any) => n.ax).strength(0.45))
+  .force('y', forceY((n: any) => n.ay).strength(0.45))
+  .force('collide', forceCollide(11).strength(1))
+  .stop()
+  .tick(240);
+
+const moved = nodes.filter(n => Math.hypot(n.x - n.ax, n.y - n.ay) > 3);
+// Talked pins first, so taught pins draw on top (as in the handoff).
+const measure = (s: string) => s.length * 6.1 + 10;
+const label = `Network chart. Taught (classes or programs on the ground): ${TAUGHT.map(d => d[2]).join(', ')}. Talked (conference or event only): ${TALKED.map(d => d[2]).join(', ')}.`;
+
+// One rule per pin, so its label draws in the top layer when it is hovered.
+const hoverCss = nodes
+  .map((_, i) => `.fr-map:has(.fr-pin[data-i="${i}"]:hover) .fr-pin-lbl[data-i="${i}"]`)
+  .join(',\n') + ' { opacity: 1; }';
+---
+
+<svg class="fr-map" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+  <rect width={W} height={H} fill="var(--fr-paper)" />
+  <g fill="var(--fr-land)" stroke="rgba(58,58,58,0.25)" stroke-width="0.5">
+    {land.map(d => <path d={d} />)}
+  </g>
+  <g stroke="var(--fr-rule)" stroke-width="0.7" opacity="0.55">
+    {moved.map(n => <line x1={r(n.ax)} y1={r(n.ay)} x2={r(n.x)} y2={r(n.y)} />)}
+  </g>
+  <g fill="var(--fr-rule)">
+    {moved.map(n => <circle cx={r(n.ax)} cy={r(n.ay)} r="1.4" />)}
+  </g>
+  <g>
+    {nodes.map((n, i) => (
+      <g class="fr-pin" data-i={i} transform={`translate(${r(n.x)},${r(n.y)})`}>
+        <path d={PIN} fill="none" stroke="var(--fr-paper)" stroke-width="5" stroke-linejoin="round" />
+        <path d={PIN} fill={n.filled ? 'var(--color-yellow)' : 'var(--fr-violet)'} stroke="var(--fr-rule)" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cy="-12.2" r="2.4" fill="rgba(255,255,255,0.92)" />
+      </g>
+    ))}
+  </g>
+  <g aria-hidden="true">
+    {nodes.map((n, i) => (
+      <g class="fr-pin-lbl" data-i={i} transform={`translate(${r(n.x)},${r(n.y)})`}>
+        <rect x={r(-measure(n.d[2]) / 2)} y="-30" width={r(measure(n.d[2]))} height="14" fill="rgba(247,245,238,0.94)" stroke="var(--fr-rule)" stroke-width="0.8" />
+        <text text-anchor="middle" y="-19.5">{n.d[2]}</text>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<Fragment set:html={`<style>${hoverCss}</style>`} />
+
+<style>
+  .fr-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .fr-map :global(.fr-pin-lbl) {
+    opacity: 0;
+    pointer-events: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--fr-ink);
+  }
+</style>

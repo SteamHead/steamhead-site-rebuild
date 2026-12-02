@@ -62,6 +62,19 @@
   --color-init-mfedu:   #6BE0F4;  /* Fashion Cyan — MakeFashion Edu */
   --color-peach:        #FDB467;  /* Peach — footer buttons/links on black (secondary) */
 
+  /* Field Record — the paper-and-ink palette of the SH-DOC/001 history book
+     (/field-record/, design handoff 2026-12). Used only by that page; its
+     other colours reuse the brand tokens above. */
+  --fr-paper:       #F7F5EE;  /* page */
+  --fr-paper-light: #FCFAF3;  /* raised card on a page */
+  --fr-desk:        #DAD7CE;  /* surface behind the pages on screen */
+  --fr-land:        #E3E0D6;  /* landmasses on the network chart */
+  --fr-ink:         #333333;  /* headlines, figures */
+  --fr-rule:        #3a3a3a;  /* rules, frame borders, tally header */
+  --fr-muted:       #6b675c;  /* eyebrows, footers, labels */
+  --fr-muted-dark:  #9a9a9a;  /* muted text on the black covers */
+  --fr-violet:      #7C4DE8;  /* source marks, oval stamps, links */
+
   /* Semantic roles */
   --color-text:         var(--color-dark);
   --color-heading:      var(--color-black);
