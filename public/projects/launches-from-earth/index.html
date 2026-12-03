@@ -406,9 +406,12 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"jiu", net:"2026-12-02T11:55:00Z", p:"time", veh:"Kuaizhou 11", who:"ExPace",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
+  {site:"jiu", net:"2026-12-02T11:56:00Z", p:"time", veh:"Kuaizhou 11", who:"ExPace",
+   mission:"DEAR-6 & DEAR-11", orbit:"Low Earth Orbit", status:"Launch Successful",
+   brief:"2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE."},
+  {site:"ple", net:"2026-12-02T21:00:00Z", p:"day", veh:"Soyuz 2.1b", who:"Russian Federal Space Agency (ROSCOSMOS)",
+   mission:"16 x Rassvet-3", orbit:"Polar Orbit", status:"To Be Determined",
+   brief:"Note: Payload identities uncertain."},
   {site:"ccsfs", net:"2026-12-04T12:55:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"CHORUS", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes."},
@@ -421,6 +424,12 @@ const LAUNCHES = [
   {site:"wen", net:"2026-12-10T07:00:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
+  {site:"vsfb", net:"2026-12-10T13:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"NROL-53", orbit:"Unknown", status:"To Be Confirmed",
+   brief:"Classified payload for the National Reconnaissance Office."},
+  {site:"vsfb", net:"2026-12-13T00:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-xxx (\"TH-4\")", orbit:"Polar Orbit", status:"To Be Confirmed",
+   brief:"Note: USSF official designation is TBD."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
@@ -460,9 +469,6 @@ const LAUNCHES = [
   {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"SDA Tranche 1 Transport Layer F", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites."},
-  {site:"and", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Spectrum", who:"Isar Aerospace",
-   mission:"AT-Astra and Others (Spectrum Flight 3)", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
-   brief:"Third test flight of the Isar Spectrum launch vehicle."},
   {site:"esr", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Themis Demonstrator", who:"European Space Agency",
    mission:"T1H-1", orbit:"Suborbital", status:"To Be Determined",
    brief:"First low-altitude hop test of a Themis demonstrator, with a targeted altitude up to 100 m."},
@@ -580,12 +586,6 @@ const LAUNCHES = [
   {site:"lc1", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
    mission:"TSIS-2", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
    brief:"The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth."},
-  {site:"bow", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Eris Block 1", who:"Gilmour Space Technologies",
-   mission:"Flight Two", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Second test flight of Gilmour Space's orbital launch vehicle Eris."},
-  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"5x Astranis MicroGEO", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
-   brief:"Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 2 Dec 2026';
+    : '<b>Snapshot</b> · 3 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
