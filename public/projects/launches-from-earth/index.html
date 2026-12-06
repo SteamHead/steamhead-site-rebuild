@@ -406,8 +406,8 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2026-12-05T19:48:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-132", orbit:"Low Earth Orbit", status:"Go for Launch",
+  {site:"vsfb", net:"2026-12-05T21:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"NROL-132", orbit:"Low Earth Orbit", status:"Launch Successful",
    brief:"Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
   {site:"vsfb", net:"2026-12-07T15:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"OneWeb 21", orbit:"Polar Orbit", status:"Go for Launch",
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 5 Dec 2026';
+    : '<b>Snapshot</b> · 6 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
