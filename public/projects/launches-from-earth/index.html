@@ -406,23 +406,26 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2026-12-05T21:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-132", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
   {site:"vsfb", net:"2026-12-07T15:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"OneWeb 21", orbit:"Polar Orbit", status:"Go for Launch",
+   mission:"OneWeb 21", orbit:"Polar Orbit", status:"Payload Deployed",
    brief:"A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers."},
   {site:"jiu", net:"2026-12-09T23:25:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"wen", net:"2026-12-10T07:00:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
-   mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
-   brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
   {site:"vsfb", net:"2026-12-10T14:01:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"NROL-53", orbit:"Unknown", status:"Go for Launch",
    brief:"Classified payload for the National Reconnaissance Office."},
+  {site:"tai", net:"2026-12-11T03:10:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
+   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
+   brief:"Details TBD."},
   {site:"vsfb", net:"2026-12-13T00:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-xxx (\"TH-4\")", orbit:"Polar Orbit", status:"To Be Confirmed",
+   brief:"Note: USSF official designation is TBD."},
+  {site:"wen", net:"2026-12-14T07:25:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
+   mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
+  {site:"vsfb", net:"2026-12-16T02:35:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-xxx (\"R-8\")", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"Note: USSF official designation is TBD."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
@@ -511,15 +514,9 @@ const LAUNCHES = [
   {site:"sdsc", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Vikram-I", who:"Skyroot Aerospace",
    mission:"NILA III & SCOPE", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second launch of Skyroot Aerospace's Vikram-I launch vehicle."},
-  {site:"x4", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Zéphyr", who:"Latitude",
-   mission:"Maiden Flight", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Maiden flight of the Zéphyr small launch vehicle."},
-  {site:"ccsfs", net:"2027-01-06T00:00:00Z", p:"day", veh:"Falcon Heavy", who:"SpaceX",
-   mission:"Griffin Mission One", orbit:"Lunar Orbit", status:"To Be Determined",
-   brief:"Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission."},
   {site:"tan", net:"2027-01-10T23:00:00Z", p:"time", veh:"H3-30", who:"Mitsubishi Heavy Industries",
-   mission:"IGS Optical Diversification 1", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"The IGS Optical Diversification 1 is a Japanese optical reconnaissance satellite."},
+   mission:"IGS Optical Time Diversification 1", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite."},
   {site:"ccsfs", net:"2027-01-14T00:00:00Z", p:"day", veh:"Atlas V N22", who:"United Launch Alliance",
    mission:"Starliner-1", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program."},
@@ -541,6 +538,9 @@ const LAUNCHES = [
   {site:"vsfb", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"SDA Tranche 2 Transport Layer F", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."},
+  {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon Heavy", who:"SpaceX",
+   mission:"Griffin Mission One", orbit:"Lunar Orbit", status:"To Be Determined",
+   brief:"Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"New Glenn", who:"Blue Origin",
    mission:"Blue Ring-1", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
    brief:"The first mission of Blue Ring, Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO)."},
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 6 Dec 2026';
+    : '<b>Snapshot</b> · 7 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
