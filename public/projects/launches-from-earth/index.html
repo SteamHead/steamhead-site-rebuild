@@ -406,9 +406,6 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2026-12-07T15:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"OneWeb 21", orbit:"Polar Orbit", status:"Payload Deployed",
-   brief:"A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers."},
   {site:"jiu", net:"2026-12-09T23:25:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
@@ -418,9 +415,12 @@ const LAUNCHES = [
   {site:"tai", net:"2026-12-11T03:10:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
+  {site:"lc1", net:"2026-12-11T06:00:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"Note: Payload and customer identities are uncertain."},
   {site:"vsfb", net:"2026-12-13T00:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-xxx (\"TH-4\")", orbit:"Polar Orbit", status:"To Be Confirmed",
-   brief:"Note: USSF official designation is TBD."},
+   mission:"USSF-321", orbit:"Polar Orbit", status:"Go for Launch",
+   brief:"A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program."},
   {site:"wen", net:"2026-12-14T07:25:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
@@ -430,6 +430,9 @@ const LAUNCHES = [
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
+  {site:"vsfb", net:"2026-12-18T21:14:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"ccsfs", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Amazon Leo (LF-04)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
@@ -439,18 +442,12 @@ const LAUNCHES = [
   {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
-  {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"star", net:"2026-12-31T00:00:00Z", p:"month", veh:"Starship V3", who:"SpaceX",
    mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
   {site:"kou", net:"2026-12-31T00:00:00Z", p:"month", veh:"Vega-C", who:"Avio S.p.A",
    mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
    brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard."},
-  {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
-   mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"BlackSky Gen-3 Earth-imaging satellites"},
   {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"BlackSky Gen-3 Earth-imaging satellites"},
@@ -586,6 +583,9 @@ const LAUNCHES = [
   {site:"bow", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Eris Block 1", who:"Gilmour Space Technologies",
    mission:"Flight Two", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second test flight of Gilmour Space's orbital launch vehicle Eris."},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"5x Astranis MicroGEO", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
+   brief:"Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 7 Dec 2026';
+    : '<b>Snapshot</b> · 8 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
