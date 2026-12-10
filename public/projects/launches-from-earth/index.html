@@ -406,19 +406,22 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"jiu", net:"2026-12-09T23:25:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
-  {site:"vsfb", net:"2026-12-10T14:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-53", orbit:"Unknown", status:"Go for Launch",
-   brief:"Classified payload for the National Reconnaissance Office."},
+  {site:"jiu", net:"2026-12-09T23:27:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
+   mission:"Yaogan 56-22 to 27", orbit:"Low Earth Orbit", status:"Launch Successful",
+   brief:"6 Chinese military “remote sensing” satellite of unknown purposes."},
   {site:"tai", net:"2026-12-11T03:10:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"lc1", net:"2026-12-11T13:15:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+  {site:"ple", net:"2026-12-11T06:00:00Z", p:"day", veh:"Angara 1.2", who:"Russian Space Forces",
+   mission:"Kosmos (Unknown Payload)", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
+   brief:"Classified satellite(s) for the Russian military."},
+  {site:"vsfb", net:"2026-12-11T14:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"NROL-53", orbit:"Unknown", status:"Go for Launch",
+   brief:"Classified payload for the National Reconnaissance Office."},
+  {site:"lc1", net:"2026-12-12T12:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Note: Payload and customer identities are uncertain."},
-  {site:"vsfb", net:"2026-12-13T00:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"vsfb", net:"2026-12-14T00:11:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-321", orbit:"Polar Orbit", status:"Go for Launch",
    brief:"A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program."},
   {site:"wen", net:"2026-12-14T07:25:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
@@ -427,26 +430,26 @@ const LAUNCHES = [
   {site:"wal", net:"2026-12-14T17:30:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"Blizzard", orbit:"Suborbital", status:"Go for Launch",
    brief:"Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."},
+  {site:"sea", net:"2026-12-15T03:15:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
+   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
+   brief:"Details TBD."},
   {site:"vsfb", net:"2026-12-16T02:35:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-xxx (\"R-8\")", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"Note: USSF official designation is TBD."},
-  {site:"x1", net:"2026-12-17T02:00:00Z", p:"time", veh:"Smart Dragon 3", who:"China Rocket Co. Ltd.",
-   mission:"Unknown Payload", orbit:"Unknown", status:"To Be Confirmed",
-   brief:"Details TBD."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
-  {site:"vsfb", net:"2026-12-18T21:14:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"ccsfs", net:"2026-12-19T08:53:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Amazon Leo (LF-04)", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
+  {site:"vsfb", net:"2026-12-19T16:35:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"wen", net:"2026-12-20T23:00:00Z", p:"time", veh:"Long March 8A", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"vsfb", net:"2026-12-21T20:30:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
+  {site:"vsfb", net:"2026-12-22T00:00:00Z", p:"day", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"kou", net:"2026-12-23T00:00:00Z", p:"day", veh:"Vega-C", who:"Avio S.p.A",
    mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
@@ -583,9 +586,6 @@ const LAUNCHES = [
   {site:"bai", net:"2027-03-31T00:00:00Z", p:"month", veh:"Soyuz 2.1a", who:"Russian Federal Space Agency (ROSCOSMOS)",
    mission:"Soyuz MS-30", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Soyuz MS-30 will carry two cosmonauts and one astronaut to the International Space Station aboard the Soyuz spacecraft from the Baikonur Cosmodrome in Kazakhstan."},
-  {site:"kou", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Ariane 62", who:"Arianespace",
-   mission:"Galileo L16 (FOC FM29 & FM30)", orbit:"Medium Earth Orbit", status:"To Be Determined",
-   brief:"Payload consists of two satellites for Europe's Galileo navigation system."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 9 Dec 2026';
+    : '<b>Snapshot</b> · 10 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
