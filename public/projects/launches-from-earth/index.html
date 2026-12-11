@@ -406,19 +406,16 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"jiu", net:"2026-12-09T23:27:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
-   mission:"Yaogan 56-22 to 27", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"6 Chinese military “remote sensing” satellite of unknown purposes."},
-  {site:"tai", net:"2026-12-11T03:10:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
-  {site:"ple", net:"2026-12-11T06:00:00Z", p:"day", veh:"Angara 1.2", who:"Russian Space Forces",
-   mission:"Kosmos (Unknown Payload)", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
+  {site:"tai", net:"2026-12-11T03:11:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
+   mission:"Gaofen 7-02", orbit:"Sun-Synchronous Orbit", status:"Launch Successful",
+   brief:"Gaofen 7-02 is an optical satellite for mapping purposes for the National Administration of Surveying, Mapping, and Geoinformation of China (NASMG)."},
+  {site:"ple", net:"2026-12-11T13:30:00Z", p:"time", veh:"Angara 1.2", who:"Russian Space Forces",
+   mission:"Kosmos (Unknown Payload)", orbit:"Sun-Synchronous Orbit", status:"Launch Successful",
    brief:"Classified satellite(s) for the Russian military."},
   {site:"vsfb", net:"2026-12-11T14:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-53", orbit:"Unknown", status:"Go for Launch",
+   mission:"NROL-53", orbit:"Unknown", status:"Launch Successful",
    brief:"Classified payload for the National Reconnaissance Office."},
-  {site:"lc1", net:"2026-12-12T12:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+  {site:"lc1", net:"2026-12-13T12:15:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Note: Payload and customer identities are uncertain."},
   {site:"vsfb", net:"2026-12-14T00:11:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
@@ -433,7 +430,7 @@ const LAUNCHES = [
   {site:"sea", net:"2026-12-15T03:15:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"vsfb", net:"2026-12-16T02:35:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"vsfb", net:"2026-12-17T02:21:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-xxx (\"R-8\")", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"Note: USSF official designation is TBD."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
@@ -448,8 +445,8 @@ const LAUNCHES = [
   {site:"wen", net:"2026-12-20T23:00:00Z", p:"time", veh:"Long March 8A", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"vsfb", net:"2026-12-22T00:00:00Z", p:"day", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"To Be Determined",
+  {site:"vsfb", net:"2026-12-22T20:16:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"kou", net:"2026-12-23T00:00:00Z", p:"day", veh:"Vega-C", who:"Avio S.p.A",
    mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
@@ -457,9 +454,6 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Globalstar 2-R Mission 2 (x 9)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation."},
-  {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
   {site:"star", net:"2026-12-31T00:00:00Z", p:"month", veh:"Starship V3", who:"SpaceX",
    mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
@@ -517,9 +511,6 @@ const LAUNCHES = [
   {site:"x2", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Nebula-1", who:"Deep Blue Aerospace",
    mission:"Demo Flight", orbit:"Suborbital", status:"To Be Determined",
    brief:"First test launch of Deep Blue Aerospace’s Nebula-1 rocket."},
-  {site:"sdsc", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"SSLV", who:"Indian Space Research Organization",
-   mission:"AayulSAT-1A & others", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace."},
   {site:"sdsc", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Vikram-I", who:"Skyroot Aerospace",
    mission:"NILA III & SCOPE", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second launch of Skyroot Aerospace's Vikram-I launch vehicle."},
@@ -553,6 +544,12 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"New Glenn", who:"Blue Origin",
    mission:"Blue Ring-1", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
    brief:"The first mission of Blue Ring, Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO)."},
+  {site:"sdsc", net:"2027-01-31T00:00:00Z", p:"month", veh:"SSLV", who:"Indian Space Research Organization",
+   mission:"AayulSAT-1A & others", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace."},
+  {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Starship V3", who:"SpaceX",
+   mission:"Starlink Group 30-1 (Starship Flight 17)", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3."},
   {site:"wal", net:"2027-01-31T00:00:00Z", p:"quarter", veh:"Astra Rocket 4", who:"Astra Space",
    mission:"Maiden Flight", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"First flight of Astra Space's second generation small satellite launch vehicle."},
@@ -586,6 +583,9 @@ const LAUNCHES = [
   {site:"bai", net:"2027-03-31T00:00:00Z", p:"month", veh:"Soyuz 2.1a", who:"Russian Federal Space Agency (ROSCOSMOS)",
    mission:"Soyuz MS-30", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Soyuz MS-30 will carry two cosmonauts and one astronaut to the International Space Station aboard the Soyuz spacecraft from the Baikonur Cosmodrome in Kazakhstan."},
+  {site:"kou", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Ariane 62", who:"Arianespace",
+   mission:"Galileo L16 (FOC FM29 & FM30)", orbit:"Medium Earth Orbit", status:"To Be Determined",
+   brief:"Payload consists of two satellites for Europe's Galileo navigation system."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 10 Dec 2026';
+    : '<b>Snapshot</b> · 11 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
