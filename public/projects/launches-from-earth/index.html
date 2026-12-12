@@ -406,15 +406,6 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"tai", net:"2026-12-11T03:11:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
-   mission:"Gaofen 7-02", orbit:"Sun-Synchronous Orbit", status:"Launch Successful",
-   brief:"Gaofen 7-02 is an optical satellite for mapping purposes for the National Administration of Surveying, Mapping, and Geoinformation of China (NASMG)."},
-  {site:"ple", net:"2026-12-11T13:30:00Z", p:"time", veh:"Angara 1.2", who:"Russian Space Forces",
-   mission:"Kosmos (Unknown Payload)", orbit:"Sun-Synchronous Orbit", status:"Launch Successful",
-   brief:"Classified satellite(s) for the Russian military."},
-  {site:"vsfb", net:"2026-12-11T14:00:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-53", orbit:"Unknown", status:"Launch Successful",
-   brief:"Classified payload for the National Reconnaissance Office."},
   {site:"lc1", net:"2026-12-13T12:15:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Note: Payload and customer identities are uncertain."},
@@ -431,8 +422,8 @@ const LAUNCHES = [
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
   {site:"vsfb", net:"2026-12-17T02:21:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-xxx (\"R-8\")", orbit:"Low Earth Orbit", status:"To Be Confirmed",
-   brief:"Note: USSF official designation is TBD."},
+   mission:"USSF-491", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
@@ -475,9 +466,6 @@ const LAUNCHES = [
   {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"SDA Tranche 1 Transport Layer F", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites."},
-  {site:"esr", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Themis Demonstrator", who:"European Space Agency",
-   mission:"T1H-1", orbit:"Suborbital", status:"To Be Determined",
-   brief:"First low-altitude hop test of a Themis demonstrator, with a targeted altitude up to 100 m."},
   {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
    mission:"iQPS Launch 11", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS."},
@@ -586,6 +574,18 @@ const LAUNCHES = [
   {site:"kou", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Ariane 62", who:"Arianespace",
    mission:"Galileo L16 (FOC FM29 & FM30)", orbit:"Medium Earth Orbit", status:"To Be Determined",
    brief:"Payload consists of two satellites for Europe's Galileo navigation system."},
+  {site:"lc1", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
+   mission:"TSIS-2", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
+   brief:"The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth."},
+  {site:"bow", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Eris Block 1", who:"Gilmour Space Technologies",
+   mission:"Flight Two", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Second test flight of Gilmour Space's orbital launch vehicle Eris."},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"5x Astranis MicroGEO", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
+   brief:"Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots."},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"BlueBird 14-16 (Block 2 #9-11)", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 11 Dec 2026';
+    : '<b>Snapshot</b> · 12 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
