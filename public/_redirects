@@ -162,3 +162,10 @@
 /open-badges/ /maker-badges/ 301
 /steamhead-online-learning/ /courses/mfedu-intro/ 301
 /vme/ /blog/virtual-maker-exhibition-steamhead-teacher-tour/ 301
+
+# Field Record moved to its own site, built from SteamHead/Field-Record
+# (2026-12). Paths there are unchanged; anchors (#s07) survive the redirect.
+/field-record https://fieldrecord.steamhead.space/field-record/ 301
+/field-record/* https://fieldrecord.steamhead.space/field-record/:splat 301
+/field-record-sources https://fieldrecord.steamhead.space/field-record-sources/ 301
+/field-record-sources/ https://fieldrecord.steamhead.space/field-record-sources/ 301
