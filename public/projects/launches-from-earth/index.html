@@ -407,18 +407,18 @@ const SITES = [
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
   {site:"vsfb", net:"2026-12-14T02:10:58Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-321", orbit:"Polar Orbit", status:"Go for Launch",
+   mission:"USSF-321", orbit:"Polar Orbit", status:"Launch Successful",
    brief:"A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program."},
   {site:"wen", net:"2026-12-14T07:25:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
-   mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"Go for Launch",
+   mission:"SatNet LEO Group 31", orbit:"Low Earth Orbit", status:"Launch Successful",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"lc1", net:"2026-12-14T12:00:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
-   mission:"BlackSky Gen-3 6", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"Note: Payload and customer identities are uncertain."},
-  {site:"sea", net:"2026-12-15T03:15:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
+  {site:"lc1", net:"2026-12-14T12:34:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"Insight In Shining Armor (BlackSky Gen-3 6)", orbit:"Low Earth Orbit", status:"Launch Successful",
+   brief:"Note: Payload and customer identities were not publicly announced."},
+  {site:"sea", net:"2026-12-16T03:15:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"wal", net:"2026-12-15T17:30:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+  {site:"wal", net:"2026-12-16T17:30:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"Blizzard", orbit:"Suborbital", status:"Go for Launch",
    brief:"Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."},
   {site:"vsfb", net:"2026-12-17T02:21:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
@@ -427,27 +427,30 @@ const LAUNCHES = [
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
+  {site:"tai", net:"2026-12-18T17:10:00Z", p:"time", veh:"Long March 6A", who:"China Aerospace Science and Technology Corporation",
+   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
+   brief:"Details TBD."},
   {site:"ccsfs", net:"2026-12-19T08:53:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Amazon Leo (LF-04)", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
   {site:"vsfb", net:"2026-12-19T16:35:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
+  {site:"star", net:"2026-12-20T21:00:00Z", p:"time", veh:"Starship V3", who:"SpaceX",
+   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
   {site:"wen", net:"2026-12-20T23:00:00Z", p:"time", veh:"Long March 8A", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
   {site:"vsfb", net:"2026-12-22T20:16:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
-  {site:"kou", net:"2026-12-23T00:00:00Z", p:"day", veh:"Vega-C", who:"Avio S.p.A",
-   mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
+  {site:"kou", net:"2026-12-23T09:44:00Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
+   mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Confirmed",
    brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard."},
   {site:"ccsfs", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Globalstar 2-R Mission 2 (x 9)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation."},
-  {site:"star", net:"2026-12-31T00:00:00Z", p:"month", veh:"Starship V3", who:"SpaceX",
-   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
   {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"BlackSky Gen-3 Earth-imaging satellites"},
@@ -583,9 +586,6 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"5x Astranis MicroGEO", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
    brief:"Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots."},
-  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"BlueBird 14-16 (Block 2 #9-11)", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 13 Dec 2026';
+    : '<b>Snapshot</b> · 15 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
