@@ -406,15 +406,6 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2026-12-14T02:10:58Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-321", orbit:"Polar Orbit", status:"Launch Successful",
-   brief:"A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program."},
-  {site:"wen", net:"2026-12-14T07:25:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
-   mission:"SatNet LEO Group 31", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"lc1", net:"2026-12-14T12:34:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
-   mission:"Insight In Shining Armor (BlackSky Gen-3 6)", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"Note: Payload and customer identities were not publicly announced."},
   {site:"sea", net:"2026-12-16T03:15:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
@@ -437,17 +428,20 @@ const LAUNCHES = [
    mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"star", net:"2026-12-20T21:00:00Z", p:"time", veh:"Starship V3", who:"SpaceX",
-   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
   {site:"wen", net:"2026-12-20T23:00:00Z", p:"time", veh:"Long March 8A", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
+  {site:"lc1", net:"2026-12-21T01:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"LOXSAT 1", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program."},
   {site:"vsfb", net:"2026-12-22T20:16:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
-  {site:"kou", net:"2026-12-23T09:44:00Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
-   mission:"IRIDE 1", orbit:"Sun-Synchronous Orbit", status:"To Be Confirmed",
-   brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard."},
+  {site:"kou", net:"2026-12-23T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
+   mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
   {site:"ccsfs", net:"2026-12-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Globalstar 2-R Mission 2 (x 9)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation."},
@@ -469,12 +463,6 @@ const LAUNCHES = [
   {site:"vsfb", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"SDA Tranche 1 Transport Layer F", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites."},
-  {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
-   mission:"iQPS Launch 11", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS."},
-  {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
-   mission:"LOXSAT 1", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program."},
   {site:"ccsfs", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-31", orbit:"Geostationary Orbit", status:"To Be Determined",
    brief:"Classified US Space Force carrying two payloads directly to geostationary orbit."},
@@ -533,8 +521,8 @@ const LAUNCHES = [
    mission:"Griffin Mission One", orbit:"Lunar Orbit", status:"To Be Determined",
    brief:"Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"New Glenn", who:"Blue Origin",
-   mission:"Blue Ring-1", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
-   brief:"The first mission of Blue Ring, Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO)."},
+   mission:"Raven-1", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
+   brief:"The first mission of Raven (formerly known as Blue Ring), Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO)."},
   {site:"sdsc", net:"2027-01-31T00:00:00Z", p:"month", veh:"SSLV", who:"Indian Space Research Organization",
    mission:"AayulSAT-1A & others", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace."},
@@ -586,6 +574,18 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"5x Astranis MicroGEO", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
    brief:"Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots."},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"BlueBird 14-16 (Block 2 #9-11)", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications."},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Haven-1", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Commercial space station developed by Vast"},
+  {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Nova-C IM-3", orbit:"Lunar Orbit", status:"To Be Determined",
+   brief:"This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander."},
+  {site:"vsfb", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"WSF-M2 & BLAZE-2 (USSF-178)", orbit:"Polar Orbit", status:"To Be Determined",
+   brief:"Second Weather System Follow-on (WSF) satellite."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 15 Dec 2026';
+    : '<b>Snapshot</b> · 16 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
