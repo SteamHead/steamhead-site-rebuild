@@ -11,7 +11,7 @@
   Graphics first: a reader should get the idea from the pictures and one
   line each; the written detail sits at the bottom.
 
-  Design notes live in SteamHead/student-exchanges. This page links there
+  Design notes live in SteamHead/student-collabs. This page links there
   rather than restating them, and should be updated when they change.
 
   Every colour comes from a global.css token (repo rule 6). The page accent
@@ -24,7 +24,7 @@
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const repo = 'https://github.com/SteamHead/student-exchanges';
+const repo = 'https://github.com/SteamHead/student-collabs';
 ---
 
 <BaseLayout
@@ -326,6 +326,7 @@ const repo = 'https://github.com/SteamHead/student-exchanges';
       <div class="ss-actions">
         <a href="mailto:james@steamhead.space?subject=Seed%20Swap" class="btn btn--primary">Email James</a>
         <a href={repo} class="btn btn--outline" target="_blank" rel="noopener">Design notes on GitHub</a>
+        <a href="https://farcaster.xyz/jameslearns" class="btn btn--outline" target="_blank" rel="noopener">@jameslearns on Farcaster</a>
       </div>
     </div>
   </section>
