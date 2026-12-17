@@ -1,0 +1,588 @@
+---
+/*
+  Seed Swap — concept page.
+
+  A "what we're building" page for a SteamHead project at concept stage:
+  students at different schools contributing to each other's projects,
+  starting with card games. Written for hackers, developers, teachers and
+  parents who might help or advise. Nothing here is built yet, and the page
+  says so.
+
+  Graphics first: a reader should get the idea from the pictures and one
+  line each; the written detail sits at the bottom.
+
+  Design notes live in SteamHead/student-exchanges. This page links there
+  rather than restating them, and should be updated when they change.
+
+  Every colour comes from a global.css token (repo rule 6). The page accent
+  is Coral, an existing brand accent, because Seed Swap has no initiative
+  colour of its own.
+
+  The three raster illustrations are AI-generated (Canva) and credited as
+  such on the page. They show invented children, not photographs of real
+  students.
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const repo = 'https://github.com/SteamHead/student-exchanges';
+---
+
+<BaseLayout
+  title="Seed Swap"
+  description="A SteamHead project at concept stage: students at different schools making parts of each other's projects, starting with card games."
+>
+
+  <!-- ===================================================================
+       HERO
+       =================================================================== -->
+  <section class="hero ss-hero" aria-label="Seed Swap">
+    <div class="container hero__content">
+      <p class="ss-kicker">A SteamHead project · concept stage, nothing built yet</p>
+      <h1>Seed Swap</h1>
+      <p class="hero__tagline">Students at different schools building each other's projects.</p>
+      <a href="#get-involved" class="btn btn--primary">Help build it</a>
+      <a href={repo} class="btn btn--outline" target="_blank" rel="noopener">Design notes on GitHub</a>
+    </div>
+  </section>
+
+  <section class="ss-banner" aria-label="Illustration">
+    <img
+      src="/images/seedswap/hero.webp"
+      alt="Illustration: kids in two classrooms far apart draw and cut out playing cards, while cards fly along a dotted path from one classroom to the other."
+      width="1600" height="800"
+    />
+  </section>
+
+  <!-- ===================================================================
+       THE PROBLEM
+       =================================================================== -->
+  <section class="section" aria-label="The problem">
+    <div class="container">
+      <div class="two-col">
+        <img
+          src="/images/seedswap/courier.webp"
+          alt="Illustration: one tired teacher carries a wobbling tower of boxes and cardboard games along a road between two schools, while kids wave from both."
+          width="1200" height="800" loading="lazy"
+        />
+        <div>
+          <h2>Right now, the teacher is the network</h2>
+          <hr class="accent-rule" />
+          <p class="ss-lead">
+            Classes at different schools want to work together. Each school's
+            messaging app only reaches its own students, parents and teachers,
+            so every handoff between schools goes through one person.
+          </p>
+          <p>
+            That person's free time decides how much collaboration happens.
+            We'd like the work to travel on its own.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       THE LOOP
+       =================================================================== -->
+  <section class="section section--alt" aria-label="How a swap works">
+    <div class="container">
+      <div class="section__header">
+        <h2>One swap, start to finish</h2>
+        <hr class="accent-rule" />
+        <p>Files travel between schools. Paper, cardboard and printers stay in each room.</p>
+      </div>
+
+      <figure class="ss-diagram">
+        <div class="ss-diagram__scroll">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="loopTitle loopDesc">
+            <title id="loopTitle">The Seed Swap loop</title>
+            <desc id="loopDesc">Six steps in a loop. A class asks for a part, students at other schools make it, the asking class chooses, prints it, plays the game, and reports back to everyone who helped.</desc>
+            <defs>
+              <marker id="ssHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" class="dg-head" />
+              </marker>
+            </defs>
+
+            <!-- top row: 1 Ask, 2 Make, 3 Choose -->
+            <rect x="20"  y="30" width="180" height="70" rx="6" class="dg-box" />
+            <text x="110" y="60" class="dg-t">1 · Ask</text>
+            <text x="110" y="80" class="dg-s">a class opens a slot</text>
+
+            <rect x="270" y="30" width="180" height="70" rx="6" class="dg-box" />
+            <text x="360" y="60" class="dg-t">2 · Make</text>
+            <text x="360" y="80" class="dg-s">other schools fill it</text>
+
+            <rect x="520" y="30" width="180" height="70" rx="6" class="dg-hi" />
+            <text x="610" y="60" class="dg-t dg-hi-t">3 · Choose</text>
+            <text x="610" y="80" class="dg-s dg-hi-s">the askers pick or pass</text>
+
+            <!-- bottom row (right to left): 4 Print, 5 Play, 6 Report back -->
+            <rect x="520" y="200" width="180" height="70" rx="6" class="dg-box" />
+            <text x="610" y="230" class="dg-t">4 · Print</text>
+            <text x="610" y="250" class="dg-s">on paper, in the room</text>
+
+            <rect x="270" y="200" width="180" height="70" rx="6" class="dg-box" />
+            <text x="360" y="230" class="dg-t">5 · Play</text>
+            <text x="360" y="250" class="dg-s">is the game fun?</text>
+
+            <rect x="20"  y="200" width="180" height="70" rx="6" class="dg-box" />
+            <text x="110" y="230" class="dg-t">6 · Report back</text>
+            <text x="110" y="250" class="dg-s">helpers see what happened</text>
+
+            <!-- arrows -->
+            <line x1="200" y1="65"  x2="266" y2="65"  class="dg-line" marker-end="url(#ssHead)" />
+            <text x="233" y="55" class="dg-edge" text-anchor="middle">a file spec</text>
+            <line x1="450" y1="65"  x2="516" y2="65"  class="dg-line" marker-end="url(#ssHead)" />
+            <text x="483" y="55" class="dg-edge" text-anchor="middle">submissions</text>
+            <line x1="610" y1="100" x2="610" y2="196" class="dg-line" marker-end="url(#ssHead)" />
+            <text x="618" y="152" class="dg-edge">picked ones</text>
+            <text x="618" y="166" class="dg-edge">(the rest go to</text>
+            <text x="618" y="180" class="dg-edge">the shared library)</text>
+            <line x1="520" y1="235" x2="454" y2="235" class="dg-line" marker-end="url(#ssHead)" />
+            <line x1="270" y1="235" x2="204" y2="235" class="dg-line" marker-end="url(#ssHead)" />
+            <text x="237" y="225" class="dg-edge" text-anchor="middle">feedback</text>
+            <line x1="110" y1="200" x2="110" y2="104" class="dg-line dg-line--dash" marker-end="url(#ssHead)" />
+            <text x="118" y="152" class="dg-edge">the next ask</text>
+          </svg>
+        </div>
+        <ol class="ss-steps">
+          <li><b>1 · Ask</b><span>a class opens a slot</span></li>
+          <li><b>2 · Make</b><span>other schools fill it</span></li>
+          <li class="ss-steps__hi"><b>3 · Choose</b><span>the askers pick or pass; the rest go to the shared library</span></li>
+          <li><b>4 · Print</b><span>on paper, in the room</span></li>
+          <li><b>5 · Play</b><span>is the game fun?</span></li>
+          <li><b>6 · Report back</b><span>helpers see what happened, then the next ask</span></li>
+        </ol>
+        <figcaption>The class that asked always decides what goes into its own game. Nothing anyone makes is thrown away.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SLOTS
+       =================================================================== -->
+  <section class="section" aria-label="Slots">
+    <div class="container">
+      <div class="section__header">
+        <h2>A project with open slots</h2>
+        <hr class="accent-rule" />
+        <p>
+          A class builds a card game and leaves some cards open. Each open card
+          says exactly what it needs: art, rules text, or both.
+        </p>
+      </div>
+
+      <div class="ss-board" aria-label="Example: a class's card game with two open slots, and three submissions for one of them">
+        <div class="ss-row">
+          <p class="ss-row__label">The class's game</p>
+          <div class="ss-cards">
+            <div class="ss-card ss-card--done">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="16" class="ss-fill-teal" /><circle cx="24" cy="30" r="3" class="ss-fill-black" /><circle cx="36" cy="30" r="3" class="ss-fill-black" /><path d="M14 22 L20 8 L26 20 M34 20 L40 8 L46 22" class="ss-stroke" /></svg>
+              <span>Moss Fox</span>
+            </div>
+            <div class="ss-card ss-card--done">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="16" y="18" width="28" height="30" rx="8" class="ss-fill-gold" /><circle cx="25" cy="30" r="3" class="ss-fill-black" /><circle cx="35" cy="30" r="3" class="ss-fill-black" /><path d="M20 18 Q30 4 40 18" class="ss-stroke" /></svg>
+              <span>Lamp Beetle</span>
+            </div>
+            <div class="ss-card ss-card--open">
+              <b>Open slot</b>
+              <span>Art wanted</span>
+              <small>a forest creature · black and white · 63×88 mm</small>
+            </div>
+            <div class="ss-card ss-card--open">
+              <b>Open slot</b>
+              <span>Rules text wanted</span>
+              <small>a card that lets you swap hands</small>
+            </div>
+          </div>
+        </div>
+
+        <p class="ss-flow" aria-hidden="true">↓ students at other schools send in their versions ↓</p>
+
+        <div class="ss-row">
+          <p class="ss-row__label">Submissions for the art slot</p>
+          <div class="ss-cards">
+            <div class="ss-card ss-card--sub ss-card--picked">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="18" ry="13" class="ss-fill-coral" /><circle cx="23" cy="33" r="3" class="ss-fill-black" /><circle cx="37" cy="33" r="3" class="ss-fill-black" /><path d="M18 26 Q12 12 22 16 M42 26 Q48 12 38 16" class="ss-stroke" /></svg>
+              <span class="ss-tag ss-tag--picked">Picked</span>
+            </div>
+            <div class="ss-card ss-card--sub">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 10 L46 46 L14 46 Z" class="ss-fill-teal" /><circle cx="25" cy="36" r="3" class="ss-fill-black" /><circle cx="35" cy="36" r="3" class="ss-fill-black" /></svg>
+              <span class="ss-tag">To the library</span>
+            </div>
+            <div class="ss-card ss-card--sub">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="32" r="14" class="ss-fill-gold" /><circle cx="25" cy="30" r="3" class="ss-fill-black" /><circle cx="35" cy="30" r="3" class="ss-fill-black" /><path d="M16 46 Q30 56 44 46" class="ss-stroke" /></svg>
+              <span class="ss-tag">To the library</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ss-note">
+        Software developers will recognise this as a <strong>pull request</strong>: someone
+        offers a change, and the owner of the project decides whether to take it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CARD GAMES FIRST
+       =================================================================== -->
+  <section class="section section--alt" aria-label="Card games first">
+    <div class="container">
+      <div class="two-col two-col--reverse">
+        <img
+          src="/images/seedswap/playing.webp"
+          alt="Illustration: kids around a classroom table play a card game with hand-drawn cards, one holding up a freshly printed card next to a small printer."
+          width="1200" height="800" loading="lazy"
+        />
+        <div>
+          <h2>We're starting with card games</h2>
+          <hr class="accent-rule" />
+          <p class="ss-lead">
+            Card games are cheap to print, quick to play, and made of parts
+            with clear edges: one card is one slot.
+          </p>
+          <p>
+            Games for fun, flashcards for learning, or anything else made of
+            cards. The test of a swap is simple: is the game fun to play?
+          </p>
+        </div>
+      </div>
+
+      <h3 class="ss-roadmap-title">Card games are the first step</h3>
+      <ol class="ss-roadmap">
+        <li class="ss-roadmap__now"><b>Now</b><span>Card art and card text</span></li>
+        <li><b>Next</b><span>3D-print and laser-cut files</span></li>
+        <li><b>Then</b><span>Asking other classes for help on any project</span></li>
+        <li><b>Later</b><span>Seeds: promises of future work between groups</span></li>
+        <li><b>Later</b><span>AI that matches classes and splits big asks into small ones</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PRINCIPLES
+       =================================================================== -->
+  <section class="section" aria-label="What we care about">
+    <div class="container">
+      <div class="section__header">
+        <h2>What we care about</h2>
+        <hr class="accent-rule" />
+      </div>
+      <ul class="ss-principles">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L30 18 M26 14 L34 22 M30 10 L38 18 L34 22 L26 14 Z" class="ss-icon" /></svg>
+          <b>Make, don't scroll</b>
+          <span>Screen time goes to making, documenting and responding, not to a feed.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" class="ss-icon" /><path d="M14 34 L34 14" class="ss-icon" /></svg>
+          <b>No scores</b>
+          <span>We record who helped, never how well. Weak work calls in more helpers, not a grade.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="24" rx="3" class="ss-icon" /><path d="M10 22 H38 M20 14 V10 H28 V14" class="ss-icon" /></svg>
+          <b>Nothing goes in the bin</b>
+          <span>Every submission lands in a shared library other classes can use.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="7" class="ss-icon" /><path d="M10 40 Q24 24 38 40" class="ss-icon" /><path d="M8 8 L40 40" class="ss-icon" /></svg>
+          <b>Kids stay pseudonymous</b>
+          <span>No names, faces or voices travel between schools.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="3" class="ss-icon" /><path d="M17 22 V16 A7 7 0 0 1 31 16 V22" class="ss-icon" /></svg>
+          <b>Teacher-run and private</b>
+          <span>Work is shared between classes, never posted publicly. Teachers decide who can reach their students.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 V22 M24 22 Q14 22 12 10 Q22 10 24 22 Q26 10 36 10 Q34 22 24 22" class="ss-icon" /></svg>
+          <b>Owned by its community</b>
+          <span>Open, self-hostable, and able to run any AI model, with schools' own machines as the default.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       GET INVOLVED
+       =================================================================== -->
+  <section class="section section--dark" id="get-involved" aria-label="Get involved">
+    <div class="container">
+      <h2>Help us build it</h2>
+      <hr class="accent-rule" />
+      <p class="ss-lead">
+        We're looking for hackers, developers, and teachers and parents with
+        opinions. Advice is as welcome as code.
+      </p>
+      <p>Open questions we'd love help with:</p>
+      <ul class="ss-questions">
+        <li>What should it run on? We're weighing Farcaster, peer-to-peer protocols such as Bitsocial, and plain self-hosting.</li>
+        <li>How can two schools share files privately when neither one lists the other publicly?</li>
+        <li>How do you record contributions and promises without exposing a single child?</li>
+        <li>What file formats make card art and card text easy to print anywhere?</li>
+      </ul>
+      <div class="ss-actions">
+        <a href="mailto:james@steamhead.space?subject=Seed%20Swap" class="btn btn--primary">Email James</a>
+        <a href={repo} class="btn btn--outline" target="_blank" rel="noopener">Design notes on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       DETAILS
+       =================================================================== -->
+  <section class="section" aria-label="The details">
+    <div class="container ss-prose">
+      <h2>The details</h2>
+      <hr class="accent-rule" />
+
+      <h3>Where it stands</h3>
+      <p>
+        Nothing is built yet. Seed Swap is a design we're about to test in
+        SteamHead's own makerspace classes, a piece at a time, starting with
+        card games between schools we already teach at. Each piece gets tried
+        in a classroom before the next one is built.
+      </p>
+
+      <h3>Why asynchronous</h3>
+      <p>
+        If classes had to be online at the same moment, collaboration would be
+        limited to the hours two teachers could line up. Working
+        asynchronously means a class can ask, carry on with other parts of its
+        project, and find submissions waiting next time. Planning a project so
+        you're never stuck waiting is a skill worth teaching in its own right.
+      </p>
+
+      <h3>What makes a good ask</h3>
+      <p>
+        It has clear edges, it says what "done" looks like (size, format,
+        theme), it doesn't block the class that asked, and a helper can finish
+        it in one class period.
+      </p>
+
+      <h3>No scores, more hands</h3>
+      <p>
+        Submissions are never graded. If something needs more work, the only
+        signal is a simple "needs more hands" flag, which invites more helpers
+        to join the original student rather than replace them. The record
+        shows who took part, not how well. Helpers stay motivated by seeing
+        what their work made possible: the receiving class reports back with
+        the finished cards and how the game played, without showing any
+        child's face, name or voice.
+      </p>
+
+      <h3>Privacy</h3>
+      <p>
+        The first version is for teachers only: teachers connect their
+        classes, share work privately, and run the exchange. Students would
+        come later, inside a space their teachers control. Parents would be
+        able to see their own child's work. Two schools that know each other
+        connect on purpose, by exchanging an invitation; schools are never
+        listed publicly.
+      </p>
+
+      <h3>Where AI fits</h3>
+      <p>
+        The illustrations on this page were generated with AI. AI-made card
+        art and card text are allowed in swaps too, because the measure is
+        whether the game is fun, not whether it's an art lesson. Later, AI may
+        match classes and break big asks into smaller ones, always with a
+        teacher approving. It would run on models the school approves, with
+        self-hosted models as the default.
+      </p>
+
+      <h3>Inspirations</h3>
+      <ul class="ss-inspo">
+        <li><a href="https://www.grassrootseconomics.org/" target="_blank" rel="noopener">Grassroots Economics</a> and its Sarafu network, whose commitment pooling (communities trading promises of goods and services) is the model for seeds.</li>
+        <li><a href="https://ns.com/" target="_blank" rel="noopener">Network School</a> and Balaji Srinivasan's <a href="https://thenetworkstate.com/" target="_blank" rel="noopener"><cite>The Network State</cite></a>, on communities that opt in and coordinate online first.</li>
+        <li>Project-based learning, the way SteamHead already teaches: long projects, student choice, real audiences.</li>
+        <li><a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a>, where children around the world already remix each other's projects.</li>
+        <li>Open-source pull requests: offer a change, and let the owner decide.</li>
+        <li>Cory Doctorow's novel <cite>Walkaway</cite> (2017), where people build together without keeping score.</li>
+        <li>Seed libraries and seed swaps, where gardeners share what grew and plant each other's harvests. The name comes from them.</li>
+      </ul>
+
+      <p class="text-muted ss-credit">Illustrations on this page: AI-generated with Canva for SteamHead. They show invented children, not our students.</p>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ---- hero ---- */
+  .ss-hero { aspect-ratio: auto; min-height: 0; padding-block: var(--space-lg); }
+  .ss-kicker {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-coral);
+    margin-bottom: var(--space-xs);
+  }
+  .ss-hero .btn { margin-right: var(--space-xs); margin-top: var(--space-xs); }
+
+  .ss-banner { background: var(--color-mint); }
+  .ss-banner img {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    border-radius: 0;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .ss-lead { font-size: var(--text-lg); color: var(--color-heading); }
+  .section--dark .ss-lead { color: var(--color-white); }
+
+  /* ---- loop diagram (conventions from how-it-works-pages.md) ---- */
+  .ss-diagram { margin: var(--space-md) 0 0; display: grid; gap: var(--space-sm); justify-items: center; }
+  .ss-diagram__scroll { width: 100%; display: flex; justify-content: center; }
+  .ss-diagram svg { width: 100%; max-width: 760px; height: auto; }
+  .ss-steps { display: none; list-style: none; padding: 0; width: 100%; gap: var(--space-xs); }
+  .ss-steps li {
+    background: var(--color-white);
+    border: 1.5px solid var(--color-dark);
+    border-radius: 6px;
+    padding: 0.6rem var(--space-sm);
+    display: grid;
+    gap: 0.1rem;
+  }
+  .ss-steps b { color: var(--color-heading); }
+  .ss-steps span { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .ss-steps .ss-steps__hi { background: var(--color-coral); border-color: var(--color-coral); }
+  .ss-steps .ss-steps__hi span { color: var(--color-black); }
+  @media (max-width: 640px) {
+    .ss-diagram__scroll { display: none; }
+    .ss-steps { display: grid; }
+  }
+  .ss-diagram figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    text-align: center;
+  }
+  .dg-box { fill: var(--color-white); stroke: var(--color-dark); stroke-width: 1.5; }
+  .dg-hi { fill: var(--color-coral); stroke: var(--color-coral); }
+  .dg-line { stroke: var(--color-dark); stroke-width: 1.5; }
+  .dg-line--dash { stroke-dasharray: 5 4; }
+  .dg-head { fill: var(--color-dark); }
+  .dg-t { font-family: var(--font-body); font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--color-heading); }
+  .dg-s { font-family: var(--font-body); font-size: 12px; text-anchor: middle; fill: var(--color-text-muted); }
+  .dg-hi-t, .dg-hi-s { fill: var(--color-black); }
+  .dg-edge { font-family: var(--font-body); font-size: 11px; fill: var(--color-text-muted); }
+
+  /* ---- slots board ---- */
+  .ss-board { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+  .ss-row__label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+  }
+  .ss-cards { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  .ss-card {
+    width: 126px;
+    aspect-ratio: 63 / 88;
+    border-radius: 8px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    border: 1.5px solid var(--color-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.6rem;
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .ss-card svg { width: 70%; height: auto; }
+  @media (max-width: 640px) {
+    .ss-cards { gap: var(--space-xs); }
+    .ss-card { width: calc((100% - 2 * var(--space-xs)) / 3); font-size: var(--text-xs); padding: 0.4rem; }
+  }
+  .ss-card--open {
+    border: 2px dashed var(--color-coral);
+    box-shadow: none;
+    background: var(--color-gray-light);
+  }
+  .ss-card--open b { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+  .ss-card--open small { font-weight: 500; font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ss-card--picked { border: 3px solid var(--color-coral); }
+  .ss-tag { font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); }
+  .ss-tag--picked { color: var(--color-black); background: var(--color-coral); padding: 0.1rem 0.5rem; border-radius: var(--radius); }
+  .ss-flow { font-weight: 700; color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
+  .ss-fill-teal { fill: var(--color-teal); }
+  .ss-fill-gold { fill: var(--color-yellow); }
+  .ss-fill-coral { fill: var(--color-coral); }
+  .ss-fill-black { fill: var(--color-black); }
+  .ss-stroke { fill: none; stroke: var(--color-black); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ss-note {
+    border-left: 3px solid var(--color-coral);
+    padding: 0.25rem 0 0.25rem var(--space-sm);
+    margin-top: var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  /* ---- roadmap ---- */
+  .ss-roadmap-title { margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
+  .ss-roadmap {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-xs);
+  }
+  .ss-roadmap li {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    padding: var(--space-sm);
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    border-top: 4px solid var(--color-gray-mid);
+  }
+  .ss-roadmap b {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+  .ss-roadmap span { font-size: var(--text-sm); font-weight: 600; color: var(--color-heading); }
+  .ss-roadmap .ss-roadmap__now { border-top-color: var(--color-coral); box-shadow: var(--shadow-card); }
+  .ss-roadmap .ss-roadmap__now b { color: var(--color-black); }
+  @media (max-width: 900px) {
+    .ss-roadmap { grid-template-columns: 1fr; }
+  }
+
+  /* ---- principles ---- */
+  .ss-principles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+  .ss-principles li { display: grid; gap: 0.35rem; align-content: start; }
+  .ss-principles svg { width: 48px; height: 48px; }
+  .ss-principles b { font-family: var(--font-heading); font-weight: 400; font-size: var(--text-xl); color: var(--color-heading); }
+  .ss-principles span { color: var(--color-text); }
+  .ss-icon { fill: none; stroke: var(--color-coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- get involved ---- */
+  .ss-questions { color: var(--color-gray-light); display: grid; gap: var(--space-xs); padding-left: 1.2rem; max-width: 68ch; margin-bottom: var(--space-md); }
+  .ss-actions .btn { margin-right: var(--space-xs); margin-top: var(--space-xs); }
+
+  /* ---- details ---- */
+  .ss-prose { max-width: 820px; }
+  .ss-prose h3 { margin-top: var(--space-md); margin-bottom: var(--space-xs); }
+  .ss-inspo { display: grid; gap: var(--space-xs); padding-left: 1.2rem; max-width: 68ch; }
+  .ss-credit { margin-top: var(--space-md); }
+</style>
