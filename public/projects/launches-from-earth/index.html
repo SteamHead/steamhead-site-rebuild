@@ -406,14 +406,11 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"sea", net:"2026-12-16T03:21:00Z", p:"time", veh:"Kinetica 1", who:"CAS Space",
-   mission:"2 satellites", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6 SAR Earth observation satellite\r\n* China Mobile 03 prototype LEO communications satellite"},
-  {site:"wal", net:"2026-12-16T17:30:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
-   mission:"Blizzard", orbit:"Suborbital", status:"Go for Launch",
+  {site:"wal", net:"2026-12-16T20:39:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"Blizzard", orbit:"Suborbital", status:"Payload Deployed",
    brief:"Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."},
-  {site:"vsfb", net:"2026-12-17T02:25:37Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-491", orbit:"Low Earth Orbit", status:"Go for Launch",
+  {site:"vsfb", net:"2026-12-17T06:19:16Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-491", orbit:"Low Earth Orbit", status:"Launch Successful",
    brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
   {site:"kou", net:"2026-12-18T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
@@ -586,6 +583,9 @@ const LAUNCHES = [
   {site:"vsfb", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"WSF-M2 & BLAZE-2 (USSF-178)", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Second Weather System Follow-on (WSF) satellite."},
+  {site:"tan", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"H3-22", who:"Mitsubishi Heavy Industries",
+   mission:"JSDF SDA satellite", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
+   brief:"Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 16 Dec 2026';
+    : '<b>Snapshot</b> · 17 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
