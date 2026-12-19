@@ -1,0 +1,1008 @@
+---
+/*
+  Family Maker Day in Astana — story page, System Upgrade initiative.
+
+  Written for people like Astana Hub's directors: high-level thinkers and
+  investors of money or time who are interested in what individual people do
+  at Network School. The page leaves an impression rather than pushing one
+  call to action; the light asks (follow RoboCode, contact James) sit inside
+  the text, with James's contact at the bottom.
+
+  Facts and permissions (James, 2026-12-18):
+  - Only Yertay and Carrie are named, and both agreed. No other people.
+  - Partners appear by name only. Logos wait until each partner has seen
+    this page and agreed.
+  - RoboCode: Instagram only. No address (they move in January 2027).
+  - No attendance numbers or age ranges for the two pre-events.
+  - SteamHead writes as Network School attendees, never on its behalf.
+  - Carrie checked the station PDFs: everything in them is shareable.
+
+  Languages: English is the source. Russian and Kazakh are Claude's
+  translations and need a native speaker's review before they are relied on.
+  All three render into the page; a small script shows one (?lang=ru|kk,
+  remembered in localStorage). Without JavaScript the English shows.
+
+  Downloads are served from R2 (FILES_BASE), not this repo: the files total
+  about 110 MB and two exceed the 25 MiB static-asset limit. While FILES_BASE
+  is blank the list shows without links.
+
+  Feedback posts to the separate `steamhead-site-feedback` Worker
+  (workers/site-feedback/). While FEEDBACK_ENDPOINT is blank the form hides.
+
+  Illustrations are AI-generated in Canva and credited on the page. They
+  show invented people. Every colour is a global.css token; the page accent
+  is Upgrade Magenta (--color-init-upgrade), System Upgrade's colour.
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const FILES_BASE = '';          // e.g. https://files.steamhead.space/astana-2026
+const FEEDBACK_ENDPOINT = '';   // e.g. https://steamhead-site-feedback.james-068.workers.dev/feedback
+const PAGE_PATH = '/familymakerdayinastana/';
+const ROBOCODE_IG = 'https://www.instagram.com/robocode.academy/';
+const CONTACT = 'mailto:james@steamhead.space?subject=Family%20Maker%20Day%20in%20Astana';
+
+type Lang = 'en' | 'ru' | 'kk';
+const LANGS: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'ru', label: 'Русский' },
+  { code: 'kk', label: 'Қазақша' },
+];
+
+/* Files, in the order they appear. `size` is in MB, from the copies
+   downloaded 2026-12-18. */
+const files = [
+  { group: 'kit', file: 'family-maker-day-menu.pdf',             size: 2.3,  key: 'menu' },
+  { group: 'kit', file: 'family-maker-day-station-posters.pdf',  size: 15.5, key: 'posters' },
+  { group: 'kit', file: 'family-maker-day-explore-stations.pdf', size: 5.6,  key: 'explore' },
+  { group: 'kit', file: 'family-maker-day-templates.pdf',        size: 6.5,  key: 'templates' },
+  { group: 'kit', file: 'family-maker-day-pedagogy.pdf',         size: 5.6,  key: 'pedagogy' },
+  { group: 'rc',  file: 'robocode-big-rocket-template.pdf',      size: 0.01, key: 'rocket' },
+  { group: 'rc',  file: 'robocode-big-spaceship.pdf',            size: 26.7, key: 'spaceship' },
+  { group: 'rc',  file: 'robocode-zipline-man.pdf',              size: 30.3, key: 'zipline' },
+  { group: 'rc',  file: 'robocode-sound-mapping.pdf',            size: 19.2, key: 'sound' },
+];
+
+const T = {
+  en: {
+    kicker: 'System Upgrade · Astana, Kazakhstan · December 2026',
+    title: 'Family Maker Day in Astana',
+    tagline: 'Hands-on learning, built with the people who live here.',
+    heroAlt: 'Illustration: families build paper buildings, cardboard rockets and small robots at a long table, with the Astana skyline at sunset through the window behind them.',
+
+    introH: 'Ask first, then build',
+    intro: [
+      'This December, SteamHead co-founders <a href="/people/james/">James</a> and <a href="/people/carrie-leung/">Carrie</a> were in Astana as attendees of Network School. We wanted to make something useful for the children growing up around it: a set of maker activities families could do together.',
+      'Many people at Network School have travelled here from other countries, and so had we. So before writing a single worksheet, we went out and met the people already building Astana\'s learning community, and asked what they wanted for it. This page is the story of who we met, what they taught us, and what we made together.',
+    ],
+
+    hubH: 'A long view, from Astana Hub',
+    hub: [
+      'We talked with the Astana Hub foundation about their educational goals for the city. Astana Hub, Kazakhstan\'s technology park, already runs coding and AI programmes for school students, startup courses that teach young people how technology companies begin, and, through the alem.ai foundation, free creative-technology centres like TUMO Astana.',
+      'What stayed with us was how far ahead they are looking. They want to tell long stories: a six- or seven-year-old starting today on a path that carries them, step by step, into adult life as an inventor and entrepreneur.',
+    ],
+    hubQuote: 'A one-off workshop is a nice afternoon. A box of activities that stays behind is a step on that path.',
+    hubAfter: 'That changed how we worked. We designed activities and activity boxes that can be left with the community, not just run once. It also sent us back to every connection we had made in Kazakhstan, to ask how each one could keep helping after we leave.',
+
+    helpersH: 'The people who made it possible',
+    helpersLead: 'Every station at Family Maker Day leaned on someone local.',
+    partners: [
+      {
+        name: 'AITU FabLab',
+        where: 'Astana IT University',
+        items: [
+          '3D-printed parts for our activities, plus advice on getting good prints',
+          'Soldering: wires onto a whole batch of the little yellow TT motors',
+          'Testing which connections hold up in children\'s hands',
+          'Where to buy local supplies, down to the right paper tape',
+        ],
+      },
+      {
+        name: 'Astana Hub',
+        where: 'Technology park and foundation',
+        items: [
+          'Their goals for the young people of this community',
+          'The long-term view that shaped our activity boxes',
+        ],
+      },
+      {
+        name: 'American Corner and Maker Space',
+        where: 'Gumilyov Eurasian National University library',
+        items: [
+          'An open, welcoming makerspace and a natural fit for SteamHead\'s values',
+          'A screening of an AI film competition, full of Kazakh stories and culture told with new tools',
+        ],
+      },
+      {
+        name: 'RoboCode',
+        where: 'Robotics and engineering school for children',
+        items: [
+          'Donated materials for our Network School classes',
+          'Donated three of their own activities, with instructions, to try with families',
+          'Drove us to an electronics market, translated, and helped us find every part',
+        ],
+      },
+    ],
+
+    fablabAlt: 'Illustration: hands at a workbench solder wires onto a yellow gear motor and test it with a multimeter, beside a 3D printer and rolls of paper tape.',
+    fablabCap: 'A lot of the real work happened at a fab lab bench.',
+
+    rcH: 'Yertay and RoboCode',
+    rc: [
+      'Yertay founded RoboCode, a school where children learn robotics and engineering by building. We spent hours comparing notes on what students do in each of our programmes, and found we share a great deal: learning by making, letting children choose their own challenge, and treating mistakes as part of the work.',
+      'Then Yertay went much further than advice. He drove us across the city to an electronics market, translated what we were looking for, helped us secure every part, and donated materials, plus three of RoboCode\'s own activities, so families at Network School could try them. They became the RoboCode stations on the day.',
+    ],
+    rcFollow: 'You can follow RoboCode on Instagram:',
+    rcHandle: '@robocode.academy',
+
+    amcH: 'Stories in a new medium',
+    amc: 'At the American Corner and Maker Space we watched films from an AI filmmaking competition. It was lovely to see Kazakh culture front and centre: imaginative stories, made with high-quality tools, showing technology and local people together.',
+
+    eventsH: 'Two warm-up days',
+    eventsLead: 'Before Family Maker Day, we ran two smaller sessions at Network School to try the activities out.',
+    ev1Date: '11 December',
+    ev1H: 'OctoStudio coding',
+    ev1: [
+      'One maker took a photograph of the Network School café: the coffee counter, the tables, the room everyone passes through. Everyone else drew characters and food on paper, and we brought all of it into a single OctoStudio game shown on the big TV.',
+      'One character worked behind the coffee counter. The others were customers. Food people wished the café served floated and spun across the screen and turned up on menus, and several characters said or did very silly things.',
+    ],
+    ev1Alt: 'Illustration: a hand-drawn café game: a character behind the coffee counter, animal customers in line, and food and menus floating across the wall.',
+    ev2Date: '15 December',
+    ev2H: 'Open Make day',
+    ev2: 'We brought small stuffed animals, and makers built them vehicles. Little cardboard cars, driven by the same yellow TT motors the FabLab helped us solder, carried their plush passengers around the room.',
+    ev2Alt: 'Illustration: cardboard cars driven by yellow gear motors carry a stuffed bear, bunny and fox across a classroom floor.',
+    eventsAfter: 'The people who came made wonderful things, told us how much they enjoyed the classes, and asked for more.',
+
+    kitH: 'The Family Maker Day kit',
+    kitLead: 'Sixteen stations, printed in English and Kazakh side by side, so children and grown-ups can each read in their own language.',
+    kitPoints: [
+      'Children choose their own challenge',
+      'Families make side by side',
+      'Every station adds to one shared Future NS City',
+      'Four approaches, blended: Design Thinking, Project-Based Learning, MIT\'s Lifelong Kindergarten, and Montessori',
+    ],
+    stationsH: 'The stations',
+    rcStations: 'RoboCode stations',
+    stations: [
+      'Future NS City', 'Copper Circuit Art', 'Paper Wearables', 'Stuffy Maker',
+      'Stuffy Shuttle', 'Marble Run Wall', 'Fractal Necklaces', 'Tallest Paper Tower',
+      'Scribble Bot', 'OctoStudio', 'micro:bit', 'Tinkercad 3D',
+      'Rocket Launch', 'High Wire Walker', 'Sound Station', 'Invent your own!',
+    ],
+
+    dlH: 'Download the worksheets',
+    dlLead: 'Print them, use them, adapt them. Everything is in colour.',
+    dlKit: 'Family Maker Day kit',
+    dlRc: 'RoboCode stations',
+    dlPending: 'Downloads are being set up and will appear here shortly.',
+    fileNames: {
+      menu: 'Menu and station checklist',
+      posters: 'Station posters',
+      explore: 'Explore stations (OctoStudio, micro:bit, Tinkercad and more)',
+      templates: 'Templates: shape nets and paper circuits',
+      pedagogy: 'For grown-ups: why we blend four approaches',
+      rocket: 'Big Rocket template',
+      spaceship: 'Big Spaceship',
+      zipline: 'Zipline Man',
+      sound: 'Sound Mapping',
+    },
+    mb: 'MB',
+
+    aheadH: 'Thinking about your own community',
+    ahead: [
+      'Astana is growing fast, and so is its population of children. It already has people who want to teach them: universities with fab labs, a technology park with a long view, a makerspace open to everyone, and small schools like RoboCode run by people who care.',
+      'Communities like Network School bring in people from all over the world, often for a short time. We think there is a lot of value in doing some of the footwork for them: finding the local institutions that are already doing great work, so newcomers can learn from them and support them. Speaking only for ourselves, as attendees, we would love to see more partnerships between communities like Network School and local schools like RoboCode.',
+      'If you are building a learning community of your own, here or anywhere, we hope this gives you a few ideas. And if you would like to compare notes, <a href="' + CONTACT + '">we would be glad to hear from you</a>.',
+    ],
+
+    fbH: 'Tell us what you think',
+    fbLead: 'Notice something to fix, or have an idea for this page? Leave a note. We read every one.',
+    fbName: 'Your name (optional)',
+    fbText: 'Your note',
+    fbSend: 'Send',
+    fbSending: 'Sending…',
+    fbOk: 'Thank you! Your note has been sent.',
+    fbErr: 'Sorry, that did not send. Please try again, or email James.',
+    fbRate: 'That is plenty for now. Please try again later.',
+
+    contactH: 'Contact',
+    contact: 'James Simpson, SteamHead',
+    contactBtn: 'Email James',
+
+    creditsH: 'Credits and licence',
+    credits: [
+      'Illustrations on this page are AI-generated with Canva for SteamHead. They show invented people, not real children.',
+      'SteamHead\'s worksheets are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The paper-circuit templates are adapted from <a href="https://chibitronics.com/templates">Chibitronics\' free templates</a> and stay under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See our <a href="/license/">licence page</a>.',
+      'The RoboCode stations come from RoboCode\'s activities, shared with SteamHead for these classes.',
+    ],
+  },
+
+  ru: {
+    kicker: 'System Upgrade · Астана, Казахстан · декабрь 2026',
+    title: 'Семейный мейкер-день в Астане',
+    tagline: 'Обучение руками, созданное вместе с теми, кто здесь живёт.',
+    heroAlt: 'Иллюстрация: семьи собирают бумажные дома, картонные ракеты и маленьких роботов за длинным столом; за окном — Астана на закате.',
+
+    introH: 'Сначала спросить, потом строить',
+    intro: [
+      'В декабре сооснователи SteamHead <a href="/people/james/">Джеймс</a> и <a href="/people/carrie-leung/">Кэрри</a> были в Астане как участники Network School. Мы хотели сделать что-то полезное для детей, которые растут рядом: набор мейкерских занятий, которые семьи могут делать вместе.',
+      'Многие в Network School приехали из других стран, и мы тоже. Поэтому, прежде чем написать хоть одно задание, мы встретились с людьми, которые уже строят образовательное сообщество Астаны, и спросили, чего они хотят для него. Эта страница — о том, кого мы встретили, чему они нас научили и что мы сделали вместе.',
+    ],
+
+    hubH: 'Взгляд вдаль от Astana Hub',
+    hub: [
+      'Мы говорили с фондом Astana Hub о его образовательных целях для города. Astana Hub, технопарк Казахстана, уже проводит программы по программированию и ИИ для школьников, стартап-курсы о том, как рождаются технологические компании, а через фонд alem.ai — бесплатные центры креативных технологий, такие как TUMO Astana.',
+      'Больше всего нас впечатлило, как далеко они смотрят. Они хотят рассказывать длинные истории: ребёнок шести-семи лет начинает сегодня путь, который шаг за шагом приведёт его во взрослую жизнь изобретателя и предпринимателя.',
+    ],
+    hubQuote: 'Разовый мастер-класс — это приятный вечер. Коробка с занятиями, которая остаётся, — это шаг на этом пути.',
+    hubAfter: 'Это изменило нашу работу. Мы сделали занятия и наборы, которые можно оставить сообществу, а не провести один раз. И мы заново посмотрели на все связи, которые появились у нас в Казахстане: как каждая из них может помогать и после нашего отъезда.',
+
+    helpersH: 'Люди, благодаря которым всё получилось',
+    helpersLead: 'Каждая станция мейкер-дня опиралась на кого-то из местных.',
+    partners: [
+      {
+        name: 'AITU FabLab',
+        where: 'Astana IT University',
+        items: [
+          '3D-печать деталей для занятий и советы, как печатать хорошо',
+          'Пайка: провода на целую партию маленьких жёлтых моторов TT',
+          'Проверка, какие соединения выдерживают детские руки',
+          'Где купить местные материалы, вплоть до нужного бумажного скотча',
+        ],
+      },
+      {
+        name: 'Astana Hub',
+        where: 'Технопарк и фонд',
+        items: [
+          'Их цели для молодёжи этого сообщества',
+          'Долгосрочный взгляд, который определил наши наборы',
+        ],
+      },
+      {
+        name: 'American Corner и Maker Space',
+        where: 'Библиотека ЕНУ им. Л. Н. Гумилёва',
+        items: [
+          'Открытое, гостеприимное пространство, близкое ценностям SteamHead',
+          'Показ фильмов конкурса ИИ-кино, полных казахских историй и культуры',
+        ],
+      },
+      {
+        name: 'RoboCode',
+        where: 'Школа робототехники и инженерии для детей',
+        items: [
+          'Подарили материалы для наших занятий в Network School',
+          'Подарили три своих занятия с инструкциями, чтобы попробовать с семьями',
+          'Отвезли нас на рынок электроники, переводили и помогли найти каждую деталь',
+        ],
+      },
+    ],
+
+    fablabAlt: 'Иллюстрация: руки за верстаком припаивают провода к жёлтому мотору и проверяют его мультиметром рядом с 3D-принтером и рулонами бумажного скотча.',
+    fablabCap: 'Большая часть настоящей работы прошла за верстаком фаблаба.',
+
+    rcH: 'Ертай и RoboCode',
+    rc: [
+      'Ертай основал RoboCode — школу, где дети изучают робототехнику и инженерию, создавая своими руками. Мы часами сравнивали, чем занимаются ученики в наших программах, и нашли много общего: учиться через создание, давать детям самим выбирать задачу и считать ошибки частью работы.',
+      'А потом Ертай сделал гораздо больше, чем дал совет. Он отвёз нас через весь город на рынок электроники, переводил, помог найти все детали и подарил материалы, а также три занятия RoboCode, чтобы семьи в Network School могли их попробовать. В мейкер-день они стали станциями RoboCode.',
+    ],
+    rcFollow: 'Подписывайтесь на RoboCode в Instagram:',
+    rcHandle: '@robocode.academy',
+
+    amcH: 'Истории в новом жанре',
+    amc: 'В American Corner и Maker Space мы смотрели фильмы конкурса ИИ-кино. Было очень приятно видеть казахскую культуру в центре внимания: истории с фантазией, сделанные на высоком уровне, где технологии и местные жители вместе.',
+
+    eventsH: 'Два разогревочных дня',
+    eventsLead: 'Перед мейкер-днём мы провели в Network School два небольших занятия, чтобы опробовать задания.',
+    ev1Date: '11 декабря',
+    ev1H: 'Программирование в OctoStudio',
+    ev1: [
+      'Один участник сфотографировал кафе Network School: кофейную стойку, столы, место, через которое проходят все. Остальные нарисовали на бумаге персонажей и еду, и мы собрали всё это в одну игру OctoStudio на большом экране.',
+      'Один персонаж работал за кофейной стойкой, остальные были покупателями. Еда, которую люди хотели бы видеть в кафе, летала и кружилась по экрану и появлялась в меню, а несколько персонажей говорили и делали очень смешные вещи.',
+    ],
+    ev1Alt: 'Иллюстрация: нарисованная игра-кафе — персонаж за кофейной стойкой, очередь из зверей-покупателей, а по стене летают еда и меню.',
+    ev2Date: '15 декабря',
+    ev2H: 'День свободного творчества',
+    ev2: 'Мы принесли маленьких мягких игрушек, а участники построили для них машины. Картонные машинки на тех же жёлтых моторах TT, которые помог спаять фаблаб, возили плюшевых пассажиров по комнате.',
+    ev2Alt: 'Иллюстрация: картонные машинки на жёлтых моторах везут плюшевых медведя, зайца и лису по полу класса.',
+    eventsAfter: 'Те, кто пришёл, сделали замечательные вещи, рассказали, как им понравились занятия, и попросили ещё.',
+
+    kitH: 'Набор «Семейный мейкер-день»',
+    kitLead: 'Шестнадцать станций, напечатанных на английском и казахском рядом, чтобы и дети, и взрослые читали на своём языке.',
+    kitPoints: [
+      'Дети сами выбирают задачу',
+      'Семьи создают вместе',
+      'Каждая станция дополняет общий «Город будущего NS»',
+      'Четыре подхода вместе: дизайн-мышление, проектное обучение, «Lifelong Kindergarten» MIT и Монтессори',
+    ],
+    stationsH: 'Станции',
+    rcStations: 'Станции RoboCode',
+    stations: [
+      'Город будущего NS', 'Рисунок с медными цепями', 'Бумажная одежда', 'Создай игрушку',
+      'Шаттл для игрушки', 'Стена с шариковым треком', 'Фрактальные ожерелья', 'Самая высокая бумажная башня',
+      'Робот-художник', 'OctoStudio', 'micro:bit', 'Tinkercad 3D',
+      'Запуск ракеты', 'Канатоходец', 'Звуковая станция', 'Придумай свою!',
+    ],
+
+    dlH: 'Скачать задания',
+    dlLead: 'Печатайте, используйте, адаптируйте. Всё в цвете. Задания на английском и казахском.',
+    dlKit: 'Набор «Семейный мейкер-день»',
+    dlRc: 'Станции RoboCode',
+    dlPending: 'Скачивание настраивается, файлы скоро появятся здесь.',
+    fileNames: {
+      menu: 'Меню и список станций',
+      posters: 'Плакаты станций',
+      explore: 'Цифровые станции (OctoStudio, micro:bit, Tinkercad и другие)',
+      templates: 'Шаблоны: развёртки фигур и бумажные схемы',
+      pedagogy: 'Для взрослых: почему мы сочетаем четыре подхода',
+      rocket: 'Шаблон большой ракеты',
+      spaceship: 'Большой космический корабль',
+      zipline: 'Человек на тросе',
+      sound: 'Звуковая карта',
+    },
+    mb: 'МБ',
+
+    aheadH: 'Подумайте о своём сообществе',
+    ahead: [
+      'Астана быстро растёт, и детей в ней становится всё больше. Здесь уже есть люди, которые хотят их учить: университеты с фаблабами, технопарк с долгосрочным видением, открытый для всех мейкерспейс и небольшие школы вроде RoboCode, которыми руководят неравнодушные люди.',
+      'Сообщества вроде Network School собирают людей со всего мира, часто ненадолго. Мы видим большую пользу в том, чтобы сделать за них часть работы: найти местные организации, которые уже делают отличное дело, чтобы новые люди могли у них учиться и поддерживать их. Говоря только от себя, как участники, мы были бы рады видеть больше партнёрств между сообществами вроде Network School и местными школами вроде RoboCode.',
+      'Если вы строите своё образовательное сообщество, здесь или где угодно, надеемся, эта страница подскажет вам пару идей. А если захотите обменяться опытом, <a href="' + CONTACT + '">будем рады вашему письму</a>.',
+    ],
+
+    fbH: 'Поделитесь мнением',
+    fbLead: 'Заметили, что исправить, или есть идея для этой страницы? Оставьте сообщение. Мы читаем каждое.',
+    fbName: 'Ваше имя (необязательно)',
+    fbText: 'Ваше сообщение',
+    fbSend: 'Отправить',
+    fbSending: 'Отправка…',
+    fbOk: 'Спасибо! Сообщение отправлено.',
+    fbErr: 'Не удалось отправить. Попробуйте ещё раз или напишите Джеймсу.',
+    fbRate: 'На сейчас достаточно. Попробуйте позже.',
+
+    contactH: 'Контакты',
+    contact: 'Джеймс Симпсон, SteamHead',
+    contactBtn: 'Написать Джеймсу',
+
+    creditsH: 'Авторство и лицензия',
+    credits: [
+      'Иллюстрации на этой странице созданы ИИ в Canva для SteamHead. На них вымышленные люди, а не настоящие дети.',
+      'Задания SteamHead распространяются по лицензии <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>. Шаблоны бумажных схем основаны на <a href="https://chibitronics.com/templates">бесплатных шаблонах Chibitronics</a> и остаются под <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru">CC BY-NC-SA 4.0</a>. Подробнее на <a href="/license/">странице лицензии</a>.',
+      'Станции RoboCode основаны на занятиях RoboCode, которыми школа поделилась со SteamHead для этих уроков.',
+    ],
+  },
+
+  kk: {
+    kicker: 'System Upgrade · Астана, Қазақстан · 2026 жылғы желтоқсан',
+    title: 'Астанадағы отбасылық мейкер күні',
+    tagline: 'Осында тұратын адамдармен бірге жасалған, қолмен үйрену.',
+    heroAlt: 'Иллюстрация: отбасылар ұзын үстел басында қағаз үйлер, картон зымырандар мен кішкентай роботтар жасап жатыр; терезеден күн батқандағы Астана көрінеді.',
+
+    introH: 'Алдымен сұра, содан кейін жаса',
+    intro: [
+      'Желтоқсанда SteamHead-тің негізін қалаушылар <a href="/people/james/">Джеймс</a> пен <a href="/people/carrie-leung/">Кэрри</a> Астанада Network School қатысушылары ретінде болды. Біз айналада өсіп келе жатқан балаларға пайдалы бірдеңе жасағымыз келді: отбасылар бірге орындай алатын мейкер сабақтарының жиынтығы.',
+      'Network School-дағы көп адам басқа елдерден келген, біз де солай. Сондықтан бір де бір тапсырма жазбас бұрын, Астананың білім қауымдастығын құрып жүрген адамдармен кездесіп, олардың не қалайтынын сұрадық. Бұл бет — кімдерді кездестіргеніміз, олардың бізге не үйреткені және бірге не жасағанымыз туралы.',
+    ],
+
+    hubH: 'Astana Hub-тың алысқа қараған көзқарасы',
+    hub: [
+      'Біз Astana Hub қорымен олардың қалаға арналған білім беру мақсаттары туралы сөйлестік. Қазақстанның технопаркі Astana Hub қазірдің өзінде мектеп оқушыларына бағдарламалау мен ЖИ бағдарламаларын, технологиялық компаниялардың қалай басталатынын үйрететін стартап курстарын, ал alem.ai қоры арқылы TUMO Astana сияқты тегін креативті технологиялар орталықтарын өткізеді.',
+      'Бізді ең қатты әсерлендіргені — олардың қаншалықты алысқа қарайтыны. Олар ұзақ әңгімелер айтқысы келеді: бүгін алты-жеті жастағы бала бастаған жол оны қадам сайын өнертапқыш пен кәсіпкердің ересек өміріне жеткізеді.',
+    ],
+    hubQuote: 'Бір реттік шеберлік сабағы — жақсы бір күн. Артта қалатын сабақтар қорабы — сол жолдағы бір қадам.',
+    hubAfter: 'Бұл біздің жұмысымызды өзгертті. Біз бір рет өткізіп қана қоймай, қауымдастыққа қалдыруға болатын сабақтар мен жиынтықтар жасадық. Сондай-ақ Қазақстандағы әр байланысымызға қайта қарап, әрқайсысы біз кеткеннен кейін де қалай көмектесе алатынын ойладық.',
+
+    helpersH: 'Мұның бәрін мүмкін еткен адамдар',
+    helpersLead: 'Мейкер күнінің әр станциясы жергілікті біреудің көмегіне сүйенді.',
+    partners: [
+      {
+        name: 'AITU FabLab',
+        where: 'Astana IT University',
+        items: [
+          'Сабақтарымызға арналған бөлшектерді 3D басып шығару және жақсы басып шығару бойынша кеңес',
+          'Дәнекерлеу: бір топ кішкентай сары TT моторларына сымдар',
+          'Қандай қосылыстар балалардың қолына төзімді екенін сынау',
+          'Жергілікті материалдарды, тіпті қажетті қағаз скотчты қайдан сатып алуға болатыны',
+        ],
+      },
+      {
+        name: 'Astana Hub',
+        where: 'Технопарк және қор',
+        items: [
+          'Осы қауымдастықтың жастарына арналған мақсаттары',
+          'Біздің жиынтықтарымызды қалыптастырған ұзақ мерзімді көзқарас',
+        ],
+      },
+      {
+        name: 'American Corner және Maker Space',
+        where: 'Л. Н. Гумилев атындағы ЕҰУ кітапханасы',
+        items: [
+          'SteamHead құндылықтарына жақын, ашық әрі қонақжай кеңістік',
+          'Қазақ әңгімелері мен мәдениетіне толы ЖИ-кино байқауының фильмдерін көрсету',
+        ],
+      },
+      {
+        name: 'RoboCode',
+        where: 'Балаларға арналған робототехника және инженерия мектебі',
+        items: [
+          'Network School-дағы сабақтарымызға материалдар сыйлады',
+          'Отбасылармен байқап көру үшін өздерінің үш сабағын нұсқаулығымен сыйлады',
+          'Бізді электроника базарына апарып, аударып, әр бөлшекті табуға көмектесті',
+        ],
+      },
+    ],
+
+    fablabAlt: 'Иллюстрация: верстак басындағы қолдар сары моторға сым дәнекерлеп, оны мультиметрмен тексеріп жатыр; қасында 3D принтер мен қағаз скотч орамдары.',
+    fablabCap: 'Нағыз жұмыстың көбі фаблаб верстагында өтті.',
+
+    rcH: 'Ертай және RoboCode',
+    rc: [
+      'Ертай RoboCode мектебін құрды. Онда балалар робототехника мен инженерияны өз қолымен жасай отырып үйренеді. Біз екі бағдарламадағы оқушылардың не істейтінін сағаттап салыстырып, көп ортақ нәрсе таптық: жасау арқылы үйрену, балаларға тапсырманы өздері таңдауға мүмкіндік беру және қателікті жұмыстың бір бөлігі деп санау.',
+      'Содан кейін Ертай кеңестен әлдеқайда көп нәрсе жасады. Ол бізді қаланың арғы шетіндегі электроника базарына апарып, аударып, барлық бөлшекті табуға көмектесті, сондай-ақ Network School-дағы отбасылар байқап көруі үшін материалдар мен RoboCode-тың үш сабағын сыйлады. Мейкер күнінде олар RoboCode станцияларына айналды.',
+    ],
+    rcFollow: 'RoboCode-ты Instagram-да бақылаңыз:',
+    rcHandle: '@robocode.academy',
+
+    amcH: 'Жаңа тәсілмен айтылған әңгімелер',
+    amc: 'American Corner және Maker Space-те біз ЖИ-кино байқауының фильмдерін көрдік. Қазақ мәдениетінің басты орында тұрғанын көру өте қуанышты болды: технология мен жергілікті адамдарды бірге көрсететін, жоғары деңгейде жасалған қиялға толы әңгімелер.',
+
+    eventsH: 'Екі дайындық күні',
+    eventsLead: 'Мейкер күнінің алдында біз тапсырмаларды сынап көру үшін Network School-да екі шағын сабақ өткіздік.',
+    ev1Date: '11 желтоқсан',
+    ev1H: 'OctoStudio-да бағдарламалау',
+    ev1: [
+      'Бір қатысушы Network School кафесін суретке түсірді: кофе үстелін, үстелдерді, бәрі өтетін орынды. Қалғандары қағазға кейіпкерлер мен тағамдар салды, ал біз мұның бәрін үлкен экрандағы бір OctoStudio ойынына жинадық.',
+      'Бір кейіпкер кофе үстелінің артында жұмыс істеді, қалғандары тұтынушылар болды. Адамдар кафеде көргісі келген тағамдар экранда ұшып, айналып, мәзірлерде пайда болды, ал бірнеше кейіпкер өте күлкілі нәрселер айтып, істеді.',
+    ],
+    ev1Alt: 'Иллюстрация: қолдан салынған кафе ойыны — кофе үстелінің артындағы кейіпкер, кезекте тұрған аң-тұтынушылар, ал қабырғада тағамдар мен мәзірлер ұшып жүр.',
+    ev2Date: '15 желтоқсан',
+    ev2H: 'Еркін шығармашылық күні',
+    ev2: 'Біз кішкентай жұмсақ ойыншықтар әкелдік, ал қатысушылар оларға көлік жасады. Фаблаб дәнекерлеуге көмектескен сол сары TT моторларымен жүретін картон көліктер жұмсақ жолаушыларын бөлме ішінде тасыды.',
+    ev2Alt: 'Иллюстрация: сары моторлы картон көліктер жұмсақ аю, қоян және түлкіні сынып еденімен алып жүр.',
+    eventsAfter: 'Келгендер керемет нәрселер жасады, сабақтар қатты ұнағанын айтып, тағы өткізуді сұрады.',
+
+    kitH: '«Отбасылық мейкер күні» жиынтығы',
+    kitLead: 'Ағылшын және қазақ тілдерінде қатар басылған он алты станция, балалар да, ересектер де өз тілінде оқи алады.',
+    kitPoints: [
+      'Балалар тапсырманы өздері таңдайды',
+      'Отбасылар бірге жасайды',
+      'Әр станция ортақ «Болашақтағы NS қаласына» қосылады',
+      'Төрт тәсіл біріктірілген: дизайндық ойлау, жобалық оқыту, MIT-тің «Өмір бойғы балабақшасы» және Монтессори',
+    ],
+    stationsH: 'Станциялар',
+    rcStations: 'RoboCode станциялары',
+    stations: [
+      'Болашақтағы NS қаласы', 'Мыс тізбекті сурет', 'Қағаз киім-әшекей', 'Ойыншық кейіпкер жаса',
+      'Ойыншық шаттлы', 'Қабырғадағы шарик жолы', 'Фрактал алқалар', 'Ең биік қағаз мұнара',
+      'Суретші бот', 'OctoStudio', 'micro:bit', 'Tinkercad: 3D дизайн',
+      'Зымыран ұшыру', 'Аспа арқанмен жүруші', 'Дыбыс станциясы', 'Өзіңнікін ойлап тап!',
+    ],
+
+    dlH: 'Тапсырмаларды жүктеп алу',
+    dlLead: 'Басып шығарыңыз, қолданыңыз, бейімдеңіз. Бәрі түрлі түсті.',
+    dlKit: '«Отбасылық мейкер күні» жиынтығы',
+    dlRc: 'RoboCode станциялары',
+    dlPending: 'Жүктеу баптаулары жасалып жатыр, файлдар жақында осында пайда болады.',
+    fileNames: {
+      menu: 'Мәзір және станциялар тізімі',
+      posters: 'Станция плакаттары',
+      explore: 'Цифрлық станциялар (OctoStudio, micro:bit, Tinkercad және т.б.)',
+      templates: 'Үлгілер: пішін жазбалары және қағаз тізбектер',
+      pedagogy: 'Ата-аналарға: неге біз төрт тәсілді біріктіреміз',
+      rocket: 'Үлкен зымыран үлгісі',
+      spaceship: 'Үлкен ғарыш кемесі',
+      zipline: 'Аспа арқандағы адам',
+      sound: 'Дыбыс картасы',
+    },
+    mb: 'МБ',
+
+    aheadH: 'Өз қауымдастығыңыз туралы ойланыңыз',
+    ahead: [
+      'Астана тез өсіп келеді, балалар саны да көбейіп жатыр. Мұнда оларды оқытқысы келетін адамдар бар: фаблабы бар университеттер, алысқа қарайтын технопарк, бәріне ашық мейкерспейс және RoboCode сияқты жанашыр адамдар басқаратын шағын мектептер.',
+      'Network School сияқты қауымдастықтар әлемнің түкпір-түкпірінен адамдарды, көбіне қысқа уақытқа жинайды. Олар үшін жұмыстың бір бөлігін жасаудың пайдасы зор деп ойлаймыз: жақсы іс атқарып жүрген жергілікті ұйымдарды тауып, жаңа келгендер олардан үйреніп, оларды қолдай алатындай ету. Тек өз атымыздан, қатысушылар ретінде айтсақ, Network School сияқты қауымдастықтар мен RoboCode сияқты жергілікті мектептер арасындағы серіктестіктердің көбейгенін қалар едік.',
+      'Егер сіз де осында немесе басқа жерде өз білім қауымдастығыңызды құрып жатсаңыз, бұл бет сізге бірнеше ой салады деп үміттенеміз. Ал тәжірибе бөліскіңіз келсе, <a href="' + CONTACT + '">хатыңызды күтеміз</a>.',
+    ],
+
+    fbH: 'Пікіріңізді айтыңыз',
+    fbLead: 'Түзететін нәрсе байқадыңыз ба, әлде осы бетке идеяңыз бар ма? Хабарлама қалдырыңыз. Біз әрқайсысын оқимыз.',
+    fbName: 'Атыңыз (міндетті емес)',
+    fbText: 'Хабарламаңыз',
+    fbSend: 'Жіберу',
+    fbSending: 'Жіберілуде…',
+    fbOk: 'Рақмет! Хабарламаңыз жіберілді.',
+    fbErr: 'Кешіріңіз, жіберілмеді. Қайта көріңіз немесе Джеймске хат жазыңыз.',
+    fbRate: 'Әзірге жеткілікті. Кейінірек қайта көріңіз.',
+
+    contactH: 'Байланыс',
+    contact: 'Джеймс Симпсон, SteamHead',
+    contactBtn: 'Джеймске хат жазу',
+
+    creditsH: 'Авторлық және лицензия',
+    credits: [
+      'Бұл беттегі иллюстрациялар SteamHead үшін Canva-да ЖИ арқылы жасалған. Оларда нақты балалар емес, ойдан шығарылған адамдар бейнеленген.',
+      'SteamHead тапсырмалары <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.kk">CC BY-SA 4.0</a> лицензиясымен таратылады. Қағаз тізбек үлгілері <a href="https://chibitronics.com/templates">Chibitronics-тің тегін үлгілеріне</a> негізделген және <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.kk">CC BY-NC-SA 4.0</a> лицензиясында қалады. Толығырақ <a href="/license/">лицензия бетінде</a>.',
+      'RoboCode станциялары RoboCode-тың SteamHead-пен осы сабақтар үшін бөліскен сабақтарына негізделген.',
+    ],
+  },
+};
+
+const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
+---
+
+<BaseLayout
+  title="Family Maker Day in Astana"
+  description="How SteamHead built hands-on activities for families at Network School in Astana with help from AITU FabLab, Astana Hub, the American Corner and Maker Space, and RoboCode."
+>
+
+  <div class="fmd-langbar" role="group" aria-label="Language · Язык · Тіл">
+    <div class="container fmd-langbar__inner">
+      {LANGS.map((l) => (
+        <button type="button" class="fmd-langbtn" data-set-lang={l.code} lang={l.code} aria-pressed={l.code === 'en' ? 'true' : 'false'}>{l.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {LANGS.map(({ code }) => {
+    const t = T[code];
+    return (
+      <div class="fmd-lang" lang={code} data-lang={code} hidden={code !== 'en'}>
+
+        <section class="hero fmd-hero" aria-label={t.title}>
+          <div class="container hero__content">
+            <p class="fmd-kicker">{t.kicker}</p>
+            <h1>{t.title}</h1>
+            <p class="hero__tagline">{t.tagline}</p>
+          </div>
+        </section>
+
+        <section class="fmd-banner" aria-hidden="false">
+          <img src="/images/familymakerdayinastana/hero.webp" alt={t.heroAlt} width="1600" height="800" />
+        </section>
+
+        <section class="section">
+          <div class="container fmd-prose">
+            <h2>{t.introH}</h2>
+            <hr class="accent-rule" />
+            {t.intro.map((p, i) => <p class={i === 0 ? 'fmd-lead' : ''} set:html={p} />)}
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
+            <div class="two-col">
+              <div>
+                <h2>{t.hubH}</h2>
+                <hr class="accent-rule" />
+                {t.hub.map((p) => <p>{p}</p>)}
+              </div>
+              <figure class="fmd-path" aria-hidden="true">
+                <svg viewBox="0 0 420 300">
+                  <path d="M30 260 C 120 250, 140 180, 210 170 S 320 110, 390 40" class="fmd-path__road" />
+                  <circle cx="40" cy="258" r="14" class="fmd-dot fmd-dot--now" />
+                  <circle cx="150" cy="200" r="10" class="fmd-dot" />
+                  <circle cx="250" cy="150" r="10" class="fmd-dot" />
+                  <circle cx="330" cy="95" r="10" class="fmd-dot" />
+                  <path d="M380 22 l10 18 l20 3 l-15 13 l4 20 l-19 -10 l-19 10 l4 -20 l-15 -13 l20 -3 z" class="fmd-star" />
+                  <text x="40" y="292" class="fmd-path__t">6–7</text>
+                </svg>
+              </figure>
+            </div>
+            <p class="fmd-quote">{t.hubQuote}</p>
+            <p class="fmd-prose">{t.hubAfter}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section__header">
+              <h2>{t.helpersH}</h2>
+              <hr class="accent-rule" />
+              <p>{t.helpersLead}</p>
+            </div>
+            <ul class="fmd-partners">
+              {t.partners.map((p, i) => (
+                <li class={`fmd-partner fmd-partner--${i}`}>
+                  <svg viewBox="0 0 48 48" aria-hidden="true" class="fmd-partner__icon">
+                    {i === 0 && <g class="fmd-icon"><rect x="8" y="28" width="32" height="12" rx="2" /><path d="M14 28 V12 H34 V28 M20 20 H28" /></g>}
+                    {i === 1 && <g class="fmd-icon"><path d="M24 6 L24 42 M16 42 H32" /><circle cx="24" cy="14" r="7" /></g>}
+                    {i === 2 && <g class="fmd-icon"><path d="M8 40 V18 L24 8 L40 18 V40 Z M18 40 V28 H30 V40" /></g>}
+                    {i === 3 && <g class="fmd-icon"><rect x="12" y="14" width="24" height="20" rx="4" /><circle cx="19" cy="24" r="2.5" /><circle cx="29" cy="24" r="2.5" /><path d="M24 14 V8 M16 34 V40 M32 34 V40" /></g>}
+                  </svg>
+                  <h3>{p.name}</h3>
+                  <p class="fmd-partner__where">{p.where}</p>
+                  <ul>{p.items.map((it) => <li>{it}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+            <figure class="fmd-figure">
+              <img src="/images/familymakerdayinastana/fablab.webp" alt={t.fablabAlt} width="1200" height="800" loading="lazy" />
+              <figcaption>{t.fablabCap}</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section section--dark">
+          <div class="container fmd-prose">
+            <h2>{t.rcH}</h2>
+            <hr class="accent-rule" />
+            {t.rc.map((p, i) => <p class={i === 0 ? 'fmd-lead' : ''}>{p}</p>)}
+            <p>{t.rcFollow} <a href={ROBOCODE_IG} target="_blank" rel="noopener" class="fmd-ig">{t.rcHandle}</a></p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container fmd-prose">
+            <h2>{t.amcH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.amc}</p>
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
+            <div class="section__header">
+              <h2>{t.eventsH}</h2>
+              <hr class="accent-rule" />
+              <p>{t.eventsLead}</p>
+            </div>
+            <div class="two-col fmd-event">
+              <img src="/images/familymakerdayinastana/cafe.webp" alt={t.ev1Alt} width="1200" height="800" loading="lazy" />
+              <div>
+                <p class="fmd-date">{t.ev1Date}</p>
+                <h3>{t.ev1H}</h3>
+                {t.ev1.map((p) => <p>{p}</p>)}
+              </div>
+            </div>
+            <div class="two-col two-col--reverse fmd-event">
+              <img src="/images/familymakerdayinastana/plush-cars.webp" alt={t.ev2Alt} width="1200" height="800" loading="lazy" />
+              <div>
+                <p class="fmd-date">{t.ev2Date}</p>
+                <h3>{t.ev2H}</h3>
+                <p>{t.ev2}</p>
+              </div>
+            </div>
+            <p class="fmd-quote fmd-quote--small">{t.eventsAfter}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section__header">
+              <h2>{t.kitH}</h2>
+              <hr class="accent-rule" />
+              <p class="fmd-lead">{t.kitLead}</p>
+            </div>
+            <ul class="fmd-points">
+              {t.kitPoints.map((p) => <li>{p}</li>)}
+            </ul>
+            <h3 class="fmd-stations-h">{t.stationsH}</h3>
+            <ol class="fmd-stations">
+              {t.stations.map((s, i) => (
+                <li class={i >= 12 && i <= 14 ? 'fmd-station fmd-station--rc' : 'fmd-station'}>
+                  <span class="fmd-station__n">{i + 1}</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="fmd-legend"><span class="fmd-legend__sw" aria-hidden="true"></span>{t.rcStations}</p>
+          </div>
+        </section>
+
+        <section class="section section--alt" id={`downloads-${code}`}>
+          <div class="container">
+            <div class="section__header">
+              <h2>{t.dlH}</h2>
+              <hr class="accent-rule" />
+              <p>{t.dlLead}</p>
+            </div>
+            {!FILES_BASE && <p class="fmd-note">{t.dlPending}</p>}
+            <div class="fmd-dl">
+              {(['kit', 'rc'] as const).map((g) => (
+                <div>
+                  <h3>{g === 'kit' ? t.dlKit : t.dlRc}</h3>
+                  <ul>
+                    {files.filter((f) => f.group === g).map((f) => (
+                      <li>
+                        {FILES_BASE
+                          ? <a href={`${FILES_BASE}/${f.file}`} download>{t.fileNames[f.key as keyof typeof t.fileNames]}</a>
+                          : <span>{t.fileNames[f.key as keyof typeof t.fileNames]}</span>}
+                        <small>PDF · {fmt(f.size)} {t.mb}</small>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--dark">
+          <div class="container fmd-prose">
+            <h2>{t.aheadH}</h2>
+            <hr class="accent-rule" />
+            {t.ahead.map((p, i) => <p class={i === 0 ? 'fmd-lead' : ''} set:html={p} />)}
+          </div>
+        </section>
+
+        {FEEDBACK_ENDPOINT && (
+          <section class="section" aria-label={t.fbH}>
+            <div class="container fmd-prose">
+              <h2>{t.fbH}</h2>
+              <hr class="accent-rule" />
+              <p>{t.fbLead}</p>
+              <form class="fmd-fb" data-fb data-sending={t.fbSending} data-ok={t.fbOk} data-err={t.fbErr} data-rate={t.fbRate}>
+                <label>{t.fbName}<input name="name" type="text" maxlength="80" autocomplete="name" /></label>
+                <label>{t.fbText}<textarea name="text" rows="5" maxlength="2000" required></textarea></label>
+                <label class="fmd-hp" aria-hidden="true">Leave empty<input name="hp" type="text" tabindex="-1" autocomplete="off" /></label>
+                <button type="submit" class="btn btn--primary">{t.fbSend}</button>
+                <p class="fmd-fb__status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+        )}
+
+        <section class="section section--alt" aria-label={t.contactH}>
+          <div class="container fmd-prose fmd-contact">
+            <h2>{t.contactH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.contact} · <a href="mailto:james@steamhead.space">james@steamhead.space</a></p>
+            <a href={CONTACT} class="btn btn--primary">{t.contactBtn}</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container fmd-prose">
+            <h2 class="fmd-credits-h">{t.creditsH}</h2>
+            {t.credits.map((c) => <p class="text-muted fmd-credit" set:html={c} />)}
+          </div>
+        </section>
+      </div>
+    );
+  })}
+
+</BaseLayout>
+
+<script define:vars={{ FEEDBACK_ENDPOINT, PAGE_PATH }}>
+  (() => {
+    const KEY = 'fmd-lang';
+    const codes = ['en', 'ru', 'kk'];
+    const blocks = document.querySelectorAll('.fmd-lang');
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    const show = (code, push) => {
+      if (!codes.includes(code)) code = 'en';
+      blocks.forEach((b) => { b.hidden = b.dataset.lang !== code; });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === code)));
+      document.documentElement.lang = code;
+      try { localStorage.setItem(KEY, code); } catch {}
+      if (push) {
+        const u = new URL(location.href);
+        if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+        history.replaceState(null, '', u);
+      }
+    };
+    const fromUrl = new URL(location.href).searchParams.get('lang');
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    show(fromUrl || saved || 'en', false);
+    buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.setLang, true)));
+
+    if (!FEEDBACK_ENDPOINT) return;
+    document.querySelectorAll('form[data-fb]').forEach((form) => {
+      const status = form.querySelector('.fmd-fb__status');
+      const btn = form.querySelector('button[type=submit]');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const text = String(fd.get('text') || '').trim();
+        if (!text) return;
+        btn.disabled = true;
+        status.textContent = form.dataset.sending;
+        try {
+          const r = await fetch(FEEDBACK_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              page: PAGE_PATH,
+              lang: form.closest('.fmd-lang')?.dataset.lang || 'en',
+              name: String(fd.get('name') || '').trim(),
+              text,
+              hp: String(fd.get('hp') || ''),
+            }),
+          });
+          if (r.ok) { form.reset(); status.textContent = form.dataset.ok; }
+          else status.textContent = r.status === 429 ? form.dataset.rate : form.dataset.err;
+        } catch {
+          status.textContent = form.dataset.err;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* ---- language bar ---- */
+  .fmd-langbar { background: var(--color-black); }
+  .fmd-langbar__inner { display: flex; justify-content: flex-end; gap: var(--space-xs); padding-block: 0.4rem; }
+  .fmd-langbtn {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    background: transparent;
+    color: var(--color-white);
+    border: 1.5px solid var(--color-dark);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+  }
+  .fmd-langbtn[aria-pressed='true'] { background: var(--color-init-upgrade); border-color: var(--color-init-upgrade); color: var(--color-black); }
+  .fmd-langbtn:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 2px; }
+
+  /* ---- hero ---- */
+  .fmd-hero { aspect-ratio: auto; min-height: 0; padding-block: var(--space-lg); }
+  .fmd-kicker {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-init-upgrade);
+    margin-bottom: var(--space-xs);
+  }
+  .fmd-banner { background: var(--color-mint); }
+  .fmd-banner img {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    border-radius: 0;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .fmd-prose { max-width: 820px; }
+  .fmd-lead { font-size: var(--text-lg); color: var(--color-heading); }
+  .section--dark .fmd-lead { color: var(--color-white); }
+  .section--dark a { color: var(--color-peach); }
+
+  /* ---- Astana Hub path ---- */
+  .fmd-path { margin: 0; }
+  .fmd-path svg { width: 100%; height: auto; }
+  .fmd-path__road { fill: none; stroke: var(--color-dark); stroke-width: 3; stroke-dasharray: 8 7; stroke-linecap: round; }
+  .fmd-dot { fill: var(--color-teal); stroke: var(--color-black); stroke-width: 2; }
+  .fmd-dot--now { fill: var(--color-init-upgrade); }
+  .fmd-star { fill: var(--color-yellow); stroke: var(--color-black); stroke-width: 2; stroke-linejoin: round; }
+  .fmd-path__t { font-family: var(--font-heading); font-size: 20px; fill: var(--color-heading); text-anchor: middle; }
+
+  .fmd-quote {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    color: var(--color-heading);
+    border-left: 5px solid var(--color-init-upgrade);
+    padding: 0.25rem 0 0.25rem var(--space-sm);
+    margin: var(--space-md) 0;
+    max-width: 60ch;
+  }
+  .fmd-quote--small { font-size: var(--text-lg); margin-top: var(--space-lg); }
+
+  /* ---- partners ---- */
+  .fmd-partners {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-md) 0;
+  }
+  .fmd-partner {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border-top: 5px solid var(--color-teal);
+    padding: var(--space-sm) var(--space-sm) var(--space-md);
+  }
+  .fmd-partner--1 { border-top-color: var(--color-yellow); }
+  .fmd-partner--2 { border-top-color: var(--color-coral); }
+  .fmd-partner--3 { border-top-color: var(--color-init-upgrade); }
+  .fmd-partner h3 { margin: var(--space-xs) 0 0; }
+  .fmd-partner__where { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+  .fmd-partner ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: var(--text-sm); }
+  .fmd-partner__icon { width: 44px; height: 44px; }
+  .fmd-icon { fill: none; stroke: var(--color-black); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .fmd-figure { margin: var(--space-md) 0 0; display: grid; gap: var(--space-xs); justify-items: center; }
+  .fmd-figure img { max-width: 760px; width: 100%; }
+  .fmd-figure figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+  .fmd-ig { font-weight: 700; }
+
+  /* ---- events ---- */
+  .fmd-event { margin-top: var(--space-md); align-items: center; }
+  .fmd-date {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  /* ---- kit ---- */
+  .fmd-points {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-sm);
+  }
+  .fmd-points li {
+    background: var(--color-mint);
+    border-radius: var(--radius);
+    padding: var(--space-sm);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .fmd-stations-h { margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
+  .fmd-stations {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-xs);
+  }
+  .fmd-station {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-dark);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-heading);
+  }
+  .fmd-station--rc { border-color: var(--color-init-upgrade); background: var(--color-gray-light); }
+  .fmd-station__n {
+    flex: none;
+    width: 1.9rem; height: 1.9rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--color-yellow);
+    color: var(--color-black);
+    font-size: var(--text-xs);
+  }
+  .fmd-station--rc .fmd-station__n { background: var(--color-init-upgrade); }
+  .fmd-legend { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-xs); display: flex; align-items: center; gap: 0.5rem; }
+  .fmd-legend__sw { width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-init-upgrade); display: inline-block; }
+
+  /* ---- downloads ---- */
+  .fmd-note { font-weight: 600; color: var(--color-text-muted); }
+  .fmd-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); }
+  .fmd-dl ul { list-style: none; padding: 0; display: grid; gap: var(--space-xs); }
+  .fmd-dl li {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.8rem;
+    display: grid;
+    gap: 0.15rem;
+    border-left: 4px solid var(--color-init-upgrade);
+  }
+  .fmd-dl a, .fmd-dl span { font-weight: 600; }
+  .fmd-dl small { color: var(--color-text-muted); font-size: var(--text-xs); }
+
+  /* ---- feedback ---- */
+  .fmd-fb { display: grid; gap: var(--space-sm); max-width: 560px; }
+  .fmd-fb label { display: grid; gap: 0.3rem; font-weight: 600; color: var(--color-heading); }
+  .fmd-fb input, .fmd-fb textarea {
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1.5px solid var(--color-dark);
+    border-radius: var(--radius);
+    background: var(--color-white);
+  }
+  .fmd-fb button { justify-self: start; }
+  .fmd-fb__status { min-height: 1.4em; color: var(--color-text-muted); }
+  .fmd-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .fmd-contact .btn { margin-top: var(--space-xs); }
+  .fmd-credits-h { font-size: var(--text-lg); }
+  .fmd-credit { font-size: var(--text-sm); }
+</style>
