@@ -406,16 +406,7 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"tai", net:"2026-12-18T17:12:00Z", p:"time", veh:"Long March 6A", who:"China Aerospace Science and Technology Corporation",
-   mission:"Yaogan 50-05", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes."},
-  {site:"ccsfs", net:"2026-12-19T11:18:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Amazon Leo (LF-04)", orbit:"Low Earth Orbit", status:"Launch in Flight",
-   brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
-  {site:"kou", net:"2026-12-20T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
-   mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
-   brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
-  {site:"vsfb", net:"2026-12-20T20:45:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"vsfb", net:"2026-12-20T20:59:29Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"star", net:"2026-12-20T21:00:00Z", p:"time", veh:"Starship V3", who:"SpaceX",
@@ -427,6 +418,12 @@ const LAUNCHES = [
   {site:"jiu", net:"2026-12-21T18:35:00Z", p:"time", veh:"Kuaizhou 11", who:"ExPace",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
+  {site:"kou", net:"2026-12-22T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
+   mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
+   brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
+  {site:"lc1", net:"2026-12-22T01:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"LOX'd & Loaded (LOXSAT 1)", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program."},
   {site:"kou", net:"2026-12-23T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
    mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
@@ -448,18 +445,12 @@ const LAUNCHES = [
   {site:"wen", net:"2026-12-28T20:00:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"lc1", net:"2026-12-31T00:00:00Z", p:"month", veh:"Electron", who:"Rocket Lab",
-   mission:"LOXSAT 1", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program."},
   {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
    mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"BlackSky Gen-3 Earth-imaging satellites"},
   {site:"jiu", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Long March 12A", who:"China Aerospace Science and Technology Corporation",
    mission:"Flight 2", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second test launch of CASC/SAST’s Long March 12A rocket."},
-  {site:"jeju", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Mir", who:"Agency for Defense Development",
-   mission:"Demo Flight", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Note: Launch vehicle name is provisional."},
   {site:"vsfb", net:"2027-01-03T08:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
@@ -477,6 +468,9 @@ const LAUNCHES = [
    brief:"Aspera houses an ultraviolet telescope and will examine hot gas in the  intergalactic medium, thought to be contributing to the birth of stars and planets."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Amazon Leo (LF-05)", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
+  {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Amazon Leo (LF-06)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Axiom Space Mission 5", orbit:"Low Earth Orbit", status:"To Be Determined",
@@ -586,6 +580,12 @@ const LAUNCHES = [
   {site:"sdsc", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Vikram-I", who:"Skyroot Aerospace",
    mission:"NILA III & SCOPE", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second launch of Skyroot Aerospace's Vikram-I launch vehicle."},
+  {site:"ccsfs", net:"2027-04-30T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Bandwagon 6 (Dedicated Mid-Inclination Rideshare)", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers."},
+  {site:"ccsfs", net:"2027-04-30T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Turkish Lunar Mission-1 (TLM-1)", orbit:"Lunar Orbit", status:"To Be Determined",
+   brief:"Turkish Lunar Mission-1 (TLM-1) is the first Turkish lunar exploration spacecraft mission."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 19 Dec 2026';
+    : '<b>Snapshot</b> · 20 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
