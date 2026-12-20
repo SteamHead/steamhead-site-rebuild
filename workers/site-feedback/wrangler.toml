@@ -1,0 +1,23 @@
+# Feedback intake for steamhead.space pages. Separate from the `steamhead`
+# site Worker on purpose: the site is prerendered (assets only), and an API
+# route there would change its deploy shape (see CLAUDE.md, "Astro 7").
+#
+# NOT deployed by Workers Builds. Deploy by hand from this folder:
+#   npx --yes wrangler@4 deploy
+# with CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID from
+# ~/.config/steamhead/claude-code.env on splinter.
+name = "steamhead-site-feedback"
+main = "feedback-worker.js"
+compatibility_date = "2026-12-01"
+account_id = "068bd0bae77f7c068677cd14996466fe"
+workers_dev = true
+preview_urls = false
+
+# Created 2026-12-19 with: npx wrangler kv namespace create steamhead-site-feedback
+# (Not the older namespace titled "FEEDBACK" — that is a different one.)
+[[kv_namespaces]]
+binding = "FEEDBACK"
+id = "3cdb8fff091a4d488bb26d875a94525d"
+
+# Secret, set out of band, never committed:
+#   npx wrangler secret put SALT_SECRET

@@ -38,6 +38,33 @@ const { hero_tagline, intro_text, productions_body, course_body, curriculum_body
   </section>
 
   <!-- =====================================================================
+       FAMILY MAKER DAY IN ASTANA (newest entry first, added 2026-12-18)
+       ===================================================================== -->
+  <section class="section su-feature-wrap" aria-label="Family Maker Day in Astana">
+    <div class="container">
+      <div class="su-feature two-col">
+        <img
+          src="/images/familymakerdayinastana/hero.webp"
+          alt="Illustration: families build paper buildings, cardboard rockets and small robots at a long table, with the Astana skyline at sunset behind them."
+          width="1600" height="800" loading="lazy"
+        />
+        <div>
+          <p class="su-feature__kicker">New · Astana, December 2026</p>
+          <h2>Family Maker Day in Astana</h2>
+          <hr class="accent-rule" />
+          <p>
+            At Network School in Astana, we built hands-on activities for
+            families with help from the city's own makers and educators:
+            AITU FabLab, Astana Hub, the American Corner and Maker Space, and
+            RoboCode. The story, and the worksheets to print.
+          </p>
+          <a href="/familymakerdayinastana/" class="btn btn--primary mt-md">Read the story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        SHTEAM LABS ACTIVITIES
        ===================================================================== -->
   <section class="section section--alt" aria-label="SHTEAM Labs Activities">
@@ -224,5 +251,22 @@ const { hero_tagline, intro_text, productions_body, course_body, curriculum_body
     display: flex;
     gap: var(--space-sm);
     flex-wrap: wrap;
+  }
+  /* Family Maker Day feature card (newest entry) */
+  .su-feature-wrap { padding-top: 0; }
+  .su-feature {
+    background: var(--color-mint);
+    border-left: 6px solid var(--color-init-upgrade);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    align-items: center;
+  }
+  .su-feature__kicker {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
   }
 </style>
