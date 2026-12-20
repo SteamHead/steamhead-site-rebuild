@@ -38,7 +38,7 @@ Companion to the [Shared Activity Guide](/guides/simple-circuits-shared/). Three
 - [ ] If doing the greeting card extension: pre-fold a sample card to show students
 
 ### Lesson 2 additions:
-- [ ] **Print** paper circuit templates (1 per student) — [Circuits Worksheet PDF](https://drive.google.com/file/d/1vigo3MQ-5jSZC4kEySyaskHq2b2xBJgw/view?usp=sharing)
+- [ ] **Print** paper circuit templates (1 per student) — [Circuits Activity PDF](https://drive.google.com/file/d/1vigo3MQ-5jSZC4kEySyaskHq2b2xBJgw/view?usp=sharing)
 - [ ] **Print** hoodie templates (1 per student) — [Hoodie Template PDF](https://drive.google.com/file/d/1WIxNKJfzipB7LfXzIw8X9vmIV13D/view?usp=sharing)
 - [ ] **Pre-cut** copper tape into ~30 cm strips per student
 

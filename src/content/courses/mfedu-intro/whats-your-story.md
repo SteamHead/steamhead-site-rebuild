@@ -14,7 +14,7 @@ It is a process — call it the writing process or design process — to refine 
 
 > **Teacher note:** It sometimes happens that students have a design idea already and then the story comes afterwards. This isn't wrong, and students should not be forced into following the standard design process step by step. But they will still need to move the story from their mind into written text, which needs thought and editing.
 
-📄 **Worksheet: [Writing Prompts](/downloads/mfedu-course/MFEdu_Writing_Prompts.pdf)** (PDF)
+📄 **Activity: [Writing Prompts](/downloads/mfedu-course/MFEdu_Writing_Prompts.pdf)** (PDF)
 
 ## Advocacy Angle
 
@@ -22,4 +22,4 @@ We want to encourage young designers to tell the story they want to tell and hav
 
 Advocacy requires some research to really tell the story and get the correct message across to the audience. The pieces are more nuanced and have more details when the students are passionate about the topic.
 
-📄 **Worksheet: [Advocacy Prompts](/downloads/mfedu-course/MFEdu_Advocacy_Prompts.pdf)** (PDF)
+📄 **Activity: [Advocacy Prompts](/downloads/mfedu-course/MFEdu_Advocacy_Prompts.pdf)** (PDF)

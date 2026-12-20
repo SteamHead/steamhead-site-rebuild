@@ -7,7 +7,7 @@ description: "Guides students through building simple, parallel, and series copp
 ---
 
 ## Materials Needed
-- Circuits PDF template (see Worksheets)
+- Circuits PDF template (see Activities)
 - Copper tape
 - LEDs
 - Coin cell battery (CR2032)
@@ -15,7 +15,7 @@ description: "Guides students through building simple, parallel, and series copp
 
 ## Instructions
 
-📄 **[Circuits Worksheet](/downloads/mfedu-course/MFEdu_Circuits_Worksheet.pdf)** (PDF)
+📄 **[Circuits Activity](/downloads/mfedu-course/MFEdu_Circuits_Worksheet.pdf)** (PDF)
 
 1. After reviewing the circuit diagrams on the first page of the PDF, put copper tape on the heavy black lines on the second page.
 2. Peel off a little of the white backing at a time as you put the adhesive side of the copper tape down. If too much of the white paper is pulled off the tape will get tangled.
@@ -41,7 +41,7 @@ Most often if an LED doesn't light up it is because the LED leads (legs) are not
 
 Print out the hoodie template to use to design with lights.
 
-📄 **Worksheet: [Hoodie Template](/downloads/mfedu-course/MFEdu_Hoodie_Template.pdf)** (PDF)
+📄 **Activity: [Hoodie Template](/downloads/mfedu-course/MFEdu_Hoodie_Template.pdf)** (PDF)
 
 **Additional Materials:**
 - Hoodie template

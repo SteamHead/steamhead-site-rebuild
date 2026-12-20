@@ -225,10 +225,14 @@ drawing.
   build-time "blog mentions" (name-matched across all posts, nickname-aware).
   Frontmatter-only profiles are cards without links — that's intentional.
 - **Courses** (`src/content/courses/<course>/*.md`): two live courses —
-  the 2022 original at /courses/mfedu-intro/ (worksheet PDFs in
+  the 2022 original at /courses/mfedu-intro/ (activity PDFs in
   /downloads/mfedu-course/) and Blake's 2026 rewrite "Advocacy by Design"
-  at /courses/mfedu-2026/ (printable web worksheets under
+  at /courses/mfedu-2026/ (printable web activities under
   .../worksheets/, SVG illustrations in /images/courses/mfedu-2026/).
+  **Say "activity", never "worksheet", in anything a visitor reads**
+  (org-wide, James 2026-12-19; see steamhead-standards → `branding.md`).
+  The `/worksheets/` URLs, PDF file names and code names such as
+  `WorksheetLayout` keep the old word on purpose, so links don't break.
   Progress is localStorage per course ('course-progress:<course>');
   lessons auto-complete on visit. Lesson files live in per-course
   subfolders; pages derive the URL slug via `id.split('/').pop()`.

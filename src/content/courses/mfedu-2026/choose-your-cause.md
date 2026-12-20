@@ -21,11 +21,11 @@ Causes don't have to be global. "Stricter gun laws" and "stop ocean pollution" h
 
 ## Activity: Find it, then pitch it
 
-Work through the **[Cause Finder worksheet](/courses/mfedu-2026/worksheets/cause-finder/)** — a five-minute brain dump, the "change one thing" test, and two finalists.
+Work through the **[Cause Finder activity](/courses/mfedu-2026/worksheets/cause-finder/)** — a five-minute brain dump, the "change one thing" test, and two finalists.
 
 Then comes the part that makes it real: **pitch your cause to the class and convince at least two designers to join your team.** Advocacy that can't recruit two friends isn't ready for a runway audience. If someone else's pitch grabs you harder than your own — join them! Being convinced is not losing; it's advocacy working.
 
-> **For teachers:** The pitch is the assessment. Don't polish it into a presentation — thirty seconds, standing up, no slides. Teams of 2–4 work best; solo designers can be allowed but should be asked to re-pitch once more first. If a student is stuck, the worksheet's four "change one thing" prompts (school / neighborhood / world / my life) unstick almost everyone.
+> **For teachers:** The pitch is the assessment. Don't polish it into a presentation — thirty seconds, standing up, no slides. Teams of 2–4 work best; solo designers can be allowed but should be asked to re-pitch once more first. If a student is stuck, the activity's four "change one thing" prompts (school / neighborhood / world / my life) unstick almost everyone.
 
 ## Before you move on
 
