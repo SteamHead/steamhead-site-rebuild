@@ -27,6 +27,7 @@ const ALLOWED_ORIGINS = [
   'https://steamhead.space',
   'https://www.steamhead.space',
   'http://splinter:4321',                  // local preview on splinter (tailnet only)
+  'http://splinter:3001',                  // preview port when 4321 is busy (tailnet allows 22/3001/4321/11434)
 ];
 
 function cors(origin) {
@@ -77,10 +78,11 @@ export default {
 
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     const name = typeof body?.name === 'string' ? body.name.trim().slice(0, MAX_NAME) : '';
-    const page = typeof body?.page === 'string' && /^\/[a-z0-9\-\/]*$/i.test(body.page)
-      ? body.page.slice(0, 120) : '/';
+    const page = typeof body?.page === 'string' && body.page.length <= 120
+      && /^\/[a-z0-9\-\/]*$/i.test(body.page) ? body.page : '';
     const lang = ['en', 'ru', 'kk'].includes(body?.lang) ? body.lang : 'en';
 
+    if (!page) return json({ error: 'bad page' }, 400, ch);
     if (!text) return json({ error: 'empty' }, 400, ch);
     if (text.length > MAX_CHARS) return json({ error: 'too long' }, 400, ch);
 

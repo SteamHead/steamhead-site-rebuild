@@ -13,11 +13,11 @@ account_id = "068bd0bae77f7c068677cd14996466fe"
 workers_dev = true
 preview_urls = false
 
-# Created with: npx wrangler kv namespace create FEEDBACK
-# Paste the returned id below before the first deploy.
+# Created 2026-12-19 with: npx wrangler kv namespace create steamhead-site-feedback
+# (Not the older namespace titled "FEEDBACK" — that is a different one.)
 [[kv_namespaces]]
 binding = "FEEDBACK"
-id = "REPLACE_WITH_KV_ID"
+id = "3cdb8fff091a4d488bb26d875a94525d"
 
 # Secret, set out of band, never committed:
 #   npx wrangler secret put SALT_SECRET
