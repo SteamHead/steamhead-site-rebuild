@@ -111,6 +111,15 @@ verified 2026-12-19.
   `npx wrangler@4 r2 object put steamhead-files/<path> --file <f> --content-type application/pdf --remote`,
   then check the public copy by checksum. Static assets are capped at
   25 MiB per file, so PDFs bigger than that cannot go in `public/` anyway.
+- **The 3D room game** on `/familymakerdayinastana/` (the "Open the 3D room"
+  button in the kit box, added 2026-12-20) is a three.js app served from
+  `https://files.steamhead.space/family-maker-day-3d/` and opened in a
+  dialog with an iframe. It is **not** a vendored copy in this repo, so the
+  vendored-app rules below do not apply. Its source is the
+  `steamhead-in-3D` project on Splinter (`~/projects/steamhead-in-3D`,
+  **not yet in any remote repository**), published with
+  `app/publish.sh`, which uploads a scan-free build and checks every file
+  over the public URL.
 - **Feedback forms post to a separate Worker**, `steamhead-site-feedback`
   (`workers/site-feedback/`, at
   `https://steamhead-site-feedback.james-068.workers.dev/feedback`). It is

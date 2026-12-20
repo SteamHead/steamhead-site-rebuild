@@ -46,6 +46,9 @@ const FILES_BASE = 'https://files.steamhead.space/astana-2026';
 const FEEDBACK_ENDPOINT = 'https://steamhead-site-feedback.james-068.workers.dev/feedback';
 const PAGE_PATH = '/familymakerdayinastana/';
 const ROBOCODE_IG = 'https://www.instagram.com/robocode.academy/';
+// The 3D room: a small three.js game built in SteamHead's steamhead-in-3D
+// project and hosted on R2 (not copied into this repo). Opens in a dialog.
+const ROOM_3D = 'https://files.steamhead.space/family-maker-day-3d/index.html';
 const CONTACT = 'mailto:james@steamhead.space?subject=Family%20Maker%20Day%20in%20Astana';
 const MAPS = {
   amc: 'https://yandex.com/maps/org/american_corner_makerspace_astana/202680431733/?ll=71.465212%2C51.160444&z=16',
@@ -180,9 +183,14 @@ const T = {
     kitPoints: [
       'Children choose their own challenge',
       'Families make side by side',
-      'Every station adds to one shared Future NS City',
+      '__3d__',   // the 3D room (James, 2026-12-20); text in room3d* below
       'Four approaches, blended: Design Thinking, Project-Based Learning, MIT\'s Lifelong Kindergarten, and Montessori',
     ],
+    room3dText: 'Explore the room in 3D: drive the TT car, fly a paper rocket.',
+    room3dBtn: 'Open the 3D room',
+    room3dTitle: 'Family Maker Day room in 3D',
+    room3dClose: 'Close',
+    room3dFull: 'Open full screen',
     stationsH: 'The stations',
     rcStations: 'RoboCode stations',
     stations: [
@@ -343,9 +351,14 @@ const T = {
     kitPoints: [
       'Ребёнок сам выбирает задачу',
       'Дети и взрослые мастерят бок о бок',
-      'Каждая станция добавляет что-то в общий «Город будущего NS»',
+      '__3d__',
       'Четыре подхода в одном: дизайн-мышление, проектное обучение, Lifelong Kindergarten из MIT и Монтессори',
     ],
+    room3dText: 'Загляните в комнату в 3D: покатайтесь на машинке с моторчиком TT, запустите бумажную ракету.',
+    room3dBtn: 'Открыть комнату в 3D',
+    room3dTitle: 'Комната мейкер-дня в 3D',
+    room3dClose: 'Закрыть',
+    room3dFull: 'Открыть на весь экран',
     stationsH: 'Станции',
     rcStations: 'Станции RoboCode',
     stations: [
@@ -506,9 +519,14 @@ const T = {
     kitPoints: [
       'Бала тапсырманы өзі таңдайды',
       'Балалар мен ересектер қатар отырып жасайды',
-      'Әр станция ортақ «Болашақтағы NS қаласына» өз үлесін қосады',
+      '__3d__',
       'Төрт тәсіл бір жерде: дизайндық ойлау, жобалық оқыту, MIT-тің Lifelong Kindergarten тәсілі және Монтессори',
     ],
+    room3dText: 'Бөлмені 3D-де аралаңыз: TT моторлы машинаны жүргізіп, қағаз зымыранды ұшырыңыз.',
+    room3dBtn: '3D бөлмені ашу',
+    room3dTitle: 'Мейкер күні өткен бөлме 3D-де',
+    room3dClose: 'Жабу',
+    room3dFull: 'Толық экранда ашу',
     stationsH: 'Станциялар',
     rcStations: 'RoboCode станциялары',
     stations: [
@@ -760,7 +778,13 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
               <p class="fmd-lead">{t.kitLead}</p>
             </div>
             <ul class="fmd-points">
-              {t.kitPoints.map((p) => <li>{p}</li>)}
+              {t.kitPoints.map((p) => p === '__3d__' ? (
+                <li class="fmd-points__3d">
+                  <span>{t.room3dText}</span>
+                  <a href={ROOM_3D} target="_blank" rel="noopener" class="btn btn--primary" data-open-3d
+                     data-title={t.room3dTitle} data-close={t.room3dClose} data-full={t.room3dFull}>{t.room3dBtn}</a>
+                </li>
+              ) : <li>{p}</li>)}
             </ul>
             <h3 class="fmd-stations-h">{t.stationsH}</h3>
             <ol class="fmd-stations">
@@ -847,9 +871,39 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
     );
   })}
 
+  <dialog class="fmd-3d" id="fmd-3d" aria-label="Family Maker Day room in 3D">
+    <div class="fmd-3d__bar">
+      <strong class="fmd-3d__title"></strong>
+      <a class="fmd-3d__full" href={ROOM_3D} target="_blank" rel="noopener"></a>
+      <button type="button" class="fmd-3d__close" aria-label="Close">×</button>
+    </div>
+    <iframe class="fmd-3d__frame" title="Family Maker Day room in 3D" allow="fullscreen" loading="lazy"></iframe>
+  </dialog>
+
 </BaseLayout>
 
-<script define:vars={{ FEEDBACK_ENDPOINT, PAGE_PATH }}>
+<script define:vars={{ FEEDBACK_ENDPOINT, PAGE_PATH, ROOM_3D }}>
+  (() => {
+    // The 3D room opens in a dialog over the page. The iframe is loaded on
+    // open and emptied on close, so the game only runs while it is shown.
+    const dlg = document.getElementById('fmd-3d');
+    if (dlg && typeof dlg.showModal === 'function') {
+      const frame = dlg.querySelector('.fmd-3d__frame');
+      document.querySelectorAll('[data-open-3d]').forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        dlg.querySelector('.fmd-3d__title').textContent = a.dataset.title;
+        dlg.querySelector('.fmd-3d__full').textContent = a.dataset.full + ' ↗';
+        dlg.querySelector('.fmd-3d__close').setAttribute('aria-label', a.dataset.close);
+        dlg.setAttribute('aria-label', a.dataset.title);
+        frame.src = ROOM_3D;
+        dlg.showModal();
+        frame.focus();
+      }));
+      dlg.querySelector('.fmd-3d__close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside closes
+      dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+    }
+  })();
   (() => {
     const KEY = 'fmd-lang';
     const codes = ['en', 'ru', 'kk'];
@@ -1094,6 +1148,30 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
     font-weight: 600;
     color: var(--color-heading);
   }
+  .fmd-points__3d { display: grid; gap: var(--space-xs); align-content: start; border-left: 5px solid var(--color-init-upgrade); }
+  .fmd-points__3d .btn { justify-self: start; }
+
+  /* ---- 3D room dialog ---- */
+  .fmd-3d {
+    margin: auto;                /* the global reset zeroes margins; dialogs centre with auto margins */
+    width: min(1200px, 96vw);
+    height: min(820px, 90vh);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-pop);
+    background: var(--color-black);
+    overflow: hidden;
+  }
+  .fmd-3d[open] { display: flex; flex-direction: column; }
+  .fmd-3d::backdrop { background: color-mix(in srgb, var(--color-black) 70%, transparent); }
+  .fmd-3d__bar { display: flex; align-items: center; gap: var(--space-sm); padding: 0.4rem 0.6rem; background: var(--color-black); color: var(--color-white); }
+  .fmd-3d__title { flex: 1; font-size: var(--text-sm); }
+  .fmd-3d__full { color: var(--color-yellow); font-size: var(--text-sm); }
+  .fmd-3d__close { font: inherit; font-size: var(--text-lg); line-height: 1; background: transparent; color: var(--color-white); border: 0; cursor: pointer; padding: 0 0.4rem; }
+  .fmd-3d__close:focus-visible, .fmd-3d__full:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 2px; }
+  .fmd-3d__frame { flex: 1; width: 100%; border: 0; background: var(--color-black); }
+  @media (max-width: 640px) { .fmd-3d { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; border-radius: 0; } }
   .fmd-stations-h { margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
   .fmd-stations {
     list-style: none;
