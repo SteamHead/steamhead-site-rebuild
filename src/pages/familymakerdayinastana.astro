@@ -64,15 +64,16 @@ const LANGS: { code: Lang; label: string }[] = [
 
 /* Files, in the order they appear. `size` is in MB, from the copies
    uploaded 2026-12-19 (checksums verified against the public URLs).
-   `canva`: a Canva template link, or '' until James supplies one. */
+   `canva`: a Canva template link, or '' until James supplies one.
+   `child`: a support file for the item above it, shown indented beneath it. */
 const files = [
   { group: 'kit', file: 'family-maker-day-menu.pdf',             size: 2.3,  key: 'menu',      canva: '' },
   { group: 'kit', file: 'family-maker-day-station-posters.pdf',  size: 15.5, key: 'posters',   canva: '' },
   { group: 'kit', file: 'family-maker-day-explore-stations.pdf', size: 5.6,  key: 'explore',   canva: '' },
   { group: 'kit', file: 'family-maker-day-templates.pdf',        size: 6.5,  key: 'templates', canva: '' },
   { group: 'kit', file: 'family-maker-day-pedagogy.pdf',         size: 5.6,  key: 'pedagogy',  canva: '' },
-  { group: 'rc',  file: 'robocode-big-rocket-template.pdf',      size: 0.01, key: 'rocket',    canva: '' },
   { group: 'rc',  file: 'robocode-big-spaceship.pdf',            size: 26.7, key: 'spaceship', canva: '' },
+  { group: 'rc',  file: 'robocode-big-rocket-template.pdf',      size: 0.01, key: 'rocket',    canva: '', child: true },
   { group: 'rc',  file: 'robocode-zipline-man.pdf',              size: 30.3, key: 'zipline',   canva: '' },
   { group: 'rc',  file: 'robocode-sound-mapping.pdf',            size: 19.2, key: 'sound',     canva: '' },
 ];
@@ -200,6 +201,7 @@ const T = {
     dlCanva: 'Where you see "Edit in Canva", you get your own editable copy to change for your group.',
     dlKit: 'Family Maker Day kit',
     dlRc: 'RoboCode stations',
+    dlRcThanks: 'Thank you to RoboCode for sponsoring the materials and activities for these stations.',
     canvaLink: 'Edit in Canva',
     fileNames: {
       menu: 'Menu and station checklist',
@@ -364,6 +366,7 @@ const T = {
     dlCanva: 'Где есть ссылка «Редактировать в Canva», вы получите собственную копию, которую можно менять под свою группу.',
     dlKit: 'Набор «Семейный мейкер-день»',
     dlRc: 'Станции RoboCode',
+    dlRcThanks: 'Спасибо RoboCode за материалы и занятия для этих станций.',
     canvaLink: 'Редактировать в Canva',
     fileNames: {
       menu: 'Меню и список станций',
@@ -528,6 +531,7 @@ const T = {
     dlCanva: '«Canva-да өңдеу» сілтемесі бар жерде өз тобыңызға қарай өзгертуге болатын жеке көшірме аласыз.',
     dlKit: '«Отбасылық мейкер күні» жинағы',
     dlRc: 'RoboCode станциялары',
+    dlRcThanks: 'Осы станциялардың материалдары мен сабақтарын ұсынған RoboCode-қа алғысымызды білдіреміз.',
     canvaLink: 'Canva-да өңдеу',
     fileNames: {
       menu: 'Мәзір және станциялар тізімі',
@@ -791,9 +795,10 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
               {(['kit', 'rc'] as const).map((g) => (
                 <div>
                   <h3>{g === 'kit' ? t.dlKit : t.dlRc}</h3>
+                  {g === 'rc' && <p class="fmd-dl__thanks">{t.dlRcThanks} <a href={ROBOCODE_IG} target="_blank" rel="noopener">{t.rcHandle}</a></p>}
                   <ul>
                     {files.filter((f) => f.group === g).map((f) => (
-                      <li>
+                      <li class={f.child ? 'fmd-dl__child' : undefined}>
                         <a href={`${FILES_BASE}/${f.file}`} target="_blank" rel="noopener">{t.fileNames[f.key as keyof typeof t.fileNames]}</a>
                         <small>
                           PDF · {fmt(f.size)} {t.mb}
@@ -1147,6 +1152,8 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
   }
   .fmd-dl li > a { font-weight: 600; }
   .fmd-dl small a { font-weight: 700; }
+  .fmd-dl__child { margin-left: var(--space-md); border-left-style: dashed; }
+  .fmd-dl__thanks { font-size: var(--text-sm); margin: 0 0 var(--space-xs); }
   .fmd-dl small { color: var(--color-text-muted); font-size: var(--text-xs); }
 
   /* ---- feedback ---- */
