@@ -15,8 +15,7 @@
     this page and agreed.
   - RoboCode: Instagram only. No address (they move in January 2027).
   - The two shops and the American Corner get Yandex map links (James's
-    choice). The American Corner link is a Yandex search until we have the
-    organisation's own Yandex page.
+    choice).
   - No attendance numbers or age ranges for the two pre-events.
   - SteamHead writes as Network School attendees, never on its behalf.
   - Carrie checked the station PDFs: everything in them is shareable.
@@ -30,10 +29,9 @@
 
   Downloads are served from the R2 bucket `steamhead-files` at
   files.steamhead.space (not this repo: about 110 MB, and two files exceed
-  the 25 MiB static-asset limit). Each kit file has a `canva` slot for a
-  Canva *template* link (Share → Template link), which gives visitors their
-  own editable copy. Never paste a design's edit link here: that would let
-  anyone change the original.
+  the 25 MiB static-asset limit). Activities are shared as PDFs only, with
+  an open invitation to modify them (James, 2026-12-19: no Canva links for
+  now).
 
   Feedback posts to the separate `steamhead-site-feedback` Worker
   (workers/site-feedback/); read it with tools/feedback.sh.
@@ -50,7 +48,7 @@ const PAGE_PATH = '/familymakerdayinastana/';
 const ROBOCODE_IG = 'https://www.instagram.com/robocode.academy/';
 const CONTACT = 'mailto:james@steamhead.space?subject=Family%20Maker%20Day%20in%20Astana';
 const MAPS = {
-  amc: 'https://yandex.com/maps/?text=American%20Corner%20Eurasian%20National%20University%20Astana',
+  amc: 'https://yandex.com/maps/org/american_corner_makerspace_astana/202680431733/?ll=71.465212%2C51.160444&z=16',
   stationery: 'https://yandex.com/maps/org/stationery_store/105292517296/?ll=71.409840%2C51.098770&z=16',
   absolute: 'https://yandex.com/maps/org/absolute/132866910399/?ll=71.422264%2C51.093736&z=16',
 };
@@ -64,34 +62,32 @@ const LANGS: { code: Lang; label: string }[] = [
 
 /* Files, in the order they appear. `size` is in MB, from the copies
    uploaded 2026-12-19 (checksums verified against the public URLs).
-   `canva`: a Canva template link, or '' until James supplies one.
    `child`: a support file for the item above it, shown indented beneath it. */
 const files = [
-  { group: 'kit', file: 'family-maker-day-menu.pdf',             size: 2.3,  key: 'menu',      canva: '' },
-  { group: 'kit', file: 'family-maker-day-station-posters.pdf',  size: 15.5, key: 'posters',   canva: '' },
-  { group: 'kit', file: 'family-maker-day-explore-stations.pdf', size: 5.6,  key: 'explore',   canva: '' },
-  { group: 'kit', file: 'family-maker-day-templates.pdf',        size: 6.5,  key: 'templates', canva: '' },
-  { group: 'kit', file: 'family-maker-day-pedagogy.pdf',         size: 5.6,  key: 'pedagogy',  canva: '' },
-  { group: 'rc',  file: 'robocode-big-spaceship.pdf',            size: 26.7, key: 'spaceship', canva: '' },
-  { group: 'rc',  file: 'robocode-big-rocket-template.pdf',      size: 0.01, key: 'rocket',    canva: '', child: true },
-  { group: 'rc',  file: 'robocode-zipline-man.pdf',              size: 30.3, key: 'zipline',   canva: '' },
-  { group: 'rc',  file: 'robocode-sound-mapping.pdf',            size: 19.2, key: 'sound',     canva: '' },
+  { group: 'kit', file: 'family-maker-day-menu.pdf',             size: 2.3,  key: 'menu' },
+  { group: 'kit', file: 'family-maker-day-station-posters.pdf',  size: 15.5, key: 'posters' },
+  { group: 'kit', file: 'family-maker-day-explore-stations.pdf', size: 5.6,  key: 'explore' },
+  { group: 'kit', file: 'family-maker-day-templates.pdf',        size: 6.5,  key: 'templates' },
+  { group: 'kit', file: 'family-maker-day-pedagogy.pdf',         size: 5.6,  key: 'pedagogy' },
+  { group: 'rc',  file: 'robocode-big-spaceship.pdf',            size: 26.7, key: 'spaceship' },
+  { group: 'rc',  file: 'robocode-big-rocket-template.pdf',      size: 0.01, key: 'rocket', child: true },
+  { group: 'rc',  file: 'robocode-zipline-man.pdf',              size: 30.3, key: 'zipline' },
+  { group: 'rc',  file: 'robocode-sound-mapping.pdf',            size: 19.2, key: 'sound' },
 ];
-const anyCanva = files.some((f) => f.canva);
 
 const T = {
   en: {
     kicker: 'System Upgrade · Astana, Kazakhstan · December 2026',
     title: 'Family Maker Day in Astana',
     tagline: 'Hands-on learning, built with the people who live here.',
-    jump: 'Free worksheets to print and adapt are further down this page.',
-    jumpLink: 'Jump to the worksheets',
+    jump: 'Free activities to print and adapt are further down this page.',
+    jumpLink: 'Jump to the activities',
     heroAlt: 'Illustration: families build paper buildings, cardboard rockets and small robots at a long table, with the Astana skyline at sunset through the window behind them.',
 
     introH: 'Ask first, then build',
     intro: [
       'This December, SteamHead co-founders <a href="/people/james/">James</a> and <a href="/people/carrie-leung/">Carrie</a> were in Astana as attendees of Network School. We wanted to make something useful for the children growing up around it: a set of maker activities families could do together.',
-      'Many people at Network School have travelled here from other countries, and so had we. So before writing a single worksheet, we went out and met the people already building Astana\'s learning community, and asked what they wanted for it. This page is the story of who we met, what they taught us, and what we made together.',
+      'Many people at Network School have travelled here from other countries, and so had we. So before designing a single activity, we went out and met the people already building Astana\'s learning community, and asked what they wanted for it. This page is the story of who we met, what they taught us, and what we made together.',
     ],
 
     hubH: 'A long view, from Astana Hub',
@@ -196,13 +192,11 @@ const T = {
       'Rocket Launch', 'High Wire Walker', 'Sound Station', 'Invent your own!',
     ],
 
-    dlH: 'Free worksheets',
-    dlLead: 'Print them, use them, adapt them. Everything is in colour, in English and Kazakh.',
-    dlCanva: 'Where you see "Edit in Canva", you get your own editable copy to change for your group.',
+    dlH: 'Free activities',
+    dlLead: 'Print them and use them. You are welcome to modify them for your own group, too. Everything is in colour, in English and Kazakh.',
     dlKit: 'Family Maker Day kit',
     dlRc: 'RoboCode stations',
     dlRcThanks: 'Thank you to RoboCode for sponsoring the materials and activities for these stations.',
-    canvaLink: 'Edit in Canva',
     fileNames: {
       menu: 'Menu and station checklist',
       posters: 'Station posters',
@@ -240,7 +234,7 @@ const T = {
     creditsH: 'Credits and licence',
     credits: [
       'Illustrations on this page are AI-generated with Canva for SteamHead. They show invented people, not real children.',
-      'SteamHead\'s worksheets are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The paper-circuit templates are adapted from <a href="https://chibitronics.com/templates">Chibitronics\' free templates</a> and stay under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See our <a href="/license/">licence page</a>.',
+      'SteamHead\'s activities are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The paper-circuit templates are adapted from <a href="https://chibitronics.com/templates">Chibitronics\' free templates</a> and stay under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See our <a href="/license/">licence page</a>.',
       'The RoboCode stations come from RoboCode\'s activities, shared with SteamHead for these classes.',
     ],
   },
@@ -249,14 +243,14 @@ const T = {
     kicker: 'System Upgrade · Астана · декабрь 2026',
     title: 'Семейный мейкер-день в Астане',
     tagline: 'Мастерим и учимся вместе с теми, кто здесь живёт.',
-    jump: 'Бесплатные задания для печати — внизу страницы.',
-    jumpLink: 'Перейти к заданиям',
+    jump: 'Бесплатные занятия для печати — внизу страницы.',
+    jumpLink: 'Перейти к занятиям',
     heroAlt: 'Иллюстрация: семьи за длинным столом мастерят бумажные дома, картонные ракеты и маленьких роботов; за окном — Астана на закате.',
 
     introH: 'Сначала спросить, потом мастерить',
     intro: [
       'В декабре сооснователи SteamHead <a href="/people/james/">Джеймс</a> и <a href="/people/carrie-leung/">Кэрри</a> жили в Астане как участники Network School. Нам хотелось сделать что-то полезное для детей, которые растут в этом сообществе, — набор мейкерских занятий, за которые можно сесть всей семьёй.',
-      'В Network School многие приехали издалека — и мы тоже. Поэтому, прежде чем браться за задания, мы пошли знакомиться с теми, кто уже создаёт в Астане среду для детского образования, и спросили, что нужно им. Эта страница — о том, кого мы встретили, чему у них научились и что сделали вместе.',
+      'В Network School многие приехали издалека — и мы тоже. Поэтому, прежде чем придумывать занятия, мы пошли знакомиться с теми, кто уже создаёт в Астане среду для детского образования, и спросили, что нужно им. Эта страница — о том, кого мы встретили, чему у них научились и что сделали вместе.',
     ],
 
     hubH: 'Astana Hub смотрит далеко вперёд',
@@ -330,7 +324,7 @@ const T = {
     ],
 
     eventsH: 'Две пробные встречи',
-    eventsLead: 'До мейкер-дня мы провели в Network School два небольших занятия, чтобы обкатать задания.',
+    eventsLead: 'До мейкер-дня мы провели в Network School две небольшие встречи, чтобы обкатать занятия.',
     ev1Date: '11 декабря',
     ev1H: 'Программируем в OctoStudio',
     ev1: [
@@ -361,13 +355,11 @@ const T = {
       'Запуск ракеты', 'Канатоходец', 'Звуковая станция', 'Придумай своё!',
     ],
 
-    dlH: 'Бесплатные задания',
-    dlLead: 'Печатайте, пользуйтесь, переделывайте под себя. Всё в цвете, тексты на английском и казахском.',
-    dlCanva: 'Где есть ссылка «Редактировать в Canva», вы получите собственную копию, которую можно менять под свою группу.',
+    dlH: 'Бесплатные занятия',
+    dlLead: 'Печатайте и пользуйтесь — и смело переделывайте под свою группу. Всё в цвете, тексты на английском и казахском.',
     dlKit: 'Набор «Семейный мейкер-день»',
     dlRc: 'Станции RoboCode',
     dlRcThanks: 'Спасибо RoboCode за материалы и занятия для этих станций.',
-    canvaLink: 'Редактировать в Canva',
     fileNames: {
       menu: 'Меню и список станций',
       posters: 'Плакаты станций',
@@ -405,7 +397,7 @@ const T = {
     creditsH: 'Авторство и лицензия',
     credits: [
       'Иллюстрации на этой странице сделаны с помощью ИИ в Canva для SteamHead. На них вымышленные люди, а не настоящие дети.',
-      'Задания SteamHead распространяются по лицензии <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>. Шаблоны бумажных схем основаны на <a href="https://chibitronics.com/templates">бесплатных шаблонах Chibitronics</a> и остаются под лицензией <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru">CC BY-NC-SA 4.0</a>. Подробнее — на <a href="/license/">странице лицензии</a>.',
+      'Занятия SteamHead распространяются по лицензии <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>. Шаблоны бумажных схем основаны на <a href="https://chibitronics.com/templates">бесплатных шаблонах Chibitronics</a> и остаются под лицензией <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru">CC BY-NC-SA 4.0</a>. Подробнее — на <a href="/license/">странице лицензии</a>.',
       'Станции RoboCode основаны на занятиях RoboCode, которыми школа поделилась со SteamHead для этих встреч.',
     ],
   },
@@ -414,14 +406,14 @@ const T = {
     kicker: 'System Upgrade · Астана · 2026 жыл, желтоқсан',
     title: 'Астанадағы отбасылық мейкер күні',
     tagline: 'Осы қаланың тұрғындарымен бірге қолмен жасап, үйренеміз.',
-    jump: 'Басып шығаруға болатын тегін тапсырмалар беттің төменгі жағында.',
-    jumpLink: 'Тапсырмаларға өту',
+    jump: 'Басып шығаруға болатын тегін сабақтар беттің төменгі жағында.',
+    jumpLink: 'Сабақтарға өту',
     heroAlt: 'Иллюстрация: отбасылар ұзын үстел басында қағаз үйлер, картон зымырандар мен кішкентай роботтар құрастырып отыр; терезеден күн батып бара жатқан Астана көрінеді.',
 
     introH: 'Алдымен сұрап ал, сосын жаса',
     intro: [
       'Желтоқсанда SteamHead-тің негізін қалаушылар <a href="/people/james/">Джеймс</a> пен <a href="/people/carrie-leung/">Кэрри</a> Network School қатысушылары ретінде Астанада болды. Осы ортада өсіп келе жатқан балаларға пайдасы тиетін бір дүние жасағымыз келді: бүкіл отбасымен отырып жасайтын мейкер сабақтарының жинағы.',
-      'Network School-дағылардың көбі алыстан келген, біз де солардың бірміз. Сондықтан тапсырма жазуға кіріспес бұрын Астанада балалар білімі үшін еңбек етіп жүрген адамдармен танысып, оларға не керек екенін сұрадық. Бұл бет — кімдермен танысқанымыз, олардан не үйренгеніміз және бірге не жасағанымыз туралы.',
+      'Network School-дағылардың көбі алыстан келген, біз де солардың бірміз. Сондықтан сабақ ойлап табуға кіріспес бұрын Астанада балалар білімі үшін еңбек етіп жүрген адамдармен танысып, оларға не керек екенін сұрадық. Бұл бет — кімдермен танысқанымыз, олардан не үйренгеніміз және бірге не жасағанымыз туралы.',
     ],
 
     hubH: 'Astana Hub алысты көздейді',
@@ -495,7 +487,7 @@ const T = {
     ],
 
     eventsH: 'Екі сынақ кездесу',
-    eventsLead: 'Мейкер күніне дейін тапсырмаларды сынап көру үшін Network School-да екі шағын сабақ өткіздік.',
+    eventsLead: 'Мейкер күніне дейін сабақтарды сынап көру үшін Network School-да екі шағын кездесу өткіздік.',
     ev1Date: '11 желтоқсан',
     ev1H: 'OctoStudio-да бағдарламалаймыз',
     ev1: [
@@ -526,13 +518,11 @@ const T = {
       'Зымыран ұшыру', 'Арқанда жүретін адам', 'Дыбыс станциясы', 'Өзің ойлап тап!',
     ],
 
-    dlH: 'Тегін тапсырмалар',
-    dlLead: 'Басып шығарыңыз, қолданыңыз, өзіңізге қарай өзгертіңіз. Бәрі түрлі түсті, мәтіндер ағылшын және қазақ тілінде.',
-    dlCanva: '«Canva-да өңдеу» сілтемесі бар жерде өз тобыңызға қарай өзгертуге болатын жеке көшірме аласыз.',
+    dlH: 'Тегін сабақтар',
+    dlLead: 'Басып шығарып, қолдана беріңіз — өз тобыңызға қарай еркін өзгертуге де болады. Бәрі түрлі түсті, мәтіндер ағылшын және қазақ тілінде.',
     dlKit: '«Отбасылық мейкер күні» жинағы',
     dlRc: 'RoboCode станциялары',
     dlRcThanks: 'Осы станциялардың материалдары мен сабақтарын ұсынған RoboCode-қа алғысымызды білдіреміз.',
-    canvaLink: 'Canva-да өңдеу',
     fileNames: {
       menu: 'Мәзір және станциялар тізімі',
       posters: 'Станция плакаттары',
@@ -570,7 +560,7 @@ const T = {
     creditsH: 'Авторлық және лицензия',
     credits: [
       'Бұл беттегі иллюстрациялар SteamHead үшін Canva-да ЖИ көмегімен жасалған. Оларда нақты балалар емес, ойдан шығарылған адамдар бейнеленген.',
-      'SteamHead тапсырмалары <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.kk">CC BY-SA 4.0</a> лицензиясымен таратылады. Қағаз схемалардың үлгілері <a href="https://chibitronics.com/templates">Chibitronics-тің тегін үлгілеріне</a> негізделген және <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.kk">CC BY-NC-SA 4.0</a> лицензиясында қалады. Толығырақ — <a href="/license/">лицензия бетінде</a>.',
+      'SteamHead сабақтары <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.kk">CC BY-SA 4.0</a> лицензиясымен таратылады. Қағаз схемалардың үлгілері <a href="https://chibitronics.com/templates">Chibitronics-тің тегін үлгілеріне</a> негізделген және <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.kk">CC BY-NC-SA 4.0</a> лицензиясында қалады. Толығырақ — <a href="/license/">лицензия бетінде</a>.',
       'RoboCode станциялары RoboCode мектебі SteamHead-пен осы кездесулер үшін бөліскен сабақтарға негізделген.',
     ],
   },
@@ -581,7 +571,7 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
 
 <BaseLayout
   title="Family Maker Day in Astana"
-  description="How SteamHead built hands-on activities for families at Network School in Astana, with help from Network School members, AITU FabLab, Astana Hub, the American Corner and Maker Space, and RoboCode. Free worksheets included."
+  description="How SteamHead built hands-on activities for families at Network School in Astana, with help from Network School members, AITU FabLab, Astana Hub, the American Corner and Maker Space, and RoboCode. Free activities included."
 >
 
   <div class="fmd-langbar" role="group" aria-label="Language · Язык · Тіл">
@@ -789,7 +779,6 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
               <h2>{t.dlH}</h2>
               <hr class="accent-rule" />
               <p>{t.dlLead}</p>
-              {anyCanva && <p>{t.dlCanva}</p>}
             </div>
             <div class="fmd-dl">
               {(['kit', 'rc'] as const).map((g) => (
@@ -802,7 +791,6 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
                         <a href={`${FILES_BASE}/${f.file}`} target="_blank" rel="noopener">{t.fileNames[f.key as keyof typeof t.fileNames]}</a>
                         <small>
                           PDF · {fmt(f.size)} {t.mb}
-                          {f.canva && <> · <a href={f.canva} target="_blank" rel="noopener">{t.canvaLink}</a></>}
                         </small>
                       </li>
                     ))}
