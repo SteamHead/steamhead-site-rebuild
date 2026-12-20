@@ -3,7 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
 
 const entry = await getEntry('pages', 'shelf');
-const { hero_tagline, shteam_body, course_body, hardware } = entry.data;
+// `hardware` (the old "Lights & Controllers" list) is still in shelf.md and
+// the CMS but is not shown since 2026-12-19, pending a new way to link
+// materials and tools.
+const { hero_tagline, shteam_body, course_body } = entry.data;
+
+// Family Maker Day kit: SteamHead's own activities, in the story page's order.
+const FMD_FILES = 'https://files.steamhead.space/astana-2026';
+const fmdFiles: [string, string][] = [
+  ['Menu and station checklist', 'family-maker-day-menu.pdf'],
+  ['Station posters', 'family-maker-day-station-posters.pdf'],
+  ['Explore stations (OctoStudio, micro:bit, Tinkercad and more)', 'family-maker-day-explore-stations.pdf'],
+  ['Templates: shape nets and paper circuits', 'family-maker-day-templates.pdf'],
+  ['For grown-ups: why we blend four approaches', 'family-maker-day-pedagogy.pdf'],
+];
 
 // Each book lists the runway shows it covers by mfedu filename. Resolve them
 // to page links here, and fail the build on a slug with no runway page, so a
@@ -110,30 +123,43 @@ const books = await Promise.all(
   </section>
 
   <!-- =====================================================================
-       HARDWARE LINKS
+       FAMILY MAKER DAY KIT (added 2026-12-19, replacing "Lights & Controllers")
+       SteamHead's own activities only. The RoboCode station files are
+       RoboCode's work and stay on the story page, credited there.
+       Files are served from R2 (files.steamhead.space), not this repo.
        ===================================================================== -->
-  <section class="section" aria-label="Recommended hardware">
+  <section class="section" aria-label="Family Maker Day kit">
     <div class="container">
-      <h2>Lights &amp; Controllers</h2>
-      <hr class="accent-rule" />
-      <p class="mt-md">
-        Here are links to the introductory hardware we commonly use. Any vendor selling
-        hardware with the same model numbers and adaptors will work — feel free to
-        contact us if you need a fresh recommendation.
-      </p>
+      <div class="two-col">
+        <div>
+          <h2>Family Maker Day Kit</h2>
+          <hr class="accent-rule" />
+          <p>
+            Sixteen maker stations for families to try side by side, first run
+            with Network School families in Astana in December 2026. Printed in
+            English and Kazakh. Free to print, use and modify for your own group.
+          </p>
 
-      <div class="hardware-list mt-md">
-        {hardware.map(item => (
-          <div class="hardware-item">
-            <div>
-              <h3>{item.name}</h3>
-              <p class="text-muted">{item.description}</p>
-            </div>
-            <a href={item.url} class="btn btn--outline" target="_blank" rel="noopener">
-              View on Amazon
+          <div class="product-card mt-md">
+            <h3>The activities</h3>
+            <p class="product-subtitle">Colour PDFs, English and Kazakh</p>
+            <ul class="kit-files">
+              {fmdFiles.map(([label, file]) => (
+                <li><a href={`${FMD_FILES}/${file}`} target="_blank" rel="noopener">{label}</a></li>
+              ))}
+            </ul>
+            <a href="/familymakerdayinastana/" class="btn btn--primary">
+              Read the Story
             </a>
           </div>
-        ))}
+        </div>
+        <img
+          src="/images/familymakerdayinastana/hero.webp"
+          alt="Illustration: families build paper buildings, cardboard rockets and small robots at a long table, with the Astana skyline at sunset through the window behind them."
+          width="1600"
+          height="800"
+          loading="lazy"
+        />
       </div>
     </div>
   </section>
@@ -282,24 +308,8 @@ const books = await Promise.all(
   .product-card h3 { color: var(--color-dark); font-family: var(--font-heading); }
   .product-subtitle { font-weight: 600; color: var(--color-dark); margin: 0; font-size: var(--text-sm); }
 
-  .hardware-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-  .hardware-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    background: var(--color-gray-light);
-    border-radius: var(--radius);
-  }
-  .hardware-item h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; color: var(--color-dark); }
-  @media (max-width: 600px) {
-    .hardware-item { flex-direction: column; align-items: flex-start; }
-  }
+  .kit-files { padding-left: 1.1rem; margin: 0 0 var(--space-xs); display: grid; gap: 0.3rem; }
+  .kit-files a { font-weight: 600; }
 
   /* Books — card grid so every title is visible at once (no scrolling) */
   .book-grid {
