@@ -34,7 +34,7 @@ Ninety percent of dead paper circuits are **a leg not pressing hard enough on th
 
 Debugging is not the boring part before the project. Debugging **is** the skill.
 
-> **For teachers:** Order copper tape with conductive adhesive if you can — it removes the trickiest craft step. Have teams answer the worksheet's removal experiment (pull one LED out of the parallel circuit, then the series one) out loud; it's the moment the difference stops being a diagram.
+> **For teachers:** Order copper tape with conductive adhesive if you can — it removes the trickiest craft step. Have teams answer the activity's removal experiment (pull one LED out of the parallel circuit, then the series one) out loud; it's the moment the difference stops being a diagram.
 
 ## Before you move on
 

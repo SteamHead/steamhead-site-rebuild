@@ -16,7 +16,7 @@ When thinking about fashion design, there are four elements that are important t
 - A variety of different fabric samples
 - Tape, glue, or staples
 
-📄 **Worksheet: [Tell Your Story Using the Elements of Fashion Design](/downloads/mfedu-course/MFEdu_Elements_of_Fashion_Design.pdf)** (PDF)
+📄 **Activity: [Tell Your Story Using the Elements of Fashion Design](/downloads/mfedu-course/MFEdu_Elements_of_Fashion_Design.pdf)** (PDF)
 
 As designers complete the activity sheets, have them share, compare, and explain their choices. **There are no wrong answers!**
 
@@ -28,7 +28,7 @@ As designers complete the activity sheets, have them share, compare, and explain
 
 **SHAPE** — Shape is sometimes the first thing you see when looking at what someone is wearing. If you see something that looks like two squares on top of each other with rectangles where arms would be, you might think of a robot before you see color or lights. Students examine silhouettes and describe the story each shape tells.
 
-**TEXTURE** — Students choose 3–4 textile samples with different feels and tape/glue a swatch edge to the worksheet. They write words describing the texture and qualities of each fabric. The texture of a textile affects light diffusion!
+**TEXTURE** — Students choose 3–4 textile samples with different feels and tape/glue a swatch edge to the activity page. They write words describing the texture and qualities of each fabric. The texture of a textile affects light diffusion!
 
 ## Discussion
 

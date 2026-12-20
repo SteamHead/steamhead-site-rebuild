@@ -27,7 +27,7 @@ Texture is the element beginners skip and lighting designers obsess over — bec
 
 ## Activity: Elements Explorer
 
-Work through the **[Elements Explorer worksheet](/courses/mfedu-2026/worksheets/elements-explorer/)** — draw the lines, claim the colors, silhouette the shapes, and swatch real fabric for texture. Then the last section aims all four at *your* cause.
+Work through the **[Elements Explorer activity](/courses/mfedu-2026/worksheets/elements-explorer/)** — draw the lines, claim the colors, silhouette the shapes, and swatch real fabric for texture. Then the last section aims all four at *your* cause.
 
 As you share, explain your choices. "There are no wrong answers" is true — but "no reasons" isn't allowed. *Pink because pink is friendly and we want newcomers to feel safe* is design. *Pink because I like pink* is a coin flip.
 

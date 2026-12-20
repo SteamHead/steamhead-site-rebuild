@@ -18,14 +18,14 @@ const { title, lesson, intro } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content={intro ?? `Printable ${title} worksheet from the MakeFashion Edu course Advocacy by Design.`} />
-    <title>{title} — MakeFashion Edu Worksheet</title>
+    <meta name="description" content={intro ?? `Printable ${title} activity from the MakeFashion Edu course Advocacy by Design.`} />
+    <title>{title} — MakeFashion Edu Activity</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
   </head>
   <body>
     <div class="ws-topbar">
       <a href={lesson ?? '/courses/mfedu-2026/'}>← Back to the course</a>
-      <button type="button" onclick="window.print()" class="btn btn--primary">Print this worksheet</button>
+      <button type="button" onclick="window.print()" class="btn btn--primary">Print this activity</button>
     </div>
 
     <main class="ws-page">

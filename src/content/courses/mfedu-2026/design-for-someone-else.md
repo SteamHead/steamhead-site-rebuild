@@ -11,7 +11,7 @@ Professional designers rarely design for themselves. They get a **client** — s
 
 ## Your client is waiting
 
-Grab the **[Client Brief worksheet](/courses/mfedu-2026/worksheets/client-brief/)** and pick a client:
+Grab the **[Client Brief activity](/courses/mfedu-2026/worksheets/client-brief/)** and pick a client:
 
 **The organic pizza shop.** All-natural ingredients, a storefront full of plants, and a menu of things customers have never tried. They need employee outfits that say *trust us, try something new, this is what healthy tastes like*.
 

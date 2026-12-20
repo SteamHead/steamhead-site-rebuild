@@ -31,7 +31,7 @@ description: "Combined teacher & student project guide for the MakeFashion Edu i
    - 9d. Trashion Fashion
    - 9e. Cutting, Patterns & Sewing
 10. [Gallery & Exhibition](#10-gallery--exhibition)
-11. [Appendix: Course Worksheets & Resources](#11-appendix-course-worksheets--resources)
+11. [Appendix: Course Activities & Resources](#11-appendix-course-activities--resources)
 
 ---
 
@@ -176,7 +176,7 @@ Historical examples covered in the presentation:
 
 Students choose a subject, policy, or an issue that they would like to research and design for the runway. After finding out more about their chosen cause, idea, or issue, they then will need to present this information to classmates and convince at least 2 of them to join their design team.
 
-> 📄 **Worksheets: Student Handout for Activity** (PDF — *see Appendix*)
+> 📄 **Activity: Student Handout** (PDF — *see Appendix*)
 
 The following questions may be helpful if students are having a difficult time coming up with a subject:
 
@@ -253,7 +253,7 @@ When thinking about fashion design, there are four elements that are important t
 - A variety of different fabric samples
 - Tape, glue, or staples
 
-📄 **Worksheet: [Tell Your Story Using the Elements of Fashion Design](https://drive.google.com/file/d/13eJaP09JzB4Zi_V__51kDTSx1xwog_bT/view?usp=sharing)** (PDF)
+📄 **Activity: [Tell Your Story Using the Elements of Fashion Design](https://drive.google.com/file/d/13eJaP09JzB4Zi_V__51kDTSx1xwog_bT/view?usp=sharing)** (PDF)
 *[Image: activity pages — one per element, with prompts and drawing/writing spaces]*
 
 As designers complete the activity sheets, have them share, compare, and explain their choices. **There are no wrong answers!**
@@ -266,7 +266,7 @@ As designers complete the activity sheets, have them share, compare, and explain
 
 **SHAPE** — Shape is sometimes the first thing you see when looking at what someone is wearing. If you see something that looks like two squares on top of each other with rectangles where arms would be, you might think of a robot before you see color or lights. Students examine silhouettes and describe the story each shape tells.
 
-**TEXTURE** — Students choose 3–4 textile samples with different feels and tape/glue a swatch edge to the worksheet. They write words describing the texture and qualities of each fabric. The texture of a textile affects light diffusion!
+**TEXTURE** — Students choose 3–4 textile samples with different feels and tape/glue a swatch edge to the activity page. They write words describing the texture and qualities of each fabric. The texture of a textile affects light diffusion!
 
 ### Discussion
 
@@ -310,7 +310,7 @@ The LED has two legs (leads):
 ### 8b. Paper Circuits
 
 #### Materials Needed
-- Circuits PDF template (see Worksheets)
+- Circuits PDF template (see Activities)
 - Copper tape
 - LEDs
 - Coin cell battery (CR2032)
@@ -318,7 +318,7 @@ The LED has two legs (leads):
 
 #### Instructions
 
-📄 **[Circuits Worksheet](https://drive.google.com/file/d/1vigo3MQ-5jSZC4kEySyaskHq2b2xBJgw/view?usp=sharing)** (PDF)
+📄 **[Circuits Activity](https://drive.google.com/file/d/1vigo3MQ-5jSZC4kEySyaskHq2b2xBJgw/view?usp=sharing)** (PDF)
 *[Image: simple copper tape circuits — shows a simple circuit, a parallel circuit, and a series circuit, each with a battery and LED, on a foldable paper template]*
 
 1. After reviewing the circuit diagrams on the first page of the PDF, put copper tape on the heavy black lines on the second page.
@@ -345,7 +345,7 @@ Most often if an LED doesn't light up it is because the LED leads (legs) are not
 
 Print out the hoodie template to use to design with lights.
 
-📄 **Worksheet: [Hoodie Template](https://drive.google.com/file/d/1WIxNKJfzicuF8KhuX7_YUnA905bw3PMy/view?usp=sharing)** (PDF)
+📄 **Activity: [Hoodie Template](https://drive.google.com/file/d/1WIxNKJfzicuF8KhuX7_YUnA905bw3PMy/view?usp=sharing)** (PDF)
 *[Image: a simple black-and-white front outline of a hoodie sweater — students draw their design on the front and plan their circuit on the back]*
 
 **Additional Materials:**
@@ -404,7 +404,7 @@ Encourage designers to use **color, line, shape, and texture** as they make desi
 
 Feel free to create other client stories appropriate for the age of the students you teach.
 
-📄 **Worksheet: [Tell Their Story — Client Stories](https://drive.google.com/file/d/1Zea9CCm-yM2CQL2c33c4vxxX4xp0BIaw/view?usp=sharing)** (PDF)
+📄 **Activity: [Tell Their Story — Client Stories](https://drive.google.com/file/d/1Zea9CCm-yM2CQL2c33c4vxxX4xp0BIaw/view?usp=sharing)** (PDF)
 
 **Client Story 1: Organic Pizza**
 The local pizza shop needs a new outfit for the employees! The pizza shop sells all natural, organic ingredients, and their store shows their love of nature. They have a lot of ingredients that you don't see at other stores, and want customers to trust them in trying something new, healthy, and delicious. What could their employees wear? Make sure to use color, line, shape and texture as you make design decisions.
@@ -412,7 +412,7 @@ The local pizza shop needs a new outfit for the employees! The pizza shop sells 
 **Client Story 2: Desert Racers**
 The student track and field team competes in a lot of foot races. The school is in the desert which is hot in the summer but cold and dry in the winter. The students are an excellent team, and win most of their races. They agree they love the desert, but each student loves something different — some love animals like rabbits and coyotes, some love the beautiful colorful sunsets. What could these students wear? Make sure to use color, line, shape and texture as you make design decisions.
 
-📄 **Worksheet: [Tell Their Advocacy Story — Advocacy Prompts](https://drive.google.com/file/d/1DOaXamHb-lDRiryQ6DmiqPPWhAVoWoVu/view?usp=sharing)** (PDF)
+📄 **Activity: [Tell Their Advocacy Story — Advocacy Prompts](https://drive.google.com/file/d/1DOaXamHb-lDRiryQ6DmiqPPWhAVoWoVu/view?usp=sharing)** (PDF)
 
 **Advocacy Story 1: Differences Are Not Scary**
 This student has magical powers but doesn't like to show them off because non-magical people become afraid. Sometimes they even treat this person badly. The student doesn't want to be known as a superhero, but is proud of who they are and is always ready to help when needed. What can this student wear on the runway to tell this story?
@@ -423,7 +423,7 @@ This student loves the great outdoors and wants people to take care of nature. I
 **Advocacy Story 3: Don't Be A Litter Bug**
 This student is concerned with trash on the ground in the neighborhood. They have organized a Saturday cleanup group. Children and adults meet to pick up trash as they walk the streets. What can this student wear on the runway to tell this story?
 
-📄 **Worksheet: [Writing Prompts](https://drive.google.com/file/d/1iNat39qbR7Y4DDdvH1gyoB8Yo_fhKXo7/view?usp=sharing)** (PDF)
+📄 **Activity: [Writing Prompts](https://drive.google.com/file/d/1iNat39qbR7Y4DDdvH1gyoB8Yo_fhKXo7/view?usp=sharing)** (PDF)
 
 **Writing Story 1: Social Media**
 A student's best friend moves to a school in the next district. To stay in contact, the students use technology — text messages, drawing together online, video chatting at lunchtime, playing games together. How can they promote staying connected through technology? What is a hat, jacket, or original clothing design that could help them introduce other students to these ideas?
@@ -440,10 +440,10 @@ If you are already a good sketch designer, go ahead and draw your design. If you
 
 Place another paper on top of the croquis image and trace the figure. Sketch your design on the tracing.
 
-📄 **Worksheet: [Croquis](https://drive.google.com/file/d/1xL5BCjsufMloynpW8DUybzvs5WXTXdzu/view?usp=sharing)** (PDF)
+📄 **Activity: [Croquis](https://drive.google.com/file/d/1xL5BCjsufMloynpW8DUybzvs5WXTXdzu/view?usp=sharing)** (PDF)
 *A croquis is a quick sketch in the fashion world. These templates are provided so that students don't get stuck on drawing the figure and can focus on their design. These templates can be traced so they can be used again. Let students know that ideas are most important, not how well they draw.*
 
-📄 **Worksheet: [Design Notes](https://drive.google.com/file/d/1XeYTAG7tAjPtimNVr9Zr6Pz-gHvxZCT4/view?usp=sharing)** (PDF)
+📄 **Activity: [Design Notes](https://drive.google.com/file/d/1XeYTAG7tAjPtimNVr9Zr6Pz-gHvxZCT4/view?usp=sharing)** (PDF)
 *Use the Design Notes page to ideate, clarify, explain, and show your ideas. The design notes are to help designers think and do not necessarily have to have full sentence answers!*
 
 📄 **See It In Action: [Ideating with Croquis](https://drive.google.com/file/d/15fB19JBHIHQLv2OUqH4Lo42Kx4f1S0L4/view?usp=sharing)** (PDF)
@@ -461,7 +461,7 @@ It is a process — call it the writing process or design process — to refine 
 
 > **Teacher note:** It sometimes happens that students have a design idea already and then the story comes afterwards. This isn't wrong, and students should not be forced into following the standard design process step by step. But they will still need to move the story from their mind into written text, which needs thought and editing.
 
-📄 **Worksheets: Writing Prompts** (PDF — see 9a above)
+📄 **Activity: Writing Prompts** (PDF — see 9a above)
 
 #### Advocacy Angle
 
@@ -469,7 +469,7 @@ We want to encourage young designers to tell the story they want to tell and hav
 
 Advocacy requires some research to really tell the story and get the correct message across to the audience. The pieces are more nuanced and have more details when the students are passionate about the topic.
 
-📄 **Worksheets: [Advocacy Prompts](https://drive.google.com/file/d/1DOaXamHb-lDRiryQ6DmiqPPWhAVoWoVu/view?usp=sharing)** (PDF — see 9a above)
+📄 **Activity: [Advocacy Prompts](https://drive.google.com/file/d/1DOaXamHb-lDRiryQ6DmiqPPWhAVoWoVu/view?usp=sharing)** (PDF — see 9a above)
 
 ---
 
@@ -546,7 +546,7 @@ Teaching good sewing habits is beyond the scope of this section and there are ma
 
 When introducing students to the sewing machine, show them where the presser foot is, where to put hands (with a warning about keeping fingers out of the way), and where the foot pedal is. Then, **without thread** (threading the machine comes next), give them a couple of the attached activity sheets and let them go for it!
 
-📄 **Worksheets: Paper Sewing Guides** (PDF — see Appendix)
+📄 **Activity: Paper Sewing Guides** (PDF — see Appendix)
 
 When students are able to follow the lines on paper, teach them how to thread the machine and how to go from a straight stitch to a zigzag stitch, then let them start again on the paper guides.
 
@@ -661,11 +661,11 @@ Consider:
 
 ---
 
-## 11. Appendix: Course Worksheets & Resources
+## 11. Appendix: Course Activities & Resources
 
-### Printable Worksheets
+### Printable Activities
 
-| Worksheet | Description | Link |
+| Activity | Description | Link |
 |---|---|---|
 | Materials List | Full materials list for the course | PDF |
 | Fashion Tells a Story | Slides of well-known professions and their clothing | [PDF](https://drive.google.com/file/d/1coN82ZlpOUbYFzsYmPcIF9wjebY6e11t/view?usp=sharing) |
