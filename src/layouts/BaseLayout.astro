@@ -5,6 +5,11 @@
     title       (string) — page <title>
     description (string) — meta description
     currentPath (string) — used to mark active nav link
+    image       (string) — share image for link previews (og:image). A
+                  path under public/ or a full URL. Use a JPEG or PNG about
+                  1200×630; SVG and WebP are not shown by every app. Omit it
+                  and the page shares the default SteamHead card.
+    imageAlt    (string) — describes the share image
 */
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -14,13 +19,29 @@ interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  image?: string;
+  imageAlt?: string;
 }
+
+// Link previews (Facebook, Farcaster, LinkedIn, X) read og:image. Without it
+// they guessed, and most picked the logo out of the structured data below,
+// cropped huge. Added 2026-12-19.
+const DEFAULT_SHARE_IMAGE = '/images/branding/share-default.jpg';
+const DEFAULT_SHARE_ALT = 'SteamHead logo: Make Great Things';
 
 const {
   title,
   description = "SteamHead is a nonprofit maker education organisation delivering hands-on, project-based STEAM programs.",
   currentPath = Astro.url.pathname,
+  image,
+  imageAlt,
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://steamhead.space');
+const useImage = image && !/\.svg($|\?)/i.test(image);
+const shareImage = new URL(useImage ? image : DEFAULT_SHARE_IMAGE, site).href;
+const shareAlt = useImage ? (imageAlt ?? title) : DEFAULT_SHARE_ALT;
+const pageUrl = new URL(Astro.url.pathname, site).href;
 
 // Organization structured data — legal name is "SteamHead" (no "LLC"),
 // per the 2026-06-22 founders' resolution of the legal-entity question.
@@ -69,6 +90,13 @@ const orgSchema = {
     <meta property="og:title" content={`${title} — SteamHead`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="SteamHead" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
 

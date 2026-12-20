@@ -218,6 +218,24 @@ drawing.
 - **Archive photos are not used yet.** Adding new photographs of people needs
   James's clearance under the data-handling policy.
 
+## Link previews (added 2026-12-19)
+
+`BaseLayout` writes `og:image` / `twitter:card` tags for every page. Before
+this, the site had none, so Facebook and Farcaster previews showed the logo
+from the structured data, cropped huge, while WhatsApp and Messages happened
+to pick the page's first image. Status: applied 2026-12-19.
+
+- Pass `image` (a JPEG or PNG about 1200×630, path under `public/` or a full
+  URL) and `imageAlt` to `BaseLayout` on any page with its own picture.
+  SVG is skipped automatically, because many apps don't show it.
+- Otherwise the page shares `/images/branding/share-default.jpg`, the logo
+  centred on a 1200×630 card.
+- Blog posts pass their header image; the Astana page passes
+  `/images/familymakerdayinastana/share.jpg`.
+- Apps cache previews. After changing an image, re-scrape the URL in
+  Facebook's Sharing Debugger; for a fresh Farcaster preview, share the URL
+  with a query string such as `?v=2`.
+
 ## Sections built on top of the migration
 
 - **People** (`src/content/people/` + `src/lib/people.ts`): card grids on
