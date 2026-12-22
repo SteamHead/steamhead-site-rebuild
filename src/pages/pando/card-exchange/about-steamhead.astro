@@ -7,6 +7,13 @@
   Kazakh; Kazakh drafted by AI 2026-12-22, wants a native speaker's read.
 
   Sources, checked 2026-12-22 (update here when they change):
+  - Founding story, runway shows, countries, Bhutan and Sri Lanka: the
+    steamie wiki (private; early-days, makefashion-edu, visits and
+    neighborhood-earth pages, still drafts). James, 2026-12-22: SteamHead
+    starts in Shenzhen with SAIS and The Make Club; his factory classes were
+    in Fuzhou and are how he came to it, not SteamHead itself.
+  - Shows, 2018 to 2026: Tucson 7 (2021 filmed), Shenzhen 2, San Francisco 2,
+    Calgary 1 (Glow festival), San Marcos 1. All public (James).
   - Dates, countries, Shenzhen history, SF numbers, press: the published
     Field Record (fieldrecord.steamhead.space, SH-DOC/001 and 2026), which
     James fact-checked in December 2026.
@@ -14,13 +21,12 @@
   - Mission: src/content/pages/about.md.
 
   San Francisco schools and the district are deliberately not named (see
-  pando.astro). The program-country list has 11 countries, per the Field
-  Record; Kazakhstan is counted separately as the newest.
+  pando.astro). Countries are the 16 where the visit register shows a visit
+  happened; Kazakhstan is the newest of them.
 */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const CONTACT = 'mailto:james@steamhead.space?subject=School-Lyceum%2038';
-const FIELD_RECORD = 'https://fieldrecord.steamhead.space/field-record/';
 
 type Lang = 'en' | 'kk';
 const LANGS: { code: Lang; label: string }[] = [
@@ -34,17 +40,17 @@ const T = {
     title: 'About SteamHead',
     tagline: 'Answers to your questions, and a few extras for your post.',
     facts: [
-      { n: '2011', t: 'our free classes began, in Shenzhen, China' },
+      { n: '2014', t: 'our work began, in Shenzhen, China' },
       { n: '2018', t: 'became a nonprofit in California, USA' },
-      { n: '11', t: 'countries with our programs before Kazakhstan' },
+      { n: '15', t: 'countries visited or worked in before Kazakhstan' },
       { n: '~1,000', t: 'students taught directly each year' },
     ],
     q1: 'When and in which country was SteamHead founded?',
-    a1short: 'It began in Shenzhen, China, in 2011, and became a registered nonprofit in California, USA, in 2018.',
-    a1: 'SteamHead is a nonprofit organisation, not a company. It was founded by two American educators, James Simpson and Carrie Leung.',
+    a1short: 'It began in Shenzhen, China, around 2014, and became a registered nonprofit in California, USA, in 2018.',
+    a1: 'SteamHead is a nonprofit organisation, not a company. It was founded by two American educators, James Simpson and Carrie Leung. Carrie was teaching at Shenzhen American International School (SAIS) as it took up project-based learning. James was an engineer who had taught free classes for factory workers in Fuzhou, China. He began volunteering in Carrie\'s classroom, and followed her into education.',
     timeline: [
-      { y: '2011', t: 'James starts teaching free classes for factory workers in Shenzhen, after their shifts.' },
-      { y: '2014', t: 'James and Carrie\'s school programs begin.' },
+      { y: '2014', t: 'Carrie and fellow teacher Twila Busby build a makerspace at SAIS. James starts The Make Club, maker classes for children.' },
+      { y: '2016', t: 'SAIS hosts our first School Maker Faire.' },
       { y: '2017', t: 'The SteamHead Makerspace opens in Shenzhen.' },
       { y: '2018', t: 'SteamHead becomes a nonprofit in California.' },
       { y: '2023', t: 'Makerspace programs begin in San Francisco public schools.' },
@@ -53,15 +59,15 @@ const T = {
     q2: 'What have your projects achieved?',
     a2short: 'Students make real things for real audiences, and teachers can carry on without us.',
     a2: [
-      { h: 'In San Francisco', t: 'About 900 students in two public elementary schools have taken part since 2023. At one school\'s Maker Faire in April 2026, families could try 34 activities, and students ran nine small businesses.' },
-      { h: 'MakeFashion Edu', t: 'Students design clothes with lights and electronics, then wear them on a runway. The first show was in Shenzhen in 2018. It has since travelled to the USA, and eleven books record the students\' work.' },
+      { h: 'In San Francisco', t: 'About 900 students in two public elementary schools have taken part since 2023. At one school\'s Maker Faire in April 2026, families could try 34 activities, and students ran nine small businesses. Students there have raised enough money to buy all of their school\'s 3D printers.' },
+      { h: 'MakeFashion Edu', t: 'Students design clothes with lights and electronics, then wear them on a public runway. There have been 13 public shows in five cities since 2018: seven in Tucson, two each in Shenzhen and San Francisco, and one each in Calgary and San Marcos. Most seasons also become a printed book.' },
       { h: 'In Shenzhen', t: 'We helped build one of Asia\'s first school makerspaces and start a yearly School Maker Faire. In 2018 it brought together 20 schools. Our own makerspace hosted 25 resident makers before it closed in 2022. Two of our programs still run there, led by local teachers.' },
-      { h: 'Free for everyone', t: 'We share our teaching materials openly, and most of our programs are free for students.' },
+      { h: 'In other countries', t: 'In 2023 we trained teachers with a community innovation centre in Sri Lanka, and about 150 fifth graders joined our open-air workshop in Bhutan. In Indonesia we have worked with a group that makes first reading books for children.' },
     ],
-    press: 'Our work has appeared in WIRED, Forbes, National Geographic and Make: magazine.',
+    press: 'We share our teaching materials openly, and most of our programs are free for students. Our work has appeared in WIRED, Forbes, National Geographic and Make: magazine.',
     q3: 'Which countries have you worked in?',
-    a3short: 'We ran programs in eleven countries before coming to Kazakhstan, our newest.',
-    countries: ['USA', 'China', 'Bhutan', 'Brazil', 'Canada', 'Czechia', 'Germany', 'Indonesia', 'Italy', 'Sri Lanka', 'United Kingdom'],
+    a3short: 'We have visited or worked in 16 countries. Kazakhstan is the newest.',
+    countries: ['USA', 'China', 'Bhutan', 'Brazil', 'Canada', 'Croatia', 'Czechia', 'Germany', 'Indonesia', 'Italy', 'Portugal', 'Singapore', 'Slovenia', 'Sri Lanka', 'United Kingdom'],
     newest: 'Kazakhstan',
     q4: 'Why did you come to Kazakhstan?',
     a4short: 'To teach, to learn from local educators, and to build friendships between students.',
@@ -77,11 +83,11 @@ const T = {
       { h: 'Our motto', t: 'Make Great Things' },
       { h: 'Who visited', t: 'James Simpson and Carrie Leung, co-founders of SteamHead. James is an engineer who became a teacher. Carrie is a teacher from San Francisco.' },
       { h: 'How to write our name', t: 'SteamHead: one word, with a capital S and a capital H.' },
-      { h: 'Links', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook group</a> · <a href="/media_kit/">logos</a> · <a href="' + FIELD_RECORD + '">our full history</a>' },
+      { h: 'Links', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook group</a> · <a href="/media_kit/">logos</a>' },
     ],
     postH: 'A short text you can use',
     postLead: 'Copy it, change it, or take only the parts you like.',
-    post: 'SteamHead visited our school! SteamHead is a nonprofit organisation from San Francisco, USA, that helps students learn by making things. Its founders, James Simpson and Carrie Leung, began with free classes in Shenzhen, China, in 2011, and have since run programs in eleven countries. Now our students and students in San Francisco are planning to make card games together. Read more: steamhead.space/pando/card-exchange',
+    post: 'SteamHead visited our school! SteamHead is a nonprofit organisation from San Francisco, USA, that helps students learn by making things. Its founders, James Simpson and Carrie Leung, began with maker classes for children in Shenzhen, China, and have since worked in many countries, from Brazil to Bhutan. Now our students and students in San Francisco are planning to make card games together. Read more: steamhead.space/pando/card-exchange',
     copy: 'Copy the text', copied: 'Copied',
     contactH: 'Need anything else?',
     contact: 'Write to James with any other question. We would love to see the post when it is ready.',
@@ -93,17 +99,17 @@ const T = {
     title: 'SteamHead туралы',
     tagline: 'Сұрақтарыңызға жауаптар және жазбаңызға керек болатын қосымша мәліметтер.',
     facts: [
-      { n: '2011', t: 'Қытайдың Шэньчжэнь қаласында тегін сабақтарымыз басталды' },
+      { n: '2014', t: 'Қытайдың Шэньчжэнь қаласында жұмысымыз басталды' },
       { n: '2018', t: 'АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік' },
-      { n: '11', t: 'елде Қазақстанға дейін бағдарлама өткіздік' },
+      { n: '15', t: 'елде Қазақстанға дейін болып, жұмыс істедік' },
       { n: '~1000', t: 'оқушыға жыл сайын өзіміз сабақ береміз' },
     ],
     q1: 'SteamHead қашан және қай елде құрылды?',
-    a1short: 'Бәрі 2011 жылы Қытайдың Шэньчжэнь қаласында басталды. 2018 жылы АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік.',
-    a1: 'SteamHead — компания емес, коммерциялық емес ұйым. Оның негізін америкалық екі педагог, Джеймс Симпсон (James Simpson) мен Кэрри Люн (Carrie Leung) қалаған.',
+    a1short: 'Бәрі шамамен 2014 жылы Қытайдың Шэньчжэнь қаласында басталды. 2018 жылы АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік.',
+    a1: 'SteamHead — компания емес, коммерциялық емес ұйым. Оның негізін америкалық екі педагог, Джеймс Симпсон (James Simpson) мен Кэрри Люн (Carrie Leung) қалаған. Кэрри Шэньчжэньдегі америкалық халықаралық мектепте (SAIS) сабақ беретін, сол кезде мектеп жобалық оқытуға көшіп жатқан еді. Джеймс инженер болатын, Қытайдың Фучжоу қаласында зауыт жұмысшыларына тегін сабақ берген. Ол Кэрридің сыныбында еріктілікпен көмектесе бастап, кейін өзі де білім саласына келді.',
     timeline: [
-      { y: '2011', t: 'Джеймс Шэньчжэньде зауыт жұмысшыларына жұмыстан кейін тегін сабақ бере бастады.' },
-      { y: '2014', t: 'Джеймс пен Кэрридің мектептердегі бағдарламалары басталды.' },
+      { y: '2014', t: 'Кэрри мен әріптесі Твайла Басби (Twila Busby) SAIS мектебінде шеберхана ашты. Джеймс балаларға арналған The Make Club үйірмесін бастады.' },
+      { y: '2016', t: 'SAIS мектебінде алғашқы мектеп мейкерлері жәрмеңкеміз өтті.' },
       { y: '2017', t: 'Шэньчжэньде SteamHead шеберханасы ашылды.' },
       { y: '2018', t: 'SteamHead Калифорнияда коммерциялық емес ұйым болды.' },
       { y: '2023', t: 'Сан-Францисконың мемлекеттік мектептерінде шеберхана сабақтары басталды.' },
@@ -112,15 +118,15 @@ const T = {
     q2: 'Жобаларыңыз қандай нәтиже берді?',
     a2short: 'Оқушылар шынайы көрерменге арнап нағыз дүниелер жасайды, ал мұғалімдер бұл істі бізсіз де жалғастыра алады.',
     a2: [
-      { h: 'Сан-Францискода', t: '2023 жылдан бері екі мемлекеттік бастауыш мектептің 900-ге жуық оқушысы қатысты. 2026 жылғы сәуірде бір мектепте өткен мейкерлер жәрмеңкесінде отбасыларға 34 түрлі сабақ ұсынылып, оқушылар тоғыз шағын бизнесін өздері жүргізді.' },
-      { h: 'MakeFashion Edu', t: 'Оқушылар шамдар мен электроника қосылған киім жасап, оны подиумда өздері көрсетеді. Алғашқы көрсетілім 2018 жылы Шэньчжэньде өтті. Кейін жоба АҚШ-қа жетті, ал оқушылардың жұмыстары он бір кітапқа енді.' },
+      { h: 'Сан-Францискода', t: '2023 жылдан бері екі мемлекеттік бастауыш мектептің 900-ге жуық оқушысы қатысты. 2026 жылғы сәуірде бір мектепте өткен мейкерлер жәрмеңкесінде отбасыларға 34 түрлі сабақ ұсынылып, оқушылар тоғыз шағын бизнесін өздері жүргізді. Сол мектептің оқушылары мектептегі барлық 3D принтерді сатып алуға жететін қаржы жинады.' },
+      { h: 'MakeFashion Edu', t: 'Оқушылар шамдар мен электроника қосылған киім жасап, оны көпшілік алдында подиумда өздері көрсетеді. 2018 жылдан бері бес қалада 13 ашық көрсетілім өтті: Тусонда жеті, Шэньчжэнь мен Сан-Францискода екеуден, Калгари мен Сан-Маркоста бір-бірден. Көрсетілімдердің көбі баспа кітап болып та шықты.' },
       { h: 'Шэньчжэньде', t: 'Азиядағы алғашқы мектеп шеберханаларының бірін құруға және жыл сайынғы мектеп мейкерлері жәрмеңкесін бастауға көмектестік. 2018 жылы оған 20 мектеп қатысты. Өз шеберханамыз 2022 жылы жабылғанға дейін 25 шеберді қабылдады. Екі бағдарламамызды жергілікті мұғалімдер әлі күнге дейін жүргізіп келеді.' },
-      { h: 'Баршаға ашық', t: 'Оқу материалдарымызды ашық бөлісеміз, бағдарламаларымыздың көбі оқушыларға тегін.' },
+      { h: 'Басқа елдерде', t: '2023 жылы Шри-Ланкада қоғамдық инновация орталығымен бірге мұғалімдерді оқыттық, ал Бутанда ашық аспан астындағы сабағымызға 150-ге жуық бесінші сынып оқушысы қатысты. Индонезияда балаларға алғашқы оқу кітаптарын шығаратын ұйыммен жұмыс істедік.' },
     ],
-    press: 'Біз туралы WIRED, Forbes, National Geographic және Make: журналы жазған не түсірген.',
+    press: 'Оқу материалдарымызды ашық бөлісеміз, бағдарламаларымыздың көбі оқушыларға тегін. Біз туралы WIRED, Forbes, National Geographic және Make: журналы жазған не түсірген.',
     q3: 'Қай елдерде жұмыс істедіңіздер?',
-    a3short: 'Қазақстанға дейін он бір елде бағдарлама өткіздік. Ең жаңасы — Қазақстан.',
-    countries: ['АҚШ', 'Қытай', 'Бутан', 'Бразилия', 'Канада', 'Чехия', 'Германия', 'Индонезия', 'Италия', 'Шри-Ланка', 'Ұлыбритания'],
+    a3short: 'Біз 16 елде болып, жұмыс істедік. Ең жаңасы — Қазақстан.',
+    countries: ['АҚШ', 'Қытай', 'Бутан', 'Бразилия', 'Канада', 'Хорватия', 'Чехия', 'Германия', 'Индонезия', 'Италия', 'Португалия', 'Сингапур', 'Словения', 'Шри-Ланка', 'Ұлыбритания'],
     newest: 'Қазақстан',
     q4: 'Қазақстанға не үшін келдіңіздер?',
     a4short: 'Сабақ беру, жергілікті педагогтерден үйрену және оқушыларды достастыру үшін.',
@@ -136,11 +142,11 @@ const T = {
       { h: 'Ұранымыз', t: 'Make Great Things («Керемет дүниелер жаса»)' },
       { h: 'Кімдер келді', t: 'SteamHead негізін қалаушылар Джеймс Симпсон мен Кэрри Люн. Джеймс — мұғалім болған инженер. Кэрри — Сан-Францискодан шыққан мұғалім.' },
       { h: 'Атымыз қалай жазылады', t: 'SteamHead: бір сөз, S және H әріптері бас әріппен жазылады.' },
-      { h: 'Сілтемелер', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook тобы</a> · <a href="/media_kit/">логотиптер</a> · <a href="' + FIELD_RECORD + '">толық тарихымыз (ағылшынша)</a>' },
+      { h: 'Сілтемелер', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook тобы</a> · <a href="/media_kit/">логотиптер</a>' },
     ],
     postH: 'Дайын қысқа мәтін',
     postLead: 'Көшіріп алыңыз, өзгертіңіз немесе ұнаған бөлігін ғана пайдаланыңыз.',
-    post: 'Мектебімізге SteamHead қонаққа келді! SteamHead — оқушыларға қолмен жасау арқылы білім алуға көмектесетін, АҚШ-тың Сан-Франциско қаласындағы коммерциялық емес ұйым. Оның негізін қалаушылар Джеймс Симпсон мен Кэрри Люн 2011 жылы Қытайдың Шэньчжэнь қаласында тегін сабақтардан бастаған, содан бері он бір елде бағдарлама өткізді. Енді біздің оқушылар мен Сан-Франциско оқушылары карточка ойындарын бірге жасауды жоспарлап отыр. Толығырақ: steamhead.space/pando/card-exchange',
+    post: 'Мектебімізге SteamHead қонаққа келді! SteamHead — оқушыларға қолмен жасау арқылы білім алуға көмектесетін, АҚШ-тың Сан-Франциско қаласындағы коммерциялық емес ұйым. Оның негізін қалаушылар Джеймс Симпсон мен Кэрри Люн жұмысын Қытайдың Шэньчжэнь қаласында балаларға арналған шеберхана сабақтарынан бастаған, содан бері Бразилиядан Бутанға дейін көптеген елде жұмыс істеді. Енді біздің оқушылар мен Сан-Франциско оқушылары карточка ойындарын бірге жасауды жоспарлап отыр. Толығырақ: steamhead.space/pando/card-exchange',
     copy: 'Мәтінді көшіру', copied: 'Көшірілді',
     contactH: 'Тағы бірдеңе керек пе?',
     contact: 'Басқа сұрағыңыз болса, Джеймске жазыңыз. Жазбаңыз дайын болғанда көруге қуанышты боламыз.',
