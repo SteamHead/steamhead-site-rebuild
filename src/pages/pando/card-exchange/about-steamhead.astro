@@ -1,0 +1,346 @@
+---
+/*
+  About SteamHead, for School-Lyceum No. 38. Sub-page of the card exchange.
+
+  Answers four questions the school's social media manager sent James in
+  December 2026, plus a few extras useful for writing a post. English and
+  Kazakh; Kazakh drafted by AI 2026-12-22, wants a native speaker's read.
+
+  Sources, checked 2026-12-22 (update here when they change):
+  - Dates, countries, Shenzhen history, SF numbers, press: the published
+    Field Record (fieldrecord.steamhead.space, SH-DOC/001 and 2026), which
+    James fact-checked in December 2026.
+  - Astana visit: /familymakerdayinastana/.
+  - Mission: src/content/pages/about.md.
+
+  San Francisco schools and the district are deliberately not named (see
+  pando.astro). The program-country list has 11 countries, per the Field
+  Record; Kazakhstan is counted separately as the newest.
+*/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const CONTACT = 'mailto:james@steamhead.space?subject=School-Lyceum%2038';
+const FIELD_RECORD = 'https://fieldrecord.steamhead.space/field-record/';
+
+type Lang = 'en' | 'kk';
+const LANGS: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'kk', label: 'Қазақша' },
+];
+
+const T = {
+  en: {
+    kicker: 'For School-Lyceum № 38',
+    title: 'About SteamHead',
+    tagline: 'Answers to your questions, and a few extras for your post.',
+    facts: [
+      { n: '2011', t: 'our free classes began, in Shenzhen, China' },
+      { n: '2018', t: 'became a nonprofit in California, USA' },
+      { n: '11', t: 'countries with our programs before Kazakhstan' },
+      { n: '~1,000', t: 'students taught directly each year' },
+    ],
+    q1: 'When and in which country was SteamHead founded?',
+    a1short: 'It began in Shenzhen, China, in 2011, and became a registered nonprofit in California, USA, in 2018.',
+    a1: 'SteamHead is a nonprofit organisation, not a company. It was founded by two American educators, James Simpson and Carrie Leung.',
+    timeline: [
+      { y: '2011', t: 'James starts teaching free classes for factory workers in Shenzhen, after their shifts.' },
+      { y: '2014', t: 'James and Carrie\'s school programs begin.' },
+      { y: '2017', t: 'The SteamHead Makerspace opens in Shenzhen.' },
+      { y: '2018', t: 'SteamHead becomes a nonprofit in California.' },
+      { y: '2023', t: 'Makerspace programs begin in San Francisco public schools.' },
+      { y: '2026', t: 'We come to Astana.' },
+    ],
+    q2: 'What have your projects achieved?',
+    a2short: 'Students make real things for real audiences, and teachers can carry on without us.',
+    a2: [
+      { h: 'In San Francisco', t: 'About 900 students in two public elementary schools have taken part since 2023. At one school\'s Maker Faire in April 2026, families could try 34 activities, and students ran nine small businesses.' },
+      { h: 'MakeFashion Edu', t: 'Students design clothes with lights and electronics, then wear them on a runway. The first show was in Shenzhen in 2018. It has since travelled to the USA, and eleven books record the students\' work.' },
+      { h: 'In Shenzhen', t: 'We helped build one of Asia\'s first school makerspaces and start a yearly School Maker Faire. In 2018 it brought together 20 schools. Our own makerspace hosted 25 resident makers before it closed in 2022. Two of our programs still run there, led by local teachers.' },
+      { h: 'Free for everyone', t: 'We share our teaching materials openly, and most of our programs are free for students.' },
+    ],
+    press: 'Our work has appeared in WIRED, Forbes, National Geographic and Make: magazine.',
+    q3: 'Which countries have you worked in?',
+    a3short: 'We ran programs in eleven countries before coming to Kazakhstan, our newest.',
+    countries: ['USA', 'China', 'Bhutan', 'Brazil', 'Canada', 'Czechia', 'Germany', 'Indonesia', 'Italy', 'Sri Lanka', 'United Kingdom'],
+    newest: 'Kazakhstan',
+    q4: 'Why did you come to Kazakhstan?',
+    a4short: 'To teach, to learn from local educators, and to build friendships between students.',
+    a4: [
+      'James and Carrie are in Astana in December 2026 as attendees of Network School, an international learning community. Before planning any classes, we met the people who already teach children here and asked what would be useful.',
+      'With their help we made a <a href="/familymakerdayinastana/">Family Maker Day</a>: sixteen hands-on stations, printed in English and Kazakh.',
+      'School-Lyceum № 38 cares about student projects, and so do we. Together we are planning a <a href="/pando/card-exchange/">card exchange</a>, in which students in Astana and San Francisco make card games together.',
+    ],
+    moreH: 'Also useful for your post',
+    more: [
+      { h: 'What we do', t: 'We help schools teach through making: design, technology, craft and teamwork in one project.' },
+      { h: 'Our mission', t: 'To provide access to quality, relevant education focused on integrating design, technology, and community.' },
+      { h: 'Our motto', t: 'Make Great Things' },
+      { h: 'Who visited', t: 'James Simpson and Carrie Leung, co-founders of SteamHead. James is an engineer who became a teacher. Carrie is a teacher from San Francisco.' },
+      { h: 'How to write our name', t: 'SteamHead: one word, with a capital S and a capital H.' },
+      { h: 'Links', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook group</a> · <a href="/media_kit/">logos</a> · <a href="' + FIELD_RECORD + '">our full history</a>' },
+    ],
+    postH: 'A short text you can use',
+    postLead: 'Copy it, change it, or take only the parts you like.',
+    post: 'SteamHead visited our school! SteamHead is a nonprofit organisation from San Francisco, USA, that helps students learn by making things. Its founders, James Simpson and Carrie Leung, began with free classes in Shenzhen, China, in 2011, and have since run programs in eleven countries. Now our students and students in San Francisco are planning to make card games together. Read more: steamhead.space/pando/card-exchange',
+    copy: 'Copy the text', copied: 'Copied',
+    contactH: 'Need anything else?',
+    contact: 'Write to James with any other question. We would love to see the post when it is ready.',
+    contactBtn: 'Email James', back: 'Back to the card exchange',
+  },
+
+  kk: {
+    kicker: '№ 38 мектеп-лицей үшін',
+    title: 'SteamHead туралы',
+    tagline: 'Сұрақтарыңызға жауаптар және жазбаңызға керек болатын қосымша мәліметтер.',
+    facts: [
+      { n: '2011', t: 'Қытайдың Шэньчжэнь қаласында тегін сабақтарымыз басталды' },
+      { n: '2018', t: 'АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік' },
+      { n: '11', t: 'елде Қазақстанға дейін бағдарлама өткіздік' },
+      { n: '~1000', t: 'оқушыға жыл сайын өзіміз сабақ береміз' },
+    ],
+    q1: 'SteamHead қашан және қай елде құрылды?',
+    a1short: 'Бәрі 2011 жылы Қытайдың Шэньчжэнь қаласында басталды. 2018 жылы АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік.',
+    a1: 'SteamHead — компания емес, коммерциялық емес ұйым. Оның негізін америкалық екі педагог, Джеймс Симпсон (James Simpson) мен Кэрри Люн (Carrie Leung) қалаған.',
+    timeline: [
+      { y: '2011', t: 'Джеймс Шэньчжэньде зауыт жұмысшыларына жұмыстан кейін тегін сабақ бере бастады.' },
+      { y: '2014', t: 'Джеймс пен Кэрридің мектептердегі бағдарламалары басталды.' },
+      { y: '2017', t: 'Шэньчжэньде SteamHead шеберханасы ашылды.' },
+      { y: '2018', t: 'SteamHead Калифорнияда коммерциялық емес ұйым болды.' },
+      { y: '2023', t: 'Сан-Францисконың мемлекеттік мектептерінде шеберхана сабақтары басталды.' },
+      { y: '2026', t: 'Астанаға келдік.' },
+    ],
+    q2: 'Жобаларыңыз қандай нәтиже берді?',
+    a2short: 'Оқушылар шынайы көрерменге арнап нағыз дүниелер жасайды, ал мұғалімдер бұл істі бізсіз де жалғастыра алады.',
+    a2: [
+      { h: 'Сан-Францискода', t: '2023 жылдан бері екі мемлекеттік бастауыш мектептің 900-ге жуық оқушысы қатысты. 2026 жылғы сәуірде бір мектепте өткен мейкерлер жәрмеңкесінде отбасыларға 34 түрлі сабақ ұсынылып, оқушылар тоғыз шағын бизнесін өздері жүргізді.' },
+      { h: 'MakeFashion Edu', t: 'Оқушылар шамдар мен электроника қосылған киім жасап, оны подиумда өздері көрсетеді. Алғашқы көрсетілім 2018 жылы Шэньчжэньде өтті. Кейін жоба АҚШ-қа жетті, ал оқушылардың жұмыстары он бір кітапқа енді.' },
+      { h: 'Шэньчжэньде', t: 'Азиядағы алғашқы мектеп шеберханаларының бірін құруға және жыл сайынғы мектеп мейкерлері жәрмеңкесін бастауға көмектестік. 2018 жылы оған 20 мектеп қатысты. Өз шеберханамыз 2022 жылы жабылғанға дейін 25 шеберді қабылдады. Екі бағдарламамызды жергілікті мұғалімдер әлі күнге дейін жүргізіп келеді.' },
+      { h: 'Баршаға ашық', t: 'Оқу материалдарымызды ашық бөлісеміз, бағдарламаларымыздың көбі оқушыларға тегін.' },
+    ],
+    press: 'Біз туралы WIRED, Forbes, National Geographic және Make: журналы жазған не түсірген.',
+    q3: 'Қай елдерде жұмыс істедіңіздер?',
+    a3short: 'Қазақстанға дейін он бір елде бағдарлама өткіздік. Ең жаңасы — Қазақстан.',
+    countries: ['АҚШ', 'Қытай', 'Бутан', 'Бразилия', 'Канада', 'Чехия', 'Германия', 'Индонезия', 'Италия', 'Шри-Ланка', 'Ұлыбритания'],
+    newest: 'Қазақстан',
+    q4: 'Қазақстанға не үшін келдіңіздер?',
+    a4short: 'Сабақ беру, жергілікті педагогтерден үйрену және оқушыларды достастыру үшін.',
+    a4: [
+      'Джеймс пен Кэрри 2026 жылғы желтоқсанда Астанада Network School деп аталатын халықаралық білім қауымдастығының қатысушылары ретінде болып жатыр. Сабақ жоспарламас бұрын осында балаларға білім беріп жүрген адамдармен танысып, не пайдалы болатынын сұрадық.',
+      'Солардың көмегімен <a href="/familymakerdayinastana/?lang=kk">Отбасылық мейкер күнін</a> дайындадық: ағылшын және қазақ тілдеріндегі он алты шығармашылық станция.',
+      '№ 38 мектеп-лицей оқушылардың жобаларына мән береді, біз де солаймыз. Енді бірге <a href="/pando/card-exchange/?lang=kk">карточка алмасуды</a> жоспарлап жатырмыз: Астана мен Сан-Франциско оқушылары карточка ойындарын бірге жасайды.',
+    ],
+    moreH: 'Жазбаңызға керек болуы мүмкін',
+    more: [
+      { h: 'Не істейміз', t: 'Мектептерге балаларды қолмен жасату арқылы оқытуға көмектесеміз: дизайн, технология, қолөнер және топтық жұмыс бір жобада тоғысады.' },
+      { h: 'Мақсатымыз', t: 'Дизайн, технология және қауымдастықты біріктіретін сапалы әрі өмірге қажет білімді баршаға қолжетімді ету.' },
+      { h: 'Ұранымыз', t: 'Make Great Things («Керемет дүниелер жаса»)' },
+      { h: 'Кімдер келді', t: 'SteamHead негізін қалаушылар Джеймс Симпсон мен Кэрри Люн. Джеймс — мұғалім болған инженер. Кэрри — Сан-Францискодан шыққан мұғалім.' },
+      { h: 'Атымыз қалай жазылады', t: 'SteamHead: бір сөз, S және H әріптері бас әріппен жазылады.' },
+      { h: 'Сілтемелер', t: '<a href="https://steamhead.space">steamhead.space</a> · <a href="https://www.facebook.com/groups/steamhead.space">Facebook тобы</a> · <a href="/media_kit/">логотиптер</a> · <a href="' + FIELD_RECORD + '">толық тарихымыз (ағылшынша)</a>' },
+    ],
+    postH: 'Дайын қысқа мәтін',
+    postLead: 'Көшіріп алыңыз, өзгертіңіз немесе ұнаған бөлігін ғана пайдаланыңыз.',
+    post: 'Мектебімізге SteamHead қонаққа келді! SteamHead — оқушыларға қолмен жасау арқылы білім алуға көмектесетін, АҚШ-тың Сан-Франциско қаласындағы коммерциялық емес ұйым. Оның негізін қалаушылар Джеймс Симпсон мен Кэрри Люн 2011 жылы Қытайдың Шэньчжэнь қаласында тегін сабақтардан бастаған, содан бері он бір елде бағдарлама өткізді. Енді біздің оқушылар мен Сан-Франциско оқушылары карточка ойындарын бірге жасауды жоспарлап отыр. Толығырақ: steamhead.space/pando/card-exchange',
+    copy: 'Мәтінді көшіру', copied: 'Көшірілді',
+    contactH: 'Тағы бірдеңе керек пе?',
+    contact: 'Басқа сұрағыңыз болса, Джеймске жазыңыз. Жазбаңыз дайын болғанда көруге қуанышты боламыз.',
+    contactBtn: 'Джеймске жазу', back: 'Карточка алмасу бетіне оралу',
+  },
+};
+---
+
+<BaseLayout
+  title="About SteamHead, for School-Lyceum No. 38"
+  description="Who SteamHead is, where it began, where it has worked and why it came to Kazakhstan. In English and Kazakh."
+>
+  <div class="ab-langbar" role="group" aria-label="Language · Тіл">
+    <div class="container ab-langbar__inner">
+      {LANGS.map((l) => (
+        <button type="button" class="ab-langbtn" data-set-lang={l.code} lang={l.code} aria-pressed={l.code === 'en' ? 'true' : 'false'}>{l.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {LANGS.map(({ code }) => {
+    const t = T[code];
+    return (
+      <div class="ab-lang" lang={code} data-lang={code} hidden={code !== 'en'}>
+        <section class="hero ab-hero" aria-label={t.title}>
+          <div class="container hero__content">
+            <p class="ab-kicker">{t.kicker}</p>
+            <h1>{t.title}</h1>
+            <p class="hero__tagline">{t.tagline}</p>
+          </div>
+        </section>
+
+        <section class="section section--alt ab-factsec">
+          <div class="container">
+            <dl class="ab-facts">
+              {t.facts.map((f) => <div><dt>{f.n}</dt><dd>{f.t}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container ab-qa">
+            <article>
+              <h2><span class="ab-num" aria-hidden="true">1</span>{t.q1}</h2>
+              <p class="ab-short">{t.a1short}</p>
+              <p>{t.a1}</p>
+              <ol class="ab-time">
+                {t.timeline.map((e) => <li><b>{e.y}</b><span>{e.t}</span></li>)}
+              </ol>
+            </article>
+
+            <article>
+              <h2><span class="ab-num" aria-hidden="true">2</span>{t.q2}</h2>
+              <p class="ab-short">{t.a2short}</p>
+              <div class="ab-cards">
+                {t.a2.map((c) => <div class="ab-card"><h3>{c.h}</h3><p>{c.t}</p></div>)}
+              </div>
+              <p>{t.press}</p>
+            </article>
+
+            <article>
+              <h2><span class="ab-num" aria-hidden="true">3</span>{t.q3}</h2>
+              <p class="ab-short">{t.a3short}</p>
+              <ul class="ab-chips">
+                {t.countries.map((c) => <li>{c}</li>)}
+                <li class="ab-chips__new">{t.newest}</li>
+              </ul>
+            </article>
+
+            <article>
+              <h2><span class="ab-num" aria-hidden="true">4</span>{t.q4}</h2>
+              <p class="ab-short">{t.a4short}</p>
+              {t.a4.map((p) => <p set:html={p} />)}
+            </article>
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
+            <h2>{t.postH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.postLead}</p>
+            <div class="ab-post">
+              <p data-post>{t.post}</p>
+              <button type="button" class="btn btn--primary" data-copy data-done={t.copied}>{t.copy}</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <h2>{t.moreH}</h2>
+            <hr class="accent-rule" />
+            <dl class="ab-more">
+              {t.more.map((m) => <div><dt>{m.h}</dt><dd set:html={m.t} /></div>)}
+            </dl>
+          </div>
+        </section>
+
+        <section class="section section--dark">
+          <div class="container">
+            <h2>{t.contactH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.contact}</p>
+            <a href={CONTACT} class="btn btn--primary">{t.contactBtn}</a>
+            <a href="/pando/card-exchange/" class="btn btn--outline">{t.back}</a>
+          </div>
+        </section>
+      </div>
+    );
+  })}
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const KEY = 'pando-lang';   // shared with /pando/card-exchange/
+    const codes = ['en', 'kk'];
+    const blocks = document.querySelectorAll('.ab-lang');
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    const show = (code, push) => {
+      if (!codes.includes(code)) code = 'en';
+      blocks.forEach((b) => { b.hidden = b.dataset.lang !== code; });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === code)));
+      document.documentElement.lang = code;
+      try { localStorage.setItem(KEY, code); } catch {}
+      if (push) {
+        const u = new URL(location.href);
+        if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+        history.replaceState(null, '', u);
+      }
+    };
+    const fromUrl = new URL(location.href).searchParams.get('lang');
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    show(fromUrl || saved || 'en', false);
+    buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.setLang, true)));
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      const label = btn.textContent;
+      btn.addEventListener('click', async () => {
+        const p = btn.parentElement.querySelector('[data-post]');
+        try {
+          await navigator.clipboard.writeText(p.textContent);
+          btn.textContent = btn.dataset.done;
+          setTimeout(() => { btn.textContent = label; }, 2500);
+        } catch {
+          // Clipboard blocked: select the text so it can be copied by hand.
+          const r = document.createRange(); r.selectNodeContents(p);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ab-langbar { background: var(--color-dark-surface); border-bottom: 1px solid var(--color-dark-border); }
+  .ab-langbar__inner { display: flex; gap: var(--space-xs); justify-content: flex-end; padding-block: 0.5rem; }
+  .ab-langbtn { font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; background: transparent; color: var(--color-white); border: 1px solid var(--color-text-dim); border-radius: var(--radius); padding: 0.35rem 0.8rem; }
+  .ab-langbtn[aria-pressed='true'] { background: var(--color-teal); border-color: var(--color-teal); color: var(--color-black); }
+
+  .ab-hero { aspect-ratio: auto; min-height: 0; padding-block: var(--space-lg); }
+  .ab-kicker { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-teal); margin-bottom: var(--space-xs); }
+
+  .ab-factsec { padding-block: var(--space-md); }
+  .ab-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-md); margin: 0; }
+  .ab-facts dt { font-family: var(--font-heading); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-black); }
+  .ab-facts dd { margin: 0; font-weight: 600; font-size: var(--text-sm); }
+
+  .ab-qa { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .ab-qa h2 { display: flex; gap: 0.8rem; align-items: flex-start; font-size: var(--text-2xl); margin-bottom: var(--space-sm); }
+  .ab-num { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-teal); color: var(--color-black); font: 700 var(--text-lg) var(--font-body); }
+  .ab-short { font-size: var(--text-xl); line-height: 1.45; color: var(--color-heading); border-left: 4px solid var(--color-teal); padding-left: var(--space-sm); max-width: 60ch; }
+
+  .ab-time { list-style: none; padding: 0; margin-top: var(--space-md); display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-sm); }
+  .ab-time li { border-top: 4px solid var(--color-teal); padding-top: 0.6rem; display: grid; gap: 0.2rem; align-content: start; font-size: var(--text-sm); }
+  .ab-time b { font-family: var(--font-heading); font-weight: 400; font-size: var(--text-xl); color: var(--color-heading); }
+  @media (max-width: 900px) {
+    .ab-time { grid-template-columns: 1fr; }
+    .ab-time li { border-top: 0; border-left: 4px solid var(--color-teal); padding: 0 0 0 var(--space-sm); }
+  }
+
+  .ab-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--space-sm); margin-block: var(--space-md); }
+  .ab-card { background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--space-md); }
+  .ab-card h3 { margin-bottom: var(--space-xs); }
+  .ab-card p { margin: 0; }
+
+  .ab-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .ab-chips li { background: var(--color-mint); color: var(--color-black); border-radius: 99px; padding: 0.4rem 1rem; font-weight: 600; }
+  .ab-chips .ab-chips__new { background: var(--color-teal); }
+
+  .ab-post { background: var(--color-white); border: 2px solid var(--color-teal); border-radius: 12px; padding: var(--space-md); max-width: 760px; }
+
+  .ab-post .btn { border: 0; cursor: pointer; margin-top: var(--space-xs); }
+
+  .ab-more { margin: 0; max-width: 900px; }
+  .ab-more div { display: grid; grid-template-columns: 220px 1fr; gap: 0.2rem var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-border); }
+  .ab-more dt { font-weight: 700; color: var(--color-heading); }
+  .ab-more dd { margin: 0; }
+  @media (max-width: 640px) { .ab-more div { grid-template-columns: 1fr; } }
+
+  .section--dark .btn { margin-right: var(--space-xs); margin-top: var(--space-xs); }
+</style>
