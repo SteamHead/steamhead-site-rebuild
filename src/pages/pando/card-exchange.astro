@@ -78,12 +78,6 @@ const T = {
       'We also hope to try parts of <a href="/pando/">Pando</a>, the sharing system we are designing, when they are ready. The exchange does not depend on it.',
     ],
 
-    safeH: 'Looking after students',
-    safe: [
-      'Teachers run the exchange. Students in the two cities do not contact each other directly.',
-      'Students\' names, faces and voices are not shared between the schools.',
-      'Nobody is graded or ranked.',
-    ],
 
     contactH: 'Questions?',
     contact: 'Teachers and parents are welcome to write to James at SteamHead.',
@@ -137,12 +131,6 @@ const T = {
       'Біз <a href="/pando/">Pando</a> деп аталатын алмасу жүйесін де ойластырып жатырмыз (беті ағылшынша). Дайын болған бөліктерін осы жобада сынап көргіміз келеді, бірақ алмасу оған тәуелді емес.',
     ],
 
-    safeH: 'Оқушылардың қауіпсіздігі',
-    safe: [
-      'Алмасуды мұғалімдер жүргізеді. Екі қаланың оқушылары бір-бірімен тікелей хабарласпайды.',
-      'Оқушылардың аты-жөні, бет-бейнесі мен дауысы екінші мектепке берілмейді.',
-      'Ешкімге баға қойылмайды, ешкім бір-бірімен салыстырылмайды.',
-    ],
 
     contactH: 'Сұрағыңыз бар ма?',
     contact: 'Мұғалімдер мен ата-аналар SteamHead-тегі Джеймске жаза алады.',
@@ -250,17 +238,10 @@ const T = {
         </section>
 
         <section class="section">
-          <div class="container cx-two">
-            <div>
-              <h2>{t.shareH}</h2>
-              <hr class="accent-rule" />
-              {t.share.map((p) => <p set:html={p} />)}
-            </div>
-            <div>
-              <h2>{t.safeH}</h2>
-              <hr class="accent-rule" />
-              <ul>{t.safe.map((s) => <li>{s}</li>)}</ul>
-            </div>
+          <div class="container">
+            <h2>{t.shareH}</h2>
+            <hr class="accent-rule" />
+            {t.share.map((p) => <p set:html={p} />)}
           </div>
         </section>
 
@@ -322,9 +303,7 @@ const T = {
   .cx-banner { background: var(--color-mint); }
   .cx-banner img { display: block; width: 100%; max-width: var(--max-width); margin-inline: auto; border-radius: 0; aspect-ratio: 2 / 1; object-fit: cover; }
 
-  .cx-who, .cx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-md); }
-  .cx-two { gap: var(--space-lg); }
-  .cx-two ul { display: grid; gap: var(--space-xs); padding-left: 1.2rem; }
+  .cx-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-md); }
   .cx-card { background: var(--color-white); border-top: 5px solid var(--color-teal); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--space-md); }
   .cx-card h3 { margin-bottom: 0.2rem; }
   .cx-where { color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); }
