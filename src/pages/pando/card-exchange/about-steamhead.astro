@@ -32,6 +32,18 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const CONTACT = 'mailto:james@steamhead.space?subject=School-Lyceum%2038';
 
+// Videos on SteamHead's YouTube channel.
+const TUCSON_2025 = 'https://www.youtube.com/watch?v=_9gxr8LjK4I';
+const NANSHAN_2018 = 'https://www.youtube.com/watch?v=oYqKO9Dv4Nk';
+// Press. National Geographic has no public page for the film, so that link is
+// the producer's list, which names it: "Inside Shenzhen: The City of Tomorrow".
+const PRESS = {
+  wired: '<a href="https://www.youtube.com/watch?v=SGJ5cZnoodY">WIRED</a>',
+  forbes: '<a href="https://www.forbes.com/sites/greenbrandon/2017/03/21/building-blocks-litchee-lab-helps-chinese-children-engineer-their-ideas-into-reality/">Forbes</a>',
+  natgeo: '<a href="https://ifa-media.com/documentaries/">National Geographic</a>',
+  make: '<a href="https://makezine.com/article/craft/fine-art/maker-faire-shenzhan-maker-pro-focus/">Make:</a>',
+};
+
 type Lang = 'en' | 'kk';
 const LANGS: { code: Lang; label: string }[] = [
   { code: 'en', label: 'English' },
@@ -53,14 +65,14 @@ const T = {
     a1short: 'It began in Shenzhen, China, in 2012, and became a registered nonprofit in California, USA, in 2018.',
     a1: 'SteamHead is a nonprofit organisation, not a company. It was founded by two American educators, James Simpson and Carrie Leung. Carrie was teaching at Shenzhen American International School (SAIS) as it took up project-based learning. James was an engineer who had taught free classes for factory workers in Fuzhou, China. He volunteered in Carrie\'s classroom, followed her into education, and started The Make Club, maker classes for children.',
     q2: 'What have your projects achieved?',
-    a2short: 'Students make real things for real audiences, and teachers can carry on without us.',
+    a2short: 'Students make real things for real audiences, and teachers can carry on without us. Here are a few examples:',
     a2: [
       { h: 'In San Francisco', t: 'About 900 students in two public elementary schools have taken part since 2023. At one school\'s Maker Faire in April 2026, families could try more than 34 student-produced activities, and students ran nine small businesses. Students there have raised enough money to buy all of their school\'s 3D printers.' },
-      { h: 'MakeFashion Edu', t: 'Students design clothes with lights and electronics, then wear them on a public runway. There have been 13 public shows in five cities since 2018: seven in Tucson, two each in Shenzhen and San Francisco, and one each in Calgary and San Marcos. Most seasons also become a printed book.' },
-      { h: 'In Shenzhen', t: 'We helped build one of Asia\'s first school makerspaces and start a yearly School Maker Faire. In 2018 it brought together 20 schools. Our own makerspace hosted 25 resident makers before it closed in 2022. Two of our programs still run there, led by local teachers.' },
+      { h: 'MakeFashion Edu', t: 'Students design clothes with lights and electronics, then wear them on a public runway. There have been 13 public shows in five cities since 2018: seven in Tucson, two each in Shenzhen and San Francisco, and one each in Calgary and San Marcos. Most seasons also become a printed book.', v: { u: TUCSON_2025, l: 'Watch the Tucson 2025 runway' } },
+      { h: 'In Shenzhen', t: 'Carrie built one of Asia\'s first school makerspaces and started a yearly School Maker Faire. In 2018 it brought together 20 schools. Our own makerspace hosted 25 resident makers before it closed in 2022. Two of our programs still run there, led by local teachers.', v: { u: NANSHAN_2018, l: 'Watch the Nanshan School Maker Faire highlights' } },
       { h: 'In other countries', t: 'In 2023 we trained teachers with a community innovation centre in Sri Lanka, and about 200 fifth graders joined our open-air workshop in Bhutan. In Indonesia we have worked with a group that aims to increase literacy for children.' },
     ],
-    press: 'We share our teaching materials openly, and most of our programs are free for students. Our work has appeared in WIRED, Forbes, National Geographic and Make: magazine.',
+    press: 'We share our teaching materials openly, and most of our programs are free for students. Our work has appeared in ' + `${PRESS.wired}, ${PRESS.forbes}, ${PRESS.natgeo} and ${PRESS.make} magazine.`,
     q3: 'Which countries have you worked in?',
     a3short: 'We have visited or worked in 16 countries. Kazakhstan is the newest.',
     countries: ['USA', 'China', 'Bhutan', 'Brazil', 'Canada', 'Croatia', 'Czechia', 'Germany', 'Indonesia', 'Italy', 'Portugal', 'Singapore', 'Slovenia', 'Sri Lanka', 'United Kingdom'],
@@ -105,14 +117,14 @@ const T = {
     a1short: 'Бәрі 2012 жылы Қытайдың Шэньчжэнь қаласында басталды. 2018 жылы АҚШ-тың Калифорния штатында коммерциялық емес ұйым болып тіркелдік.',
     a1: 'SteamHead — компания емес, коммерциялық емес ұйым. Оның негізін америкалық екі педагог, Джеймс Симпсон (James Simpson) мен Кэрри Люн (Carrie Leung) қалаған. Кэрри Шэньчжэньдегі америкалық халықаралық мектепте (SAIS) сабақ беретін, сол кезде мектеп жобалық оқытуға көшіп жатқан еді. Джеймс инженер болатын, Қытайдың Фучжоу қаласында зауыт жұмысшыларына тегін сабақ берген. Ол Кэрридің сыныбында еріктілікпен көмектесе бастап, кейін өзі де білім саласына келіп, балаларға арналған The Make Club үйірмесін ашты.',
     q2: 'Жобаларыңыз қандай нәтиже берді?',
-    a2short: 'Оқушылар шынайы көрерменге арнап нағыз дүниелер жасайды, ал мұғалімдер бұл істі бізсіз де жалғастыра алады.',
+    a2short: 'Оқушылар шынайы көрерменге арнап нағыз дүниелер жасайды, ал мұғалімдер бұл істі бізсіз де жалғастыра алады. Міне, бірнеше мысал:',
     a2: [
       { h: 'Сан-Францискода', t: '2023 жылдан бері екі мемлекеттік бастауыш мектептің 900-ге жуық оқушысы қатысты. 2026 жылғы сәуірде бір мектепте өткен мейкерлер жәрмеңкесінде отбасыларға оқушылардың өздері дайындаған 34-тен астам шығармашылық жұмыс ұсынылды, оқушылар тоғыз шағын бизнесін де өздері жүргізді. Сол мектептің оқушылары мектептегі барлық 3D принтерді сатып алуға жететін қаржы жинады.' },
-      { h: 'MakeFashion Edu', t: 'Оқушылар шамдар мен электроника қосылған киім жасап, оны көпшілік алдында подиумда өздері көрсетеді. 2018 жылдан бері бес қалада 13 ашық көрсетілім өтті: Тусонда жеті, Шэньчжэнь мен Сан-Францискода екеуден, Калгари мен Сан-Маркоста бір-бірден. Көрсетілімдердің көбі баспа кітап болып та шықты.' },
-      { h: 'Шэньчжэньде', t: 'Азиядағы алғашқы мектеп шеберханаларының бірін құруға және жыл сайынғы мектеп мейкерлері жәрмеңкесін бастауға көмектестік. 2018 жылы оған 20 мектеп қатысты. Өз шеберханамыз 2022 жылы жабылғанға дейін 25 шеберді қабылдады. Екі бағдарламамызды жергілікті мұғалімдер әлі күнге дейін жүргізіп келеді.' },
+      { h: 'MakeFashion Edu', t: 'Оқушылар шамдар мен электроника қосылған киім жасап, оны көпшілік алдында подиумда өздері көрсетеді. 2018 жылдан бері бес қалада 13 ашық көрсетілім өтті: Тусонда жеті, Шэньчжэнь мен Сан-Францискода екеуден, Калгари мен Сан-Маркоста бір-бірден. Көрсетілімдердің көбі баспа кітап болып та шықты.', v: { u: TUCSON_2025, l: 'Тусондағы 2025 жылғы көрсетілім видеосы' } },
+      { h: 'Шэньчжэньде', t: 'Кэрри Азиядағы алғашқы мектеп шеберханаларының бірін құрып, жыл сайынғы мектеп мейкерлері жәрмеңкесін бастады. 2018 жылы оған 20 мектеп қатысты. Өз шеберханамыз 2022 жылы жабылғанға дейін 25 шеберді қабылдады. Екі бағдарламамызды жергілікті мұғалімдер әлі күнге дейін жүргізіп келеді.', v: { u: NANSHAN_2018, l: 'Наньшань мектеп мейкерлері жәрмеңкесінің видеосы' } },
       { h: 'Басқа елдерде', t: '2023 жылы Шри-Ланкада қоғамдық инновация орталығымен бірге мұғалімдерді оқыттық, ал Бутанда ашық аспан астындағы сабағымызға 200-ге жуық бесінші сынып оқушысы қатысты. Индонезияда балалардың сауаттылығын арттыруды мақсат еткен ұйыммен жұмыс істедік.' },
     ],
-    press: 'Оқу материалдарымызды ашық бөлісеміз, бағдарламаларымыздың көбі оқушыларға тегін. Біз туралы WIRED, Forbes, National Geographic және Make: журналы жазған не түсірген.',
+    press: 'Оқу материалдарымызды ашық бөлісеміз, бағдарламаларымыздың көбі оқушыларға тегін. Біз туралы ' + `${PRESS.wired}, ${PRESS.forbes}, ${PRESS.natgeo} және ${PRESS.make} журналы жазған не түсірген.`,
     q3: 'Қай елдерде жұмыс істедіңіздер?',
     a3short: 'Біз 16 елде болып, жұмыс істедік. Ең жаңасы — Қазақстан.',
     countries: ['АҚШ', 'Қытай', 'Бутан', 'Бразилия', 'Канада', 'Хорватия', 'Чехия', 'Германия', 'Индонезия', 'Италия', 'Португалия', 'Сингапур', 'Словения', 'Шри-Ланка', 'Ұлыбритания'],
@@ -189,9 +201,9 @@ const T = {
               <h2><span class="ab-num" aria-hidden="true">2</span>{t.q2}</h2>
               <p class="ab-short">{t.a2short}</p>
               <div class="ab-cards">
-                {t.a2.map((c) => <div class="ab-card"><h3>{c.h}</h3><p>{c.t}</p></div>)}
+                {t.a2.map((c) => <div class="ab-card"><h3>{c.h}</h3><p>{c.t}</p>{c.v && <p class="ab-watch"><a href={c.v.u}>{c.v.l}</a></p>}</div>)}
               </div>
-              <p>{t.press}</p>
+              <p set:html={t.press} />
             </article>
 
             <article>
@@ -312,6 +324,7 @@ const T = {
   .ab-card { background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: var(--space-md); }
   .ab-card h3 { margin-bottom: var(--space-xs); }
   .ab-card p { margin: 0; }
+  .ab-card .ab-watch { margin-top: var(--space-xs); font-weight: 600; }
 
   .ab-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .ab-chips li { background: var(--color-mint); color: var(--color-black); border-radius: 99px; padding: 0.4rem 1rem; font-weight: 600; }
