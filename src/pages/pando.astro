@@ -47,7 +47,7 @@ const heroAlt = 'Illustration: four small schools stand in a grove of golden asp
   </section>
 
   <section class="ss-banner" aria-label="Illustration">
-    <img src="/images/pando/grove.webp" alt={heroAlt} width="1600" height="800" />
+    <img src="/images/pando/grove.webp" alt={heroAlt} width="1600" height="1200" />
   </section>
 
   <!-- WHAT GETS EXCHANGED -->
@@ -80,7 +80,7 @@ const heroAlt = 'Illustration: four small schools stand in a grove of golden asp
         </li>
       </ul>
       <p class="ss-note">
-        <strong>Why "Pando"?</strong> Pando is a grove of aspens in Utah that looks like a forest
+        <strong>Why "Pando"?</strong> Pando is a grove of aspens in North America that looks like a forest
         and is really one tree, with tens of thousands of trunks on a single root system.
         Its name is Latin for "I spread."
       </p>
@@ -289,7 +289,7 @@ const heroAlt = 'Illustration: four small schools stand in a grove of golden asp
           <img
             src="/images/pando/exchange.webp"
             alt="Illustration: students in a snowy steppe city and students in a hilly city by a red bridge send playing cards to each other across a globe."
-            width="1600" height="800" loading="lazy"
+            width="1600" height="1050" loading="lazy"
           />
           <div>
             <p class="pg-tag">First exchange</p>
@@ -452,7 +452,7 @@ const heroAlt = 'Illustration: four small schools stand in a grove of golden asp
 
       <h3>Inspirations</h3>
       <ul class="ss-inspo">
-        <li><a href="https://www.fs.usda.gov/r04/fishlake/recreation/explore-forest/pando" target="_blank" rel="noopener">Pando</a>, the aspen grove in Utah's Fishlake National Forest that gives the project its name.</li>
+        <li><a href="https://www.fs.usda.gov/r04/fishlake/recreation/explore-forest/pando" target="_blank" rel="noopener">Pando</a>, the aspen grove in North America that gives the project its name.</li>
         <li><a href="https://www.grassrootseconomics.org/" target="_blank" rel="noopener">Grassroots Economics</a> and its Sarafu network, whose commitment pooling (communities trading promises of goods and services) is the model for seeds.</li>
         <li><a href="https://ns.com/" target="_blank" rel="noopener">Network School</a> and Balaji Srinivasan's <a href="https://thenetworkstate.com/" target="_blank" rel="noopener"><cite>The Network State</cite></a>, on communities that opt in and coordinate online first.</li>
         <li>Project-based learning, the way SteamHead already teaches: long projects, student choice, real audiences.</li>
@@ -484,12 +484,12 @@ const heroAlt = 'Illustration: four small schools stand in a grove of golden asp
 
   .ss-banner { background: var(--color-mint); }
   .ss-banner img {
+    display: block;
     width: 100%;
-    max-width: var(--max-width);
+    max-width: 960px;
+    height: auto;
     margin-inline: auto;
     border-radius: 0;
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
   }
 
   /* ---- the four things exchanged ---- */
