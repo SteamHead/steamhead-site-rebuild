@@ -406,36 +406,36 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"wen", net:"2026-12-21T00:46:00Z", p:"time", veh:"Long March 8A", who:"China Aerospace Science and Technology Corporation",
-   mission:"SatNet LEO Group 32", orbit:"Low Earth Orbit", status:"Launch Successful",
-   brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
-  {site:"jiu", net:"2026-12-21T18:35:00Z", p:"time", veh:"Kuaizhou 11", who:"ExPace",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
-  {site:"star", net:"2026-12-21T21:01:35Z", p:"time", veh:"Starship V3", who:"SpaceX",
-   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"Go for Launch",
+  {site:"jiu", net:"2026-12-21T18:37:00Z", p:"time", veh:"Kuaizhou 1A", who:"ExPace",
+   mission:"CentiSpace-1 Group 07-01 & 02", orbit:"Low Earth Orbit", status:"Launch Successful",
+   brief:"2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO."},
+  {site:"star", net:"2026-12-21T21:13:57Z", p:"time", veh:"Starship V3", who:"SpaceX",
+   mission:"Starlink Group 31-3 (Starship Flight 16)", orbit:"Low Earth Orbit", status:"Payload Deployed",
    brief:"16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3."},
-  {site:"kou", net:"2026-12-22T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
+  {site:"kou", net:"2026-12-23T00:36:00Z", p:"time", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
   {site:"lc1", net:"2026-12-23T01:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
    mission:"LOX'd & Loaded (LOXSAT 1)", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program."},
-  {site:"kou", net:"2026-12-23T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
-   mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
   {site:"vsfb", net:"2026-12-23T20:02:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"xic", net:"2026-12-24T14:25:00Z", p:"time", veh:"Long March 2C", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
+  {site:"lc1", net:"2026-12-26T05:15:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC."},
+  {site:"kou", net:"2026-12-26T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
+   mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
   {site:"jiu", net:"2026-12-26T11:40:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"x1", net:"2026-12-27T00:00:00Z", p:"time", veh:"Smart Dragon 3", who:"China Rocket Co. Ltd.",
-   mission:"Unknown Payload", orbit:"Unknown", status:"To Be Confirmed",
-   brief:"Details TBD."},
+  {site:"x2", net:"2026-12-27T00:50:00Z", p:"time", veh:"Smart Dragon 3", who:"China Rocket Co. Ltd.",
+   mission:"Geely Constellation Group 07?", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services."},
   {site:"vsfb", net:"2026-12-28T01:48:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
@@ -445,9 +445,6 @@ const LAUNCHES = [
   {site:"vsfb", net:"2026-12-30T18:21:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
-  {site:"lc1", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Electron", who:"Rocket Lab",
-   mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"BlackSky Gen-3 Earth-imaging satellites"},
   {site:"jiu", net:"2026-12-31T00:00:00Z", p:"quarter", veh:"Long March 12A", who:"China Aerospace Science and Technology Corporation",
    mission:"Flight 2", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second test launch of CASC/SAST’s Long March 12A rocket."},
@@ -499,6 +496,9 @@ const LAUNCHES = [
   {site:"vsfb", net:"2027-02-15T00:00:00Z", p:"day", veh:"Firefly Alpha Block 2", who:"Firefly Aerospace",
    mission:"QuickSounder", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
    brief:"QuickSounder is the first satellite mission of the Near Earth Orbit Network (NEON) program of the National Oceanic and Atmospheric Administration (NOAA), which aims to replace the current Joint Polar Satellite System (JPSS) series of polar orbit weather satellites."},
+  {site:"tan", net:"2027-02-27T06:50:00Z", p:"time", veh:"H3-22", who:"Mitsubishi Heavy Industries",
+   mission:"JSDF SDA satellite", orbit:"Geostationary Transfer Orbit", status:"Go for Launch",
+   brief:"Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA."},
   {site:"kou", net:"2027-02-28T00:00:00Z", p:"month", veh:"Ariane 62", who:"Arianespace",
    mission:"Galileo L15 (FOC FM28 & FM31)", orbit:"Medium Earth Orbit", status:"To Be Determined",
    brief:"Payload consists of two satellites for Europe's Galileo navigation system."},
@@ -553,9 +553,6 @@ const LAUNCHES = [
   {site:"vsfb", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"WSF-M2 & BLAZE-2 (USSF-178)", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Second Weather System Follow-on (WSF) satellite."},
-  {site:"tan", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"H3-22", who:"Mitsubishi Heavy Industries",
-   mission:"JSDF SDA satellite", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
-   brief:"Dedicated Space Domain Awareness (SDA) satellite for the Japan Self-Defense Forces (JSDF) for monitoring other in-orbit spacecraft, developed in collaboration with JAXA."},
   {site:"sdsc", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Launch Vehicle Mark-3 (GSLV Mk III)", who:"Indian Space Research Organization",
    mission:"Gaganyaan-1", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"First uncrewed orbital test flight of the Gaganyaan capsule."},
@@ -586,6 +583,9 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-04-30T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Turkish Lunar Mission-1 (TLM-1)", orbit:"Lunar Orbit", status:"To Be Determined",
    brief:"Turkish Lunar Mission-1 (TLM-1) is the first Turkish lunar exploration spacecraft mission."},
+  {site:"kou", net:"2027-04-30T00:00:00Z", p:"month", veh:"Vega-C", who:"Avio S.p.A",
+   mission:"KOMPSAT-6 & PLATiNO 1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
+   brief:"Korean Multi-purpose Satellite 6 (KOMPSAT-6) is the sixth South Korean Earth observation satellite of the KOMPSAT series."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 21 Dec 2026';
+    : '<b>Snapshot</b> · 22 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
