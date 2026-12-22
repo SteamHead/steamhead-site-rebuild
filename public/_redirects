@@ -169,3 +169,5 @@
 /field-record/* https://fieldrecord.steamhead.space/field-record/:splat 301
 /field-record-sources https://fieldrecord.steamhead.space/field-record-sources/ 301
 /field-record-sources/ https://fieldrecord.steamhead.space/field-record-sources/ 301
+/seedswap /pando/ 301
+/seedswap/ /pando/ 301
