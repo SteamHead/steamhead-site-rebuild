@@ -100,7 +100,9 @@ export default defineConfig({
 	// crawlers to index a soft-404.
 	integrations: [
 		sitemap({
-			filter: page => page !== 'https://steamhead.space/404/',
+			// The School-Lyceum 38 page is unlinked on purpose: shared by address only.
+			filter: page => page !== 'https://steamhead.space/404/'
+				&& page !== 'https://steamhead.space/pando/card-exchange/about-steamhead/',
 		}),
 	],
 	// Deploys as a Cloudflare Worker (see wrangler.jsonc, which points its
