@@ -12,7 +12,8 @@
   - Only Yertay and Carrie are named, and both agreed. No other people:
     Network School members are described by role, never by name.
   - Partners appear by name only. Logos wait until each partner has seen
-    this page and agreed.
+    this page and agreed. RoboCode's logo is OK (James, 2026-12-23): a
+    small copy of their Instagram profile mark on their partner card.
   - RoboCode: Instagram only. No address (they move in January 2027).
   - The two shops and the American Corner get Yandex map links (James's
     choice).
@@ -684,12 +685,15 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
               {t.partners.map((p, i) => (
                 <li class={`fmd-partner fmd-partner--${i}`}>
                   <div class="fmd-partner__top">
+                    {i === 3 ? (
+                      <img src="/images/familymakerdayinastana/robocode-logo.webp" alt="" width="44" height="44" loading="lazy" class="fmd-partner__icon" />
+                    ) : (
                     <svg viewBox="0 0 48 48" aria-hidden="true" class="fmd-partner__icon">
                       {i === 0 && <g class="fmd-icon"><rect x="8" y="28" width="32" height="12" rx="2" /><path d="M14 28 V12 H34 V28 M20 20 H28" /></g>}
                       {i === 1 && <g class="fmd-icon"><path d="M24 6 L24 42 M16 42 H32" /><circle cx="24" cy="14" r="7" /></g>}
                       {i === 2 && <g class="fmd-icon"><path d="M8 40 V18 L24 8 L40 18 V40 Z M18 40 V28 H30 V40" /></g>}
-                      {i === 3 && <g class="fmd-icon"><rect x="12" y="14" width="24" height="20" rx="4" /><circle cx="19" cy="24" r="2.5" /><circle cx="29" cy="24" r="2.5" /><path d="M24 14 V8 M16 34 V40 M32 34 V40" /></g>}
                     </svg>
+                    )}
                     <div>
                       <h3>{p.name}</h3>
                       <p class="fmd-partner__where">{p.where}</p>
