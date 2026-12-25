@@ -406,36 +406,33 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"xic", net:"2026-12-24T14:25:00Z", p:"time", veh:"Long March 2C", who:"China Aerospace Science and Technology Corporation",
-   mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
-   brief:"Details TBD."},
+  {site:"xic", net:"2026-12-24T14:27:00Z", p:"time", veh:"Long March 2C", who:"China Aerospace Science and Technology Corporation",
+   mission:"Yaogan 51-01 to 03", orbit:"Low Earth Orbit", status:"Launch Successful",
+   brief:"3 Chinese military “remote sensing” satellite of unknown purposes."},
   {site:"jiu", net:"2026-12-26T11:40:00Z", p:"time", veh:"Long March 4B", who:"China Aerospace Science and Technology Corporation",
    mission:"Unknown Payload", orbit:"Unknown", status:"Go for Launch",
    brief:"Details TBD."},
-  {site:"lc1", net:"2026-12-26T12:45:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
-   mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC."},
   {site:"vsfb", net:"2026-12-26T19:18:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Starlink Group 15-21", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"x2", net:"2026-12-27T00:50:00Z", p:"time", veh:"Smart Dragon 3", who:"China Rocket Co. Ltd.",
    mission:"Geely Constellation Group 07?", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services."},
-  {site:"vsfb", net:"2026-12-28T01:48:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
+  {site:"lc1", net:"2026-12-27T12:15:00Z", p:"time", veh:"Electron", who:"Rocket Lab",
+   mission:"BlackSky Gen-3 7", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC."},
   {site:"kou", net:"2026-12-28T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
    mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
-  {site:"vsfb", net:"2026-12-30T18:21:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
+  {site:"vsfb", net:"2026-12-30T01:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
   {site:"ple", net:"2026-12-31T00:00:00Z", p:"month", veh:"Soyuz 2.1b Fregat", who:"Russian Space Forces",
    mission:"Kosmos (EKS 7/Tundra 7?)", orbit:"Elliptical Orbit", status:"To Be Determined",
    brief:"Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC."},
-  {site:"vsfb", net:"2027-01-03T08:50:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Confirmed",
-   brief:"Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
+  {site:"vsfb", net:"2027-01-02T17:38:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"tan", net:"2027-01-10T23:00:00Z", p:"time", veh:"H3-30", who:"Mitsubishi Heavy Industries",
    mission:"IGS Optical Time Diversification 1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite."},
@@ -463,6 +460,9 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Axiom Space Mission 5", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"This is a Crew Dragon flight for a private company Axiom Space."},
+  {site:"vsfb", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"SDA Tranche 2 Transport Layer C", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer."},
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 24 Dec 2026';
+    : '<b>Snapshot</b> · 25 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
