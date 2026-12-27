@@ -85,7 +85,7 @@ the items teammates need visibility on.
         `bailey-hu-at-technode-features-maker-ed` and the makefashion.ca links
         in `makefashion-edu-website-gets-a-fresh-update` still open;
       - a "Featured" strip on `/blog/` from the review's highlights list.
-      The full review: `blog-review.md` on `claude/sweet-babbage-7lpi2g`.
+      The full review: `blog-review.md`.
 - [ ] **Mapet + Blake course review** — read-through of Advocacy by Design
       (/courses/mfedu-2026/, live): tone, pedagogy, teacher callouts. After
       review, decide whether sitewide course CTAs flip from the 2022 original
