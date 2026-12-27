@@ -29,3 +29,11 @@ Be inspired by the [Tuscon projects in detail here](http://www.makefashion.ca/ed
 Twila Busby, local educator at Hollinger K-8, discusses the challenges of trying to make a difference in education and starting a new school program. Busby says she had support from the community and administrators to make this possible as well as community donations, Donors Choose, and Arizona tax credits. Busby encourages other teachers wanting to bring programs like this to their school to “Just start...on a small scale, do one project” and build from there. MakeFashion Edu provides assistance to teachers writing program and grant proposals.
 
 ![Two students, one in an illuminated sugar skull mask and dress](/images/2019/03/Shaw-lr-1017006.jpg) ![A student wearing a glowing mechanical LED helmet](/images/2019/03/Shaw-1170679.jpg) ![A student wearing an illuminated hoop skirt with paper flowers](/images/2019/03/Shaw-1016638.jpg) ![A student in a light-up robot head costume making a rock-on gesture](/images/2019/03/Shaw-1016866.jpg)
+
+## From the film-maker
+
+This documentary has been a couple months in the making. We wanted to share stories from the kids, teachers, and organizers on the ground, show some of the works in progress, and let Carrie and Twila share some of their philosophy and advice to others trying to make programs like this a reality in their schools.
+
+If you missed the runway highlights, you can see those here: [Tucson MakeFashion Edu](/blog/tucson-makefashion-edu/)
+
+![Student wearing purple LED scale wings holding a lit circuit board pendant](/images/2019/03/Shaw-1016789.jpg) ![Woman in a tall light-up top hat posing beside a student in an LED headband](/images/2019/03/Shaw-lr-1017248.jpg) ![Two women with two students in glowing cream costumes and a toddler boy](/images/2019/03/Shaw-lr-1027647.jpg)

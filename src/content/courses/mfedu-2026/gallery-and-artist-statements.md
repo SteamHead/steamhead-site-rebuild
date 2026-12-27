@@ -33,7 +33,7 @@ Think about how an art gallery treats work, and give your designers the same res
 
 Plan the whole thing on the **[Exhibition Plan sheet](/courses/mfedu-2026/worksheets/exhibition-plan/)** — location (cafeteria, library, hallway, community space), traffic flow, power, and whether a runway show anchors it.
 
-Can't gather in person? A virtual gallery is a real gallery — we ran them through the pandemic and wrote up [how to start one](/blog/virtual-maker-exhibition-how-to-start-educator-guide-part-1/).
+Can't gather in person? A virtual gallery is a real gallery — we ran them through the pandemic and wrote up [how to start one](/blog/virtual-maker-exhibition-steamhead-teacher-tour/#how-to-start-one).
 
 ## Activity: The question drill
 

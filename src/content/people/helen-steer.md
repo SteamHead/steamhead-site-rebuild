@@ -20,3 +20,9 @@ Here is the program she's with:
 Learn more about them: [http://creativeconomy.britishcouncil.org/blog/17/09/17/grants/](http://creativeconomy.britishcouncil.org/blog/17/09/17/grants/)
 
 Source: British Council
+
+## Community meetups
+
+Helen presented Do It Kits to parents and teachers at SWIS. She came to Shenzhen to work on Maker Education projects, and volunteered some of her time to work with students, parents and teachers through SteamHead's Resident Educator program.
+
+![Helen holding an electronic component while presenting to a group](/images/2019/03/20171119_235924137_iOS-1.jpg)

@@ -22,3 +22,5 @@ We don't tend to measure Open Badges with traditional grading systems. Instead, 
 -   Badge Level 3 holders have use the skill independently, following their own design plan and deciding to use the skill to solve a particular problem. Opportunities where a person can solve a problem using skills of their own choice are sometimes rare. Seek them out.
   
 -   Badge Level 4 holders have led others into receiving Level 2 Badges! Note, the levels are not always sequential!
+
+Levels are optional: you can also just give a plain badge. The levels a teacher can give out for each badge are in this [Google Sheet](https://docs.google.com/spreadsheets/d/1Mne5usC7w_RfRTtgTwFchQCwl_DXEUBqGTf_3SQvk18/edit#gid=1464004448).

@@ -19,4 +19,8 @@ Located in a secluded USA Mojave Desert location, Blue House Hub has space for l
 
 We have a sparse facebook page up, those interested can inquiry further about how to find the spot!
 
-*Originally published on SteamHead's Wix site on October 9, 2017. Restored from the site archive in 2026.*
+## The yearly desert trip
+
+Every year we visit California, and go to our Hub Makerbase! Our annual tradition is to bring cool electronics from Shenzhen to schools and student clubs in LA and San Francisco!
+
+*Originally published on SteamHead's Wix site on October 9, 2017. The desert trip note was first a post of its own, on September 14, 2017. Both restored from the site archive in 2026.*
