@@ -21,3 +21,5 @@ These two girls created everything with the help of their parents. A funny bit i
 "Making", EdTech, Design Thinking - all of these things seem to be focused on STEM careers but I feel they are actually not. Using technology doesn't mean that you love engineering. Keep that in mind while building your own fashion tech projects!
 
 ![Two students in matching white LED dresses with feather headpieces](/images/2018/09/7V4A8461.jpg) ![Student in profile wearing a feathered headpiece and sheer sleeve](/images/2018/09/7V4A8444.jpg) ![Student walking in a glowing white dress with illuminated hem](/images/2018/09/7V4A8440.jpg)
+
+https://www.youtube.com/watch?v=dCXeAV8nEww

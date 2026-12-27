@@ -32,7 +32,7 @@ Pick the sensor *after* you pick the sentence: "When ___ happens, my piece ___ �
 
 ## What this looks like at full power
 
-**Razor Wings** — one of our favorite pieces ever walked: ask a rough-and-tumble student what she wants to build and you get wings with attitude, built to move. Read [the build story](/blog/razor-wings/). And for where sensing can ultimately go, our [NFC-powered lights experiment](/blog/nfc-powered-lights/) made garments respond to a tap of a phone.
+**Razor Wings** — one of our favorite pieces ever walked: ask a rough-and-tumble student what she wants to build and you get wings with attitude, built to move. Read [the build story](/blog/razor-wings/). And for where sensing can ultimately go, our [NFC-powered lights experiment](/blog/shekou-makerspace-autumn-2019/#nfc-powered-lights) made garments respond to a tap of a phone.
 
 Kiki's *Dual Emotions* from last lesson is the complete thought: sensor → emotion → light. That's the ceiling this course points at — and students reach it.
 

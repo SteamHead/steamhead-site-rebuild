@@ -39,7 +39,7 @@ The teacher list read like a roster of the community: Jonathan Reed, Tully, Crai
 
 ## Free, and meant to be used
 
-The thread running through the site was that maker education should be shared. [SteamHead Education Services](/blog/steamhead-education-services/) split the work in two. Maker Ed Empower gave resources away: [Maker Badges](/blog/maker-badges/) to organise classroom maker experiences, an equipment list from local suppliers, the [Taobao list](/blog/taobaolist/) of purchases for maker projects, and a weekly Maker Ed Meetup for teachers. PBL Connect worked with schools directly on classes, professional development and Project Based Learning.
+The thread running through the site was that maker education should be shared. [SteamHead Education Services](/blog/steamhead-education-services/) split the work in two. Maker Ed Empower gave resources away: [Maker Badges](/blog/maker-badges/) to organise classroom maker experiences, an equipment list from local suppliers, a Taobao list of purchases for maker projects, and a weekly Maker Ed Meetup for teachers. PBL Connect worked with schools directly on classes, professional development and Project Based Learning.
 
 SteamHead was also the community partner of [EIN](/blog/ein/), a monthly bilingual meetup held at a different Shenzhen school each time, where the host school showed its innovations and teachers left with short, usable presentations.
 
@@ -51,7 +51,7 @@ Through SteamHead R.ED, the site documented people who came to make and teach. A
 
 ## Beyond Shenzhen
 
-Not everything happened in Shekou. Each year the [Desert Trip](/blog/desert-trip/) brought electronics from Shenzhen to schools and student clubs in Los Angeles and San Francisco. The [Blue House Hub](/blog/blue-house-hub/) offered something Shenzhen could not: a secluded spot in the Mojave Desert with room for large projects and large thoughts.
+Not everything happened in Shekou. Each year the Desert Trip brought electronics from Shenzhen to schools and student clubs in Los Angeles and San Francisco. The [Blue House Hub](/blog/blue-house-hub/) offered something Shenzhen could not: a secluded spot in the Mojave Desert with room for large projects and large thoughts.
 
 ## What carries over
 

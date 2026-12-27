@@ -26,3 +26,9 @@ Thanks to the MakeFashion Edu organizers:
 Carrie Leung, James Simpson, Candice Massey, Yvonne Siu, Aisling from MG Space, Sherryl Pan from Design Society, and Michael Shaw
 
 Video by Michael Shaw [http://michaelashaw.com](http://michaelashaw.com)
+
+## Highlights
+
+Short on time? These are the highlights from the same show.
+
+https://youtu.be/82Fei8qsahI

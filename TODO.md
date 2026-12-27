@@ -73,10 +73,19 @@ the items teammates need visibility on.
 - [ ] **Mapet token review** — how-to guide in tokenreview.md. Open items
       for her: badge-pathway pill colors, token-pass contrast fixes, people
       cards / "Read profile" indicator.
-- [ ] **Blog clean-up review** — written 2026-10-26, never merged or acted on.
-      It lists drafts to delete, duplicates to merge and dated posts to archive:
-      `blog-review.md` on branch `claude/sweet-babbage-7lpi2g`. Someone needs to
-      decide which recommendations to take.
+- [ ] **Blog clean-up, what is left** — the 2026-10-26 review was acted on
+      2026-12-27: 8 drafts and 22 posts removed or merged, each published URL
+      redirected in `public/_redirects`. Still open:
+      - a MakeFashion Edu video gallery page for the one-video posts (best
+        decided with the site design review);
+      - three unfinished drafts to complete or drop:
+        `navigating-tech-education-teachers-as-guides-not-tech-gurus`,
+        `differentiating-depth-vs-breadth`, `model-imf-club`;
+      - check that the TechNode link in
+        `bailey-hu-at-technode-features-maker-ed` and the makefashion.ca links
+        in `makefashion-edu-website-gets-a-fresh-update` still open;
+      - a "Featured" strip on `/blog/` from the review's highlights list.
+      The full review: `blog-review.md` on `claude/sweet-babbage-7lpi2g`.
 - [ ] **Mapet + Blake course review** — read-through of Advocacy by Design
       (/courses/mfedu-2026/, live): tone, pedagogy, teacher callouts. After
       review, decide whether sitewide course CTAs flip from the 2022 original
@@ -196,12 +205,9 @@ both need someone signed in to the relevant dashboard):
       The domain is on Cloudflare nameservers regardless, so the site is
       unaffected either way; this is a billing question, not a hosting one.
 
-- [ ] **Videos re-hosted** — three 2021 clips + the 96MB `output2.mp4`
-      (Snow Drop post) still point at dead `steamhead.space/wp-content/...`
-      URLs. Should be recoverable from the 2026-08-08 UpdraftPlus backup
-      (see memory) rather than re-sourced externally — check "shmac" /
-      OneDrive for the originals, then upload to YouTube/Drive and
-      re-point the posts.
+- [x] **Videos re-hosted** — the three 2021 clips (Inventing Pinball) and
+      `output2.mp4` (Snow Drop) became YouTube embeds on 2026-07-11
+      (`e1d8271`). No post points at `wp-content` any more.
 - [x] Old-site links resolved: 13 dead `?attachment_id=` links and 15
       images hotlinked via WordPress's Jetpack Photon CDN
       (`i0.wp.com`/`i2.wp.com`) fixed — all pointed at images already
