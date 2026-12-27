@@ -9,6 +9,8 @@ badge: "Fabrication Tools"
 
 Paper circuits taught you the rules. Now break the flat: the same copper tape works on a sleeve, a hat brim, a jacket seam — even directly on your arm.
 
+> **Battery safety:** Count coin cells out and back in, and keep them away from young children. On anything wearable, tape the battery in firmly so it cannot fall out. A swallowed cell is a medical emergency: get help right away, before any symptoms. The full note is in [Your First Circuit](/courses/mfedu-2026/your-first-circuit/).
+
 ## The two-wire mental model
 
 Every wearable circuit you'll ever build is two copper paths that must never touch:

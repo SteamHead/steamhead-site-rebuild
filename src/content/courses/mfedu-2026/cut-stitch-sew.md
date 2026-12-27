@@ -1,7 +1,7 @@
 ---
 title: "Cut, Stitch, Sew"
 course: mfedu-2026
-order: 13
+order: 12
 section: "Build It"
 description: "Sewing machine confidence without the fear: paper practice, patchwork with a story, and cutting that doesn't fight you."
 badge: "Fabrication Tools"

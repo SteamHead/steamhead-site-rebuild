@@ -312,8 +312,9 @@ to pick the page's first image. Status: applied 2026-12-19.
    still hold some photos with GPS; James reviewed them on 2026-10-31 and
    chose to leave history alone.
 6. **Design tokens**: all colors, shadows, and font sizes come from the
-   `:root` tokens in `src/styles/global.css` (sourced from the brand guide,
-   `public/downloads/2021_SteamHead_Brand_Guide.pdf`). Don't introduce ad-hoc
+   `:root` tokens in `src/styles/global.css` (the brand
+   reference is `SteamHead/steamhead-standards` → `branding.md`; the 2021 PDF
+   in `public/downloads/` is an older edition with a different yellow). Don't introduce ad-hoc
    hex values in pages/components — add or reuse a token. Sole exception:
    the categorical badge-pathway colors in `maker-badges.astro`.
 

@@ -1,7 +1,7 @@
 ---
 title: "Trashion Fashion"
 course: mfedu-2026
-order: 12
+order: 13
 section: "Build It"
 description: "The signature build: a runway-ready fashion tech piece made from materials headed for the trash."
 badge: "Prototype"
@@ -17,6 +17,8 @@ Plastic bags, trash bags, bottles, wrappers, foil, cardboard, newspaper, old t-s
 
 - **Trash diffuses beautifully.** A grocery bag glows like a lantern; a water bottle turns one LED into a column of light. You learned texture-as-lighting in the Elements lesson — this is its moment.
 - **Plastic bags can become fabric.** Fused with an iron, they turn into a surprisingly tough textile — [our how-to guide is here](/blog/how-to-makefashion-fuse-plastic-bags-to-create-fabric/).
+
+> **Ironing safety:** Fusing plastic is an adult-supervised job. Work in a well-ventilated space, keep the plastic between two sheets of parchment paper so it never touches the iron, use low heat, and stop if it smokes or smells strongly.
 
 ## The process
 

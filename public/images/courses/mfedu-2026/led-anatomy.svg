@@ -7,8 +7,8 @@
   </style>
   <rect width="640" height="420" fill="#ffffff"/>
   <!-- LED body -->
-  <path d="M245 60 a75 75 0 0 1 150 0 v110 h-150 z" fill="#F1D302" stroke="#474747" stroke-width="6"/>
-  <rect x="233" y="170" width="174" height="22" rx="8" fill="#F1D302" stroke="#474747" stroke-width="6"/>
+  <path d="M245 60 a75 75 0 0 1 150 0 v110 h-150 z" fill="#F4CD15" stroke="#474747" stroke-width="6"/>
+  <rect x="233" y="170" width="174" height="22" rx="8" fill="#F4CD15" stroke="#474747" stroke-width="6"/>
   <!-- legs -->
   <line x1="285" y1="192" x2="285" y2="380" stroke="#474747" stroke-width="10" stroke-linecap="round"/>
   <line x1="355" y1="192" x2="355" y2="320" stroke="#474747" stroke-width="10" stroke-linecap="round"/>
