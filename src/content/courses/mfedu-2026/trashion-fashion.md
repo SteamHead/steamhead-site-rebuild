@@ -1,7 +1,7 @@
 ---
 title: "Trashion Fashion"
 course: mfedu-2026
-order: 12
+order: 13
 section: "Build It"
 description: "The signature build: a runway-ready fashion tech piece made from materials headed for the trash."
 badge: "Prototype"

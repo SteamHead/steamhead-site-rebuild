@@ -7,8 +7,8 @@ import badges from '../data/badges.json';
    from "Badges Design Immersion Web Post.xlsx" into src/data/badges.json. */
 
 const pathwayOf = (skill: string) =>
-  skill === 'Share' ? 'Heart' :
-  ['Empathize', 'Define', 'Ideate'].includes(skill) ? 'Head' : 'Hand';
+  ['Share', 'Empathize'].includes(skill) ? 'Heart' :
+  ['Define', 'Ideate'].includes(skill) ? 'Head' : 'Hand';
 const toolGroupOf = (skill: string) =>
   ['Hand Crafts', 'Power Tools', 'Automated Fabrication'].includes(skill)
     ? 'Fabrication Tools' : 'Digital Tools';
@@ -175,15 +175,18 @@ const toolGroupOf = (skill: string) =>
     padding: 0.15rem 0.5rem;
     border-radius: 999px;
     background: var(--color-gray-light);
-    color: var(--color-text-muted);
   }
-  /* Categorical pathway colors — intentionally outside the brand palette
-     (five distinguishable hues for five pathways). Design-review item. */
-  .badge-pathway--heart   { background: #fde8e8; color: #b0413e; }
-  .badge-pathway--head    { background: #e8f0fd; color: #2b5aa7; }
-  .badge-pathway--hand    { background: #e9f7ec; color: #2c7a3f; }
-  .badge-pathway--fab     { background: #fdf3e0; color: #835a0f; }
-  .badge-pathway--digital { background: #efe8fd; color: #5f3ba7; }
+  /* Categorical pathway colors, taken from the badge poster
+     (public/images/2024/05/badges_sm.png) and intentionally outside the
+     brand palette. Heart, Head and Hand match the poster's own headers;
+     the two tool groups, which it doesn't show, use its peach and green.
+     Decided by Mapet, 2026-12-27. */
+  .badge-pathway          { color: var(--color-black); }
+  .badge-pathway--heart   { background: #fefa99; }
+  .badge-pathway--head    { background: #d7a3fe; }
+  .badge-pathway--hand    { background: #87d0fc; }
+  .badge-pathway--fab     { background: #fab5a9; }
+  .badge-pathway--digital { background: #7cf59a; }
 
   .badge-tier {
     display: flex;

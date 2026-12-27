@@ -17,9 +17,9 @@ the `--space-*` scale.
 
 ## How to conduct it
 
-1. **Prep** — send Mapet the live site plus the brand guide PDF
-   (`/downloads/2021_SteamHead_Brand_Guide.pdf`, linked on the Media Kit
-   page). No other setup needed.
+1. **Prep** — send Mapet the live site plus the brand guide in
+   `SteamHead/steamhead-standards` → `branding.md`. Don't use the 2021 PDF
+   on the Media Kit page: its yellow is out of date.
 
 2. **Walk 5–6 representative pages together** (~30–45 min): the homepage,
    `/about-us/` (people grids), a blog post, `/makefashion-edu/` (dark
@@ -31,16 +31,12 @@ the `--space-*` scale.
    notes ("the yellow headings on white are hard to read", "buttons should
    be rounder"). Don't translate live.
 
-4. **Ask her the banked open questions:**
-   - The **badge-pathway pill colors** on `/maker-badges/` — five hues
-     intentionally outside the brand palette so the pathways stay
-     distinguishable. Bless or redesign?
-   - The **contrast fixes** from the token pass (muted labels darkened
-     `#888`→`#666`, footer copyright brightened `#555`→`#aaa`). Do they look
-     right to her eye?
-   - The **people cards** and the yellow "Read profile" indicator on
-     `/about-us/` — pages vs. popups was her design call, so she should see
-     how it landed.
+4. **Banked questions** — answered by Mapet on 2026-12-27:
+   - **Badge-pathway pill colors**: match the badge poster on The Shelf.
+     Empathize is a Heart skill.
+   - **Contrast fixes** from the token pass: approved.
+   - **People cards** and "Read profile": approved, with the label in Button
+     Yellow instead of SteamHead Gold.
 
 5. **Hand the notes to a Claude session.** They get translated into token
    edits (plus normal page edits for anything tokens can't reach), shipped

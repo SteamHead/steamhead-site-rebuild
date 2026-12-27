@@ -70,9 +70,8 @@ the items teammates need visibility on.
 
 ## Reviews to schedule
 
-- [ ] **Mapet token review** — how-to guide in tokenreview.md. Open items
-      for her: badge-pathway pill colors, token-pass contrast fixes, people
-      cards / "Read profile" indicator.
+- [x] **Mapet token review** (2026-12-27) — decisions recorded in
+      tokenreview.md.
 - [ ] **Blog clean-up, what is left** — the 2026-10-26 review was acted on
       2026-12-27: 8 drafts and 22 posts removed or merged, each published URL
       redirected in `public/_redirects`. Still open:
@@ -87,10 +86,11 @@ the items teammates need visibility on.
       - a "Featured" strip on `/blog/` from the review's highlights list.
       The full review: `blog-review.md`.
 - [ ] **Mapet + Blake course review** — read-through of Advocacy by Design
-      (/courses/mfedu-2026/, live): tone, pedagogy, teacher callouts. After
-      review, decide whether sitewide course CTAs flip from the 2022 original
-      to the 2026 edition (currently they point at /courses/mfedu-intro/;
-      The Shelf offers both).
+      (/courses/mfedu-2026/). Decided by Mapet 2026-12-27: sewing comes before
+      Trashion, student names and ages stay, and the MakeFashion Edu "Online
+      Course" tile points to the 2026 edition. Still open: Blake's read, a
+      test build of the redrawn circuit activity, and the course licence
+      (CC BY-NC-SA here, CC BY-SA in the org policy).
 
 ## Done (recent)
 
