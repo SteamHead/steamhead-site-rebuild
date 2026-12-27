@@ -147,7 +147,10 @@ which also redeployed it. That was harmless and has been undone, but a
 Upgraded from Astro 6.3.3 → 7.3.2, `@astrojs/cloudflare` 13 → 14, wrangler
 4.93 → 4.131. This also cleared a critical advisory chain (XSS in spread
 props / transitions, AVIF-decode RCE) that affected `astro <= 7.2.7`;
-`npm audit` is now clean. Two v7 defaults are deliberately overridden in
+`npm audit` was clean that day. On 2026-12-27 `npm audit fix` took it from 22
+advisories to 6 (Astro 7.5.3, wrangler 4.176.1). Those 6 come from Astro's own
+dependencies; don't run `npm audit fix --force`, which would install Astro 5.
+Two v7 defaults are deliberately overridden in
 `astro.config.mjs` — read this before "tidying" them away:
 
 - **`markdown.processor: unified()`.** Astro 7 switched the default Markdown
