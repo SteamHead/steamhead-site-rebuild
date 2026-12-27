@@ -85,12 +85,14 @@ the items teammates need visibility on.
         in `makefashion-edu-website-gets-a-fresh-update` still open;
       - a "Featured" strip on `/blog/` from the review's highlights list.
       The full review: `blog-review.md`.
-- [ ] **Mapet + Blake course review** — read-through of Advocacy by Design
-      (/courses/mfedu-2026/). Decided by Mapet 2026-12-27: sewing comes before
-      Trashion, student names and ages stay, and the MakeFashion Edu "Online
-      Course" tile points to the 2026 edition. Still open: Blake's read, a
-      test build of the redrawn circuit activity, and the course licence
-      (CC BY-NC-SA here, CC BY-SA in the org policy).
+- [x] **Course review** (2026-12-27) — Advocacy by Design read through for
+      Mapet, who decided: sewing comes before Trashion, student names and ages
+      stay, and the MakeFashion Edu "Online Course" tile points to the 2026
+      edition.
+- [ ] **Test the circuit activity** — build all three circuits once from the
+      printed Paper Circuit Practice page, redrawn 2026-12-27.
+- [ ] **Course licence** (James) — Advocacy by Design says CC BY-NC-SA; the
+      org policy says CC BY-SA.
 
 ## Done (recent)
 
