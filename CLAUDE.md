@@ -116,8 +116,8 @@ verified 2026-12-19.
   `https://files.steamhead.space/family-maker-day-3d/` and opened in a
   dialog with an iframe. It is **not** a vendored copy in this repo, so the
   vendored-app rules below do not apply. Its source is the
-  `steamhead-in-3D` project on Splinter (`~/projects/steamhead-in-3D`,
-  **not yet in any remote repository**), published with
+  public repo [`SteamHead/SteamHead-in-3D`](https://github.com/SteamHead/SteamHead-in-3D)
+  (on Splinter at `~/projects/steamhead-in-3D`), published with
   `app/publish.sh`, which uploads a scan-free build and checks every file
   over the public URL.
 - **Feedback forms post to a separate Worker**, `steamhead-site-feedback`
@@ -181,8 +181,9 @@ config. Consequences:
   false`, an API route, a form handler), the build starts emitting a real
   Worker again and the deployed shape changes back. Expect that, and re-test
   redirects and 404s if it happens.
-- There is still no `src/pages/404.astro`, so unknown paths get Cloudflare's
-  default 404 rather than a branded page. Pre-existing, but more visible now.
+- Unknown paths get the branded `src/pages/404.astro`. That relies on
+  `not_found_handling: "404-page"` in `wrangler.jsonc`, because no Worker runs
+  on a miss. Don't remove it.
 
 Verified at upgrade time: all 232 pages build with no compiler errors (the
 new Rust compiler is stricter about unclosed/invalid HTML and found none),
@@ -363,6 +364,5 @@ Everything needed to continue lives in this repo except a few things:
    `04 SteamHead/Websites/website-archives/SteamHead.Space WordPress.zip`
    (1,942 files, verified against the source copy). Never in this repo.
 
-Then: `npm install && npm run dev`. **Deploys are NOT fully automatic right
-now** — see "Deploy path" above for the `steamhead` vs
-`steamhead-astro-scaffold` split; manual deploy is `npm run deploy`.
+Then: `npm install && npm run dev`. Pushing to `main` deploys the live site
+automatically; `npm run deploy` is the manual fallback. See "Deploy path" above.

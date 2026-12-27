@@ -33,6 +33,13 @@ the items teammates need visibility on.
       does not yet have — `steamhead-standards` lists one as planned. The two
       should be reconciled when it is written, so they don't drift.
 
+- [ ] **Three pages still state the old licence.** `/maker-badges/`,
+      `/design-immersion-overview/` and `/courses/mfedu-2026/` say
+      CC BY-NC-SA 4.0. The org policy (`steamhead-standards` → `licensing.md`)
+      and `/license/` say CC BY-SA 4.0 for writing and curriculum. **James to
+      decide** whether these pages change or are exceptions; the Design
+      Immersion page is cited in academic papers. Found 2026-12-27.
+
 ## Standing — this repo has a downstream
 
 - [ ] **Living Lessons mirrors this stack — tell it when the stack moves.**
@@ -66,6 +73,10 @@ the items teammates need visibility on.
 - [ ] **Mapet token review** — how-to guide in tokenreview.md. Open items
       for her: badge-pathway pill colors, token-pass contrast fixes, people
       cards / "Read profile" indicator.
+- [ ] **Blog clean-up review** — written 2026-10-26, never merged or acted on.
+      It lists drafts to delete, duplicates to merge and dated posts to archive:
+      `blog-review.md` on branch `claude/sweet-babbage-7lpi2g`. Someone needs to
+      decide which recommendations to take.
 - [ ] **Mapet + Blake course review** — read-through of Advocacy by Design
       (/courses/mfedu-2026/, live): tone, pedagogy, teacher callouts. After
       review, decide whether sitewide course CTAs flip from the 2022 original
@@ -215,8 +226,8 @@ both need someone signed in to the relevant dashboard):
 - [x] `steamhead.space` zone added to James's Cloudflare account (status:
       pending as of 2026-08-09, awaiting nameserver propagation) — see
       status block above for the custom-domain-attachment follow-up.
-- [ ] Update GitHub OAuth app homepage URL
-- [ ] Final WordPress export archived in Drive; decline HostPresto renewal
+- [x] Final WordPress export archived in Drive. The HostPresto renewal and the
+      GitHub OAuth homepage URL are tracked under *Still open from the cutover*.
 - [x] **Set up git-connected Workers Build for `steamhead`** — done
       2026-08-15. Pushes to `main` now auto-deploy the live site.
 - [x] **Deleted `steamhead-astro-scaffold`** — 2026-08-15. It held no domain
