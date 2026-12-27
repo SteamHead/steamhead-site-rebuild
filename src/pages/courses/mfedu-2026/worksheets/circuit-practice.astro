@@ -6,34 +6,50 @@ import WorksheetLayout from '../../../../layouts/WorksheetLayout.astro';
   lesson="/courses/mfedu-2026/paper-circuits/"
   intro="Lay copper tape along the thick gray paths, leave gaps for your LEDs, and light all three circuits."
 >
+  <p style="margin-top:var(--space-sm);"><strong>Battery safety:</strong> count coin cells out and back in, and keep them away from young children. A swallowed cell is an emergency: get medical help right away.</p>
+  <p><strong>At the battery:</strong> set it on the − tape, + face up. Leave extra tape on the + side and fold it over the top. The two tapes must not touch.</p>
+
+  <div style="break-inside:avoid;">
   <h2>1. Simple circuit — one path, one LED</h2>
-  <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple circuit template: a rectangular tape path with one battery position and one LED gap" style="width:100%; height:auto;">
-    <path d="M80 60 H620 V200 H80 Z" stroke="#D7D7D7" stroke-width="16" fill="none"/>
+  <svg viewBox="0 45 700 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple circuit template: the positive tape runs from the top of the battery to one LED gap, and the negative tape runs from the LED back underneath the battery" style="width:100%; height:auto;">
+    <path d="M80 96 V60 H620 V105 M620 155 V200 H80 V130" stroke="#D7D7D7" stroke-width="16" fill="none"/>
     <circle cx="80" cy="130" r="34" fill="none" stroke="#474747" stroke-width="4" stroke-dasharray="8 6"/>
-    <text x="52" y="136" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery</text>
-    <rect x="600" y="105" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/>
-    <text x="588" y="90" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">LED gap</text>
+    <text x="124" y="108" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">+ tab: fold over the top</text>
+    <text x="124" y="135" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery</text>
+    <text x="124" y="162" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">− tape: runs underneath</text>
+    <rect x="597" y="105" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="585" y="122" text-anchor="end" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">+ long leg</text>
+    <text x="585" y="148" text-anchor="end" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">− short leg</text>
   </svg>
+  </div>
 
+  <div style="break-inside:avoid;">
   <h2>2. Parallel circuit — every LED gets its own path</h2>
-  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel circuit template: two rails with three rungs, each rung has an LED gap" style="width:100%; height:auto;">
-    <path d="M80 60 H620 M80 240 H620" stroke="#D7D7D7" stroke-width="16" fill="none"/>
-    <path d="M80 60 V240 M300 60 V125 M300 175 V240 M470 60 V125 M470 175 V240 M620 60 V125 M620 175 V240" stroke="#D7D7D7" stroke-width="16" fill="none"/>
+  <svg viewBox="0 45 700 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel circuit template: a positive rail and a negative rail joined by three LED gaps, with the battery at the left" style="width:100%; height:auto;">
+    <path d="M80 116 V60 H620 V125 M620 175 V240 H80 V150 M350 60 V125 M350 175 V240 M485 60 V125 M485 175 V240" stroke="#D7D7D7" stroke-width="16" fill="none"/>
     <circle cx="80" cy="150" r="34" fill="none" stroke="#474747" stroke-width="4" stroke-dasharray="8 6"/>
-    <text x="52" y="156" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery</text>
-    {[300, 470, 620].map(x => (
-      <rect x={x - 23} y="125" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/>
-    ))}
+    <text x="124" y="128" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">+ tab: fold over the top</text>
+    <text x="124" y="155" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery</text>
+    <text x="124" y="182" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">− tape: runs underneath</text>
+    <rect x="327" y="125" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/><text x="382" y="122" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">+</text><text x="382" y="192" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">−</text>
+    <rect x="462" y="125" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/><text x="517" y="122" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">+</text><text x="517" y="192" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">−</text>
+    <rect x="597" y="125" width="46" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/><text x="652" y="122" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">+</text><text x="652" y="192" text-anchor="start" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">−</text>
   </svg>
+  </div>
 
+  <div style="break-inside:avoid;">
   <h2>3. Series circuit — one path through every LED</h2>
-  <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Series circuit template: one loop with two LED gaps along the top" style="width:100%; height:auto;">
-    <path d="M80 60 H250 M330 60 H470 M550 60 H620 V200 H80 Z" stroke="#D7D7D7" stroke-width="16" fill="none"/>
+  <p>Try one battery first. What happens? Then stack a second on top, both + face up.</p>
+  <svg viewBox="0 25 700 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Series circuit template: one loop from the positive tape through two LED gaps along the top and back underneath the battery" style="width:100%; height:auto;">
+    <path d="M80 96 V60 H252 M328 60 H472 M548 60 H620 V200 H80 V130" stroke="#D7D7D7" stroke-width="16" fill="none"/>
     <circle cx="80" cy="130" r="34" fill="none" stroke="#474747" stroke-width="4" stroke-dasharray="8 6"/>
-    <text x="52" y="136" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery</text>
-    <rect x="252" y="35" width="76" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/>
-    <rect x="472" y="35" width="76" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="124" y="108" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">+ tab: fold over the top</text>
+    <text x="124" y="135" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">battery (then a stack of two)</text>
+    <text x="124" y="162" text-anchor="start" font-family="Montserrat, sans-serif" font-size="15" fill="#474747">− tape: runs underneath</text>
+    <rect x="252" y="35" width="76" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/><text x="240" y="42" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">+</text><text x="340" y="42" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">−</text>
+    <rect x="472" y="35" width="76" height="50" fill="#ffffff" stroke="#474747" stroke-width="3" stroke-dasharray="8 6"/><text x="460" y="42" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">+</text><text x="560" y="42" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#474747">−</text>
   </svg>
+  </div>
 
   <h2>Observations</h2>
   <p>Which circuit lit brightest? What happened when you removed one LED from the parallel circuit — and from the series circuit?</p>
@@ -41,7 +57,7 @@ import WorksheetLayout from '../../../../layouts/WorksheetLayout.astro';
 
   <ul class="ws-checks">
     <li>Positive tape path never touches the negative path (no short circuits!)</li>
-    <li>Long LED legs on the positive side, short legs on the negative</li>
-    <li>All three circuits lit</li>
+    <li>Long LED legs toward the +, short legs toward the −</li>
+    <li>All three circuits lit (series with two batteries)</li>
   </ul>
 </WorksheetLayout>

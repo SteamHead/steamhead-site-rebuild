@@ -11,6 +11,8 @@ Here's the whole lesson in one sentence: **take an LED and a coin cell battery, 
 
 That's it. No instructions yet. Get a CR2032 battery and an LED, and figure it out.
 
+> **Battery safety:** Coin cells are small enough to swallow, and a swallowed one can cause severe internal burns within two hours. Keep them away from young children, count them out and count them back in, and store spares in a closed container. If anyone swallows one, or might have, get emergency medical help right away. Don't wait for symptoms.
+
 ## Seriously, go try it first
 
 (We'll wait.)

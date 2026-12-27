@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="t">
   <title id="t">Three circuit types: a simple circuit with one LED, a parallel circuit where each LED has its own path, and a series circuit where LEDs share one path</title>
   <style>
     .h   { font: 700 22px 'Montserrat', sans-serif; fill: #474747; }
@@ -8,7 +8,7 @@
     .led  { fill: #F1D302; stroke: #474747; stroke-width: 4; }
     .bat  { fill: #5EB1BF; stroke: #474747; stroke-width: 4; }
   </style>
-  <rect width="960" height="420" fill="#ffffff"/>
+  <rect width="1000" height="420" fill="#ffffff"/>
 
   <!-- SIMPLE -->
   <g transform="translate(20,20)">
