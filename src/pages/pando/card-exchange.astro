@@ -1,35 +1,39 @@
 ---
 /*
-  Pando: Card Games — the first exchange, between School-Lyceum No. 38 in
-  Astana and SteamHead in San Francisco. Sub-page of /pando/.
+  Looking for a teacher at School-Lyceum No. 38 in Astana to make something
+  with SteamHead's students in San Francisco. Sub-page of /pando/.
 
-  About the exchange itself, not the software: teachers may simply share
-  files, and parts of Pando may be added along the way (James, 2026-12-22).
+  Purpose (2026-12-28): the school has agreed to take part, but there
+  is no individual teacher yet. The page invites one to start a conversation.
+  The card exchange is one suggestion, not a fixed plan; other projects are
+  welcome. The address stays /pando/card-exchange/ because it is already
+  linked and shared.
 
   Naming: the Astana school is named and linked on Yandex Maps at James's
   request. San Francisco schools and the school district are deliberately
   not named, so that nothing here implies their endorsement. No teachers or
   students are named.
 
-  Languages: English is the source; the Kazakh was drafted by AI on
-  2026-12-22 and wants a native speaker's read. It says "карточка", not
-  "карта", because "карта" also means map and can suggest gambling cards. Russian is skipped for now.
+  Languages: English is the source; the Kazakh was drafted by AI (first on
+  2026-12-22, rewritten 2026-12-28) and wants a native speaker's read. It says
+  "карточка", not "карта", because "карта" also means map and can suggest
+  gambling cards. Russian is skipped for now.
   Both render into the page and a small script shows one (?lang=kk,
   remembered in localStorage), the same pattern as
   familymakerdayinastana.astro. Without JavaScript the English shows.
 
   Colours are global.css tokens; Teal is the Card Games accent. The
-  illustrations are AI-generated in Canva and credited on the page.
+  illustration is AI-generated in Canva and credited on the page.
 */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const SCHOOL_MAP = 'https://yandex.com/maps/-/CXdh6GoE';
 // School facts checked 2026-12-22: founding year, language and clubs from the
 // city school register (sakura-nursultan.e-orda.kz), engineering projects from
-// the school's own news page, the robot from inform.kz (Nov 2025). The student
-// is deliberately not named.
+// the school's own news page.
 const SCHOOL_SITE = 'https://sh38-astana.edu.kz/';
-const CONTACT = 'mailto:james@steamhead.space?subject=Pando%20card%20exchange';
+const EMAIL = 'james@steamhead.space';
+const CONTACT = `mailto:${EMAIL}?subject=Astana%20and%20San%20Francisco`;
 
 type Lang = 'en' | 'kk';
 const LANGS: { code: Lang; label: string }[] = [
@@ -39,116 +43,116 @@ const LANGS: { code: Lang; label: string }[] = [
 
 const T = {
   en: {
-    kicker: 'Pando: Card Games · the first exchange',
-    title: 'Card Exchange: Astana and San Francisco',
-    tagline: 'Students in two cities make card games together.',
-    status: 'We are planning this now. Nothing has been exchanged yet, and we will work out the details with the school.',
+    kicker: 'School-Lyceum № 38, Astana · SteamHead, San Francisco',
+    title: 'We are looking for a teacher in Astana',
+    tagline: 'Would your students like to make something with students in San Francisco?',
+    status: 'The school has agreed to take part. Now we are looking for a teacher who would like to try it with us. Nothing is fixed yet.',
     heroAlt: 'Illustration: students in a snowy steppe city and students in a hilly city by a red bridge draw playing cards, and the cards fly between them across a globe.',
 
-    whoH: 'Who is taking part',
+    lookH: 'Who we hope to meet',
+    look: [
+      { name: 'Any subject', text: 'Art, languages, technology, maths or a club. If your students make things, or would like to, it can fit.' },
+      { name: 'Elementary students', text: 'Our students are in elementary school, and we hope to work with elementary students in Astana too.' },
+      { name: 'No plan needed', text: 'You don\'t need a finished idea, or experience with international projects. We will work it out together.' },
+    ],
+
+    ideaH: 'One idea: a card exchange',
+    ideaLead: 'Students in both cities design card games and make cards for each other. We think it could work well, but it is only a suggestion.',
+    idea: [
+      { name: 'Ask', text: 'A class starts a card game and leaves some cards open, such as "a mountain animal" or "a rule for swapping cards."' },
+      { name: 'Make', text: 'Students in the other city draw or write those cards, and send the files.' },
+      { name: 'Play', text: 'The first class prints the cards it chooses, plays the game, and tells the helpers how it went. Then they swap roles.' },
+    ],
+    ideaAfter: 'The classes don\'t need to be online at the same time, and nothing needs to be posted. Each class needs a colour printer, scissors and clear card sleeves. A card can hold both Kazakh and English.',
+    ideaLater: 'Later, James will try to make a way to play the games digitally, so that a student in one school can play with a student in the other.',
+
+    otherH: 'Or something else',
+    otherLead: 'If another project suits your class better, we would like to hear about it. For example:',
+    other: [
+      'something your students are already making, with ours helping',
+      'an object designed in one city and 3D-printed in the other',
+      'a story or a game in two languages',
+    ],
+
+    startH: 'How we would start',
+    start: [
+      { name: 'We talk', text: 'We start with a short conversation about your class and what you would enjoy. It is not a commitment.' },
+      { name: 'We choose together', text: 'If we both want to go on, we agree on one small project and a time that suits both sides. No dates are set.' },
+      { name: 'Two teachers guide it', text: 'You and James, who teaches at SteamHead, guide the project together. Work goes privately from teacher to teacher. Students\' names, faces and voices are not shared.' },
+    ],
+
+    whoH: 'Who we are',
     who: [
-      { name: 'School-Lyceum № 38', where: 'Astana, Kazakhstan', text: 'A public school that has taught in Kazakh since 1999. Students here build engineering and robotics projects, including a robot that solves a Rubik\'s Cube in about a minute. Clubs range from robotics and chess to theatre, dance and applied arts.', link: SCHOOL_SITE, linkText: 'School website', link2: SCHOOL_MAP, link2Text: 'See it on the map' },
-      { name: 'SteamHead', where: 'San Francisco, USA', text: 'A nonprofit maker education organisation. Students in our public school makerspace classes will take part.', link: '/about-us/', linkText: 'About SteamHead' },
+      { name: 'SteamHead', where: 'San Francisco, USA', text: 'A nonprofit maker education organisation. We teach makerspace classes in public elementary schools, and students from those classes would take part.', link: '/about-us/', linkText: 'About SteamHead' },
+      { name: 'School-Lyceum № 38', where: 'Astana, Kazakhstan', text: 'A public school that has taught in Kazakh since 1999. Students here build engineering and robotics projects, and clubs range from chess to theatre, dance and applied arts.', link: SCHOOL_SITE, linkText: 'School website', link2: SCHOOL_MAP, link2Text: 'See it on the map' },
     ],
 
-    whatH: 'What students exchange',
-    what: [
-      { name: 'Card art', text: 'Creatures, heroes, places and patterns, drawn by hand or made on a computer.' },
-      { name: 'Card text', text: 'Names, rules, stories, questions and answers.' },
-      { name: 'Feedback', text: 'Which cards were fun, which were confusing, and what to change.' },
-      { name: 'Culture and ideas', text: 'Games, tales, words, food and places from each city. A card can hold two languages, Kazakh and English.' },
-    ],
-
-    howH: 'How a swap works',
-    how: [
-      { name: 'Start a game', text: 'A class designs a card game and leaves some cards open.' },
-      { name: 'Ask', text: 'Each open card says what it needs, such as "a mountain animal" or "a rule for swapping cards."' },
-      { name: 'Make', text: 'Students in the other city send their versions.' },
-      { name: 'Choose', text: 'The class that asked picks cards for its game. The others are kept for another game.' },
-      { name: 'Print and play', text: 'The class makes the deck and plays it.' },
-      { name: 'Report back', text: 'The helpers hear how the game went. Then it is their turn to ask.' },
-    ],
-
-    makeH: 'Making the cards',
-    make: [
-      { name: 'Print', text: 'on a standard colour printer' },
-      { name: 'Cut', text: 'along the lines' },
-      { name: 'Sleeve', text: 'in a clear plastic card sleeve' },
-    ],
-    makeAfter: 'Nothing needs to be posted. Files travel, and each class prints its own deck. A card of 63 × 88 mm fits common trading-card sleeves, and nine of them fit on one sheet of A4 or US Letter paper.',
-
-    shareH: 'How the work is shared',
-    share: [
-      'What matters most here is students making things for each other. The way the files travel can stay simple: teachers may just share them with each other.',
-      'We also hope to try parts of <a href="/pando/">Pando</a>, the sharing system we are designing, when they are ready. The exchange does not depend on it.',
-    ],
-
-
-    contactH: 'Questions?',
-    contact: 'Teachers and parents are welcome to write to James at SteamHead.',
+    contactH: 'Interested, or just curious?',
+    contact: 'Write to James at SteamHead in Kazakh, Russian or English. Tell us what you teach and what your students like to make. That is enough to start. You can also tell your school\'s coordinator that you are interested.',
     contactBtn: 'Email James',
     back: 'More about Pando',
-    credit: 'Illustrations: AI-generated with Canva for SteamHead. They show invented children, not real students.',
+    backNote: 'Pando is our wider project for collaboration between schools. It is still at an early stage, and working with us does not depend on it.',
+    credit: 'Illustration: AI-generated with Canva for SteamHead. It shows invented children, not real students.',
   },
 
   kk: {
-    kicker: 'Pando: карточка ойындары · алғашқы алмасу',
-    title: 'Карточка алмасу: Астана мен Сан-Франциско',
-    tagline: 'Екі қаланың оқушылары карточка ойындарын бірге жасайды.',
-    status: 'Қазір жоспарлап жатырмыз. Алмасу әлі басталған жоқ, егжей-тегжейін мектеппен бірге келісеміз.',
+    kicker: '№ 38 мектеп-лицей, Астана · SteamHead, Сан-Франциско',
+    title: 'Астанадан бірге жұмыс істейтін мұғалім іздейміз',
+    tagline: 'Оқушыларыңыз Сан-Франциско оқушыларымен бірге бірдеңе жасап көргісі келе ме?',
+    status: 'Мектеп қатысуға келісті. Енді осыны бізбен бірге байқап көргісі келетін мұғалім іздейміз. Әзірге ештеңе түпкілікті шешілген жоқ.',
     heroAlt: 'Иллюстрация: қарлы дала қаласындағы оқушылар мен қызыл көпірі бар төбелі қаладағы оқушылар ойын карточкаларын салып отыр, карточкалар жер шарының үстімен екі жаққа ұшып барады.',
 
-    whoH: 'Кімдер қатысады',
+    lookH: 'Кімді іздейміз',
+    look: [
+      { name: 'Кез келген пән', text: 'Көркем еңбек, тіл, технология, математика немесе үйірме. Оқушыларыңыз бірдеңе жасап жүрсе немесе жасағысы келсе, жарай береді.' },
+      { name: 'Бастауыш сынып оқушылары', text: 'Біздің оқушылар бастауыш мектепте оқиды. Астанадан да бастауыш сынып оқушылары қатысса дейміз.' },
+      { name: 'Дайын жоспар керек емес', text: 'Дайын идея да, халықаралық жоба тәжірибесі де міндетті емес. Бәрін бірге ойластырамыз.' },
+    ],
+
+    ideaH: 'Бір ұсыныс: карточка алмасу',
+    ideaLead: 'Екі қаланың оқушылары карточка ойындарын ойлап тауып, бір-біріне карточка жасайды. Бұл жақсы шығады деп ойлаймыз, бірақ бұл тек ұсыныс.',
+    idea: [
+      { name: 'Сұрау', text: 'Сынып карточка ойынын бастап, бірнеше карточканы бос қалдырады: мысалы, «таудың бір жануары» немесе «карточка ауыстыру ережесі».' },
+      { name: 'Жасау', text: 'Екінші қаладағы оқушылар сол карточкалардың суретін салып немесе мәтінін жазып, файлдарын жібереді.' },
+      { name: 'Ойнау', text: 'Бірінші сынып таңдаған карточкаларын басып шығарып, ойнап көреді де, көмектескендерге ойынның қалай өткенін айтады. Содан кейін рөлдер ауысады.' },
+    ],
+    ideaAfter: 'Екі сыныптың бір уақытта онлайн болуы қажет емес, поштамен ештеңе жіберудің де қажеті жоқ. Әр сыныпқа түрлі түсті принтер, қайшы және карточкаға арналған мөлдір қапқа керек. Бір карточкада қазақша мен ағылшынша қатар тұра алады.',
+    ideaLater: 'Кейінірек Джеймс бұл ойындарды цифрлық түрде ойнаудың жолын жасап көрмек: сонда бір мектептің оқушысы екінші мектептің оқушысымен ойнай алады.',
+
+    otherH: 'Немесе басқа жоба',
+    otherLead: 'Сыныбыңызға басқа жоба көбірек сәйкес келсе, айтыңыз, қуана тыңдаймыз. Мысалы:',
+    other: [
+      'оқушыларыңыз қазір жасап жатқан жұмыс, оған біздің оқушылар көмектеседі',
+      'бір қалада жобаланып, екінші қалада 3D принтермен басып шығарылатын зат',
+      'екі тілдегі әңгіме немесе ойын',
+    ],
+
+    startH: 'Қалай бастаймыз',
+    start: [
+      { name: 'Сөйлесеміз', text: 'Алдымен сыныбыңыз туралы және өзіңізге не қызық екені туралы қысқаша сөйлесеміз. Бұл сізді ештеңеге міндеттемейді.' },
+      { name: 'Бірге таңдаймыз', text: 'Екі жақ та жалғастырғысы келсе, бір шағын жобаны және екі жаққа да ыңғайлы уақытты келісеміз. Нақты күн белгіленген жоқ.' },
+      { name: 'Екі мұғалім бірге жүргізеді', text: 'Жобаны сіз бен SteamHead мұғалімі Джеймс бірге жүргізесіздер. Жұмыстар мұғалімнен мұғалімге жеке жіберіледі. Оқушылардың аты-жөні, бет-бейнесі мен дауысы ешкімге берілмейді.' },
+    ],
+
+    whoH: 'Біз кімбіз',
     who: [
-      { name: '№ 38 мектеп-лицей', where: 'Астана, Қазақстан', text: '1999 жылдан бері қазақ тілінде білім беріп келе жатқан мемлекеттік мектеп. Оқушылары инженерлік жобалар мен роботтар жасайды: солардың бірі — Рубик текшесін бір минуттай уақытта жинайтын робот. Мектепте робототехника, шахмат, театр, би және қолөнер үйірмелері бар.', link: SCHOOL_SITE, linkText: 'Мектеп сайты', link2: SCHOOL_MAP, link2Text: 'Мекенжайын көру' },
-      { name: 'SteamHead', where: 'Сан-Франциско, АҚШ', text: 'Балаларды қолмен жасап үйренуге баулитын коммерциялық емес ұйым. Мемлекеттік мектептердегі шеберхана сабақтарымызға келетін оқушылар қатысады.', link: '/about-us/', linkText: 'SteamHead туралы (ағылшынша)' },
+      { name: 'SteamHead', where: 'Сан-Франциско, АҚШ', text: 'Балаларды қолмен жасап үйренуге баулитын коммерциялық емес ұйым. Мемлекеттік бастауыш мектептерде шеберхана сабақтарын өткіземіз, жобаға сол сабақтарға келетін оқушылар қатысады.', link: '/about-us/', linkText: 'SteamHead туралы (ағылшынша)' },
+      { name: '№ 38 мектеп-лицей', where: 'Астана, Қазақстан', text: '1999 жылдан бері қазақ тілінде білім беріп келе жатқан мемлекеттік мектеп. Оқушылары инженерлік жобалар мен роботтар жасайды. Мектепте шахмат, театр, би және қолөнер үйірмелері де бар.', link: SCHOOL_SITE, linkText: 'Мектеп сайты', link2: SCHOOL_MAP, link2Text: 'Мекенжайын көру' },
     ],
 
-    whatH: 'Оқушылар немен алмасады',
-    what: [
-      { name: 'Карточканың суреті', text: 'Қиял-ғажайып жануарлар, кейіпкерлер, жерлер, өрнектер. Қолмен салуға да, компьютерде жасауға да болады.' },
-      { name: 'Карточканың мәтіні', text: 'Атаулар, ережелер, әңгімелер, сұрақтар мен жауаптар.' },
-      { name: 'Пікір', text: 'Қай карточка қызық болды, қайсысы түсініксіз, нені өзгерткен жөн.' },
-      { name: 'Мәдениет пен ойлар', text: 'Әр қаланың ойындары, ертегілері, сөздері, тағамдары, көрікті жерлері. Бір карточкада екі тіл қатар тұра алады: қазақша және ағылшынша.' },
-    ],
-
-    howH: 'Алмасу қалай өтеді',
-    how: [
-      { name: 'Ойын бастау', text: 'Сынып карточка ойынын ойлап табады да, бірнеше карточканы бос қалдырады.' },
-      { name: 'Сұрау', text: 'Әр бос карточкада не керегі жазылады: мысалы, «таудың бір жануары» немесе «карточка ауыстыру ережесі».' },
-      { name: 'Жасау', text: 'Екінші қаладағы оқушылар өз нұсқаларын жібереді.' },
-      { name: 'Таңдау', text: 'Сұраған сынып ойынына қажет карточкаларды таңдайды. Қалғандары басқа ойынға сақталады.' },
-      { name: 'Басып шығару және ойнау', text: 'Сынып карточкаларын дайындап, ойнап көреді.' },
-      { name: 'Хабарлау', text: 'Көмектескендер ойынның қалай өткенін біледі. Енді сұрау кезегі соларда.' },
-    ],
-
-    makeH: 'Карточкаларды қалай жасаймыз',
-    make: [
-      { name: 'Басып шығару', text: 'кәдімгі түрлі түсті принтерде' },
-      { name: 'Қию', text: 'сызық бойымен' },
-      { name: 'Қапқа салу', text: 'карточкаға арналған мөлдір пластик қапқа' },
-    ],
-    makeAfter: 'Поштамен ештеңе жіберудің қажеті жоқ. Файлдар ғана жіберіледі, ал карточкаларды әр сынып өзі басып шығарады. 63 × 88 мм карточка кең тараған қаптарға сияды, ал A4 немесе US Letter парағына осындай тоғыз карточка сыяды.',
-
-    shareH: 'Жұмыстар қалай жіберіледі',
-    share: [
-      'Ең маңыздысы — оқушылардың бір-біріне арнап бірдеңе жасауы. Файл жіберу жолы қарапайым болуы мүмкін: мұғалімдер бір-біріне өздері жібере салады.',
-      'Біз <a href="/pando/">Pando</a> деп аталатын алмасу жүйесін де ойластырып жатырмыз (беті ағылшынша). Дайын болған бөліктерін осы жобада сынап көргіміз келеді, бірақ алмасу оған тәуелді емес.',
-    ],
-
-
-    contactH: 'Сұрағыңыз бар ма?',
-    contact: 'Мұғалімдер мен ата-аналар SteamHead-тегі Джеймске жаза алады.',
+    contactH: 'Қызықтырды ма?',
+    contact: 'SteamHead-тегі Джеймске қазақша, орысша немесе ағылшынша жазыңыз. Қай пәннен сабақ беретініңізді және оқушыларыңыз не жасағанды ұнататынын айтыңыз. Бастауға сол жеткілікті. Қызығушылығыңызды мектебіңіздің үйлестірушісіне айтсаңыз да болады.',
     contactBtn: 'Джеймске жазу',
     back: 'Pando туралы (ағылшынша)',
-    credit: 'Иллюстрациялар SteamHead үшін Canva-да ЖИ көмегімен жасалды. Суреттегі балалар ойдан шығарылған, нақты оқушылар емес.',
+    backNote: 'Pando — мектептер арасындағы ынтымақтастыққа арналған кеңірек жобамыз. Ол әлі бастапқы кезеңде, ал бізбен жұмыс істеу оған тәуелді емес.',
+    credit: 'Иллюстрация SteamHead үшін Canva-да ЖИ көмегімен жасалды. Суреттегі балалар ойдан шығарылған, нақты оқушылар емес.',
   },
 };
 ---
 
 <BaseLayout
-  title="Card Exchange: Astana and San Francisco"
-  description="Pando: Card Games, the first exchange. Students at School-Lyceum No. 38 in Astana and SteamHead in San Francisco make card games together. In English and Kazakh."
+  title="Looking for a Teacher in Astana"
+  description="SteamHead in San Francisco is looking for a teacher at School-Lyceum No. 38 in Astana whose students would like to make something with ours. A card exchange is one idea. In English and Kazakh."
   image="/images/pando/share-exchange.jpg"
   imageAlt={T.en.heroAlt}
 >
@@ -172,11 +176,62 @@ const T = {
             <h1>{t.title}</h1>
             <p class="hero__tagline">{t.tagline}</p>
             <p class="cx-status">{t.status}</p>
+            <a href={CONTACT} class="btn btn--primary cx-herobtn">{t.contactBtn}</a>
           </div>
         </section>
 
         <section class="cx-banner">
           <img src="/images/pando/exchange.webp" alt={t.heroAlt} width="1600" height="1050" />
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <h2>{t.lookH}</h2>
+            <hr class="accent-rule" />
+            <div class="cx-what">
+              {t.look.map((w) => (
+                <div class="cx-play"><h3>{w.name}</h3><p>{w.text}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
+            <h2>{t.ideaH}</h2>
+            <hr class="accent-rule" />
+            <p class="cx-lead">{t.ideaLead}</p>
+            <ol class="cx-how">
+              {t.idea.map((h, i) => (
+                <li><span class="cx-num" aria-hidden="true">{i + 1}</span><h3>{h.name}</h3><p>{h.text}</p></li>
+              ))}
+            </ol>
+            <p class="cx-after">{t.ideaAfter}</p>
+            <p class="cx-later">{t.ideaLater}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <h2>{t.otherH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.otherLead}</p>
+            <ul>
+              {t.other.map((o) => <li>{o}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
+            <h2>{t.startH}</h2>
+            <hr class="accent-rule" />
+            <ol class="cx-how">
+              {t.start.map((h, i) => (
+                <li><span class="cx-num" aria-hidden="true">{i + 1}</span><h3>{h.name}</h3><p>{h.text}</p></li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section class="section">
@@ -199,67 +254,15 @@ const T = {
           </div>
         </section>
 
-        <section class="section section--alt">
-          <div class="container">
-            <h2>{t.whatH}</h2>
-            <hr class="accent-rule" />
-            <div class="cx-what">
-              {t.what.map((w) => (
-                <div class="cx-play"><h3>{w.name}</h3><p>{w.text}</p></div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="container">
-            <h2>{t.howH}</h2>
-            <hr class="accent-rule" />
-            <ol class="cx-how">
-              {t.how.map((h, i) => (
-                <li><span class="cx-num" aria-hidden="true">{i + 1}</span><h3>{h.name}</h3><p>{h.text}</p></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section class="section section--alt">
-          <div class="container">
-            <h2>{t.makeH}</h2>
-            <hr class="accent-rule" />
-            <ol class="cx-make">
-              <li>
-                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 24 V8 H46 V24" /><rect x="8" y="24" width="48" height="20" rx="3" /><path d="M18 38 H46 V56 H18 Z" /></svg>
-                <b>{t.make[0].name}</b><span>{t.make[0].text}</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="46" r="7" /><circle cx="16" cy="18" r="7" /><path d="M22 22 L56 46 M22 42 L56 18" /></svg>
-                <b>{t.make[1].name}</b><span>{t.make[1].text}</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="20" width="32" height="38" rx="3" /><path d="M21 20 V6 H43 V20 M24 48 L38 30" /></svg>
-                <b>{t.make[2].name}</b><span>{t.make[2].text}</span>
-              </li>
-            </ol>
-            <p class="cx-after">{t.makeAfter}</p>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="container">
-            <h2>{t.shareH}</h2>
-            <hr class="accent-rule" />
-            {t.share.map((p) => <p set:html={p} />)}
-          </div>
-        </section>
-
         <section class="section section--dark">
           <div class="container">
             <h2>{t.contactH}</h2>
             <hr class="accent-rule" />
             <p>{t.contact}</p>
+            <p class="cx-email"><a href={CONTACT}>{EMAIL}</a></p>
             <a href={CONTACT} class="btn btn--primary">{t.contactBtn}</a>
             <a href="/pando/" class="btn btn--outline">{t.back}</a>
+            <p class="cx-credit">{t.backNote}</p>
             <p class="cx-credit">{t.credit}</p>
           </div>
         </section>
@@ -308,6 +311,7 @@ const T = {
   .cx-hero { aspect-ratio: auto; min-height: 0; padding-block: var(--space-lg); }
   .cx-kicker { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-teal); margin-bottom: var(--space-xs); }
   .cx-status { border-left: 3px solid var(--color-teal); padding-left: var(--space-sm); max-width: 60ch; margin: 0; }
+  .cx-herobtn { margin-top: var(--space-md); }
   .cx-banner { background: var(--color-mint); }
   .cx-banner img { display: block; width: 100%; max-width: 960px; height: auto; margin-inline: auto; border-radius: 0; }
 
@@ -318,8 +322,7 @@ const T = {
   .cx-where { color: var(--color-text-muted); font-weight: 600; font-size: var(--text-sm); }
 
   .cx-what { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-sm); }
-  .cx-play { background: var(--color-white); border: 2px solid var(--color-teal); border-radius: 12px; padding: var(--space-md) var(--space-sm); min-height: 240px; }
-  @media (max-width: 640px) { .cx-play { min-height: 0; padding-block: var(--space-sm); } }
+  .cx-play { background: var(--color-white); border: 2px solid var(--color-teal); border-radius: 12px; padding: var(--space-md) var(--space-sm); }
   .cx-play h3 { margin-bottom: var(--space-xs); }
   .cx-play p { margin: 0; }
 
@@ -328,11 +331,9 @@ const T = {
   .cx-how h3, .cx-how p { margin: 0; }
   .cx-num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-teal); color: var(--color-black); font-weight: 700; }
 
-  .cx-make { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); max-width: 760px; }
-  .cx-make li { display: grid; justify-items: center; text-align: center; gap: 0.2rem; align-content: start; }
-  .cx-make svg { width: 84px; height: 84px; fill: none; stroke: var(--color-teal-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .cx-make b { color: var(--color-heading); }
-  .cx-make span { font-size: var(--text-sm); }
+  .cx-lead { max-width: 60ch; margin-bottom: var(--space-md); }
+  .cx-later { max-width: 68ch; }
+  .cx-email { font-weight: 600; }
   .cx-after { max-width: 68ch; margin-top: var(--space-md); }
   .section--dark .btn { margin-right: var(--space-xs); margin-top: var(--space-xs); }
   .cx-credit { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-text-dim); }
