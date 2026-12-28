@@ -12,7 +12,8 @@
   Naming: the Astana school is named and linked on Yandex Maps at James's
   request. San Francisco schools and the school district are deliberately
   not named, so that nothing here implies their endorsement. No teachers or
-  students are named.
+  students are named. The school's coordinator, Гаухар, is named by first name
+  (2026-12-28) so teachers there know whom to ask; no phone number is given.
 
   Languages: English is the source; the Kazakh was drafted by AI (first on
   2026-12-22, rewritten 2026-12-28) and wants a native speaker's read. It says
@@ -32,6 +33,9 @@ const SCHOOL_MAP = 'https://yandex.com/maps/-/CXdh6GoE';
 // city school register (sakura-nursultan.e-orda.kz), engineering projects from
 // the school's own news page.
 const SCHOOL_SITE = 'https://sh38-astana.edu.kz/';
+// Instagram posts about SteamHead's visit to the school, linked rather than embedded so that Instagram
+// loads nothing on this page. The first is from the account Гаухар manages.
+const POSTS = ['https://www.instagram.com/p/DhQr3BLxDtx/', 'https://www.instagram.com/p/DhYQwhooKEH/'];
 const EMAIL = 'james@steamhead.space';
 const CONTACT = `mailto:${EMAIL}?subject=Astana%20and%20San%20Francisco`;
 
@@ -48,6 +52,10 @@ const T = {
     tagline: 'Would your students like to make something with students in San Francisco?',
     status: 'School-Lyceum № 38 has agreed to take part. Now we are looking for a teacher at the school who would like to try it with us. Nothing is fixed yet.',
     heroAlt: 'Illustration: students in a snowy steppe city and students in a hilly city by a red bridge draw playing cards, and the cards fly between them across a globe.',
+
+    visitH: 'We have visited School-Lyceum № 38',
+    visit: 'James and Carrie, who founded SteamHead, have been to the school. These two Instagram posts are about the visit.',
+    posts: ['Post from the account run by Гаухар, the school\'s coordinator', 'Second post about the visit'],
 
     lookH: 'Who we hope to meet',
     look: [
@@ -88,7 +96,7 @@ const T = {
     ],
 
     contactH: 'Interested, or just curious?',
-    contact: 'Write to James at SteamHead in Kazakh, Russian or English. Tell us what you teach and what your students like to make. That is enough to start. You can also tell your school\'s coordinator that you are interested.',
+    contact: 'Write to James at SteamHead in Kazakh, Russian or English. Tell us what you teach and what your students like to make. That is enough to start. If you teach at School-Lyceum № 38, you can also talk to Гаухар (Gaukhar), the school\'s coordinator.',
     contactBtn: 'Email James',
     back: 'More about Pando',
     backNote: 'Pando is our wider project for collaboration between schools. It is still at an early stage, and working with us does not depend on it.',
@@ -101,6 +109,10 @@ const T = {
     tagline: 'Оқушыларыңыз Сан-Франциско оқушыларымен бірге бірдеңе жасап көргісі келе ме?',
     status: '№ 38 мектеп-лицей қатысуға келісті. Енді осы мектептен жобаны бізбен бірге байқап көргісі келетін мұғалім іздейміз. Әзірге ештеңе түпкілікті шешілген жоқ.',
     heroAlt: 'Иллюстрация: қарлы дала қаласындағы оқушылар мен қызыл көпірі бар төбелі қаладағы оқушылар ойын карточкаларын салып отыр, карточкалар жер шарының үстімен екі жаққа ұшып барады.',
+
+    visitH: '№ 38 мектеп-лицейде болдық',
+    visit: 'SteamHead негізін қалаушылар Джеймс пен Кэрри мектепте қонақта болды. Осы сапар туралы Instagram-да екі жазба бар.',
+    posts: ['Мектеп үйлестірушісі Гаухар жүргізетін парақшадағы жазба', 'Сапар туралы екінші жазба'],
 
     lookH: 'Кімді іздейміз',
     look: [
@@ -141,7 +153,7 @@ const T = {
     ],
 
     contactH: 'Қызықтырды ма?',
-    contact: 'SteamHead-тегі Джеймске қазақша, орысша немесе ағылшынша жазыңыз. Қай пәннен сабақ беретініңізді және оқушыларыңыз не жасағанды ұнататынын айтыңыз. Бастауға сол жеткілікті. Қызығушылығыңызды мектебіңіздің үйлестірушісіне айтсаңыз да болады.',
+    contact: 'SteamHead-тегі Джеймске қазақша, орысша немесе ағылшынша жазыңыз. Қай пәннен сабақ беретініңізді және оқушыларыңыз не жасағанды ұнататынын айтыңыз. Бастауға сол жеткілікті. № 38 мектеп-лицейде сабақ берсеңіз, мектеп үйлестірушісі Гаухарға да хабарласа аласыз.',
     contactBtn: 'Джеймске жазу',
     back: 'Pando туралы (ағылшынша)',
     backNote: 'Pando — мектептер арасындағы ынтымақтастыққа арналған кеңірек жобамыз. Ол әлі бастапқы кезеңде, ал бізбен жұмыс істеу оған тәуелді емес.',
@@ -186,6 +198,17 @@ const T = {
 
         <section class="section">
           <div class="container">
+            <h2>{t.visitH}</h2>
+            <hr class="accent-rule" />
+            <p>{t.visit}</p>
+            <p class="cx-links">
+              {POSTS.map((u, i) => <a href={u} target="_blank" rel="noopener">{t.posts[i]}</a>)}
+            </p>
+          </div>
+        </section>
+
+        <section class="section section--alt">
+          <div class="container">
             <h2>{t.lookH}</h2>
             <hr class="accent-rule" />
             <div class="cx-what">
@@ -196,7 +219,7 @@ const T = {
           </div>
         </section>
 
-        <section class="section section--alt">
+        <section class="section">
           <div class="container">
             <h2>{t.ideaH}</h2>
             <hr class="accent-rule" />
@@ -211,7 +234,7 @@ const T = {
           </div>
         </section>
 
-        <section class="section">
+        <section class="section section--alt">
           <div class="container">
             <h2>{t.otherH}</h2>
             <hr class="accent-rule" />
@@ -222,7 +245,7 @@ const T = {
           </div>
         </section>
 
-        <section class="section section--alt">
+        <section class="section">
           <div class="container">
             <h2>{t.startH}</h2>
             <hr class="accent-rule" />
@@ -234,7 +257,7 @@ const T = {
           </div>
         </section>
 
-        <section class="section">
+        <section class="section section--alt">
           <div class="container">
             <h2>{t.whoH}</h2>
             <hr class="accent-rule" />
