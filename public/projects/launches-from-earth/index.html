@@ -406,10 +406,7 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"kou", net:"2026-12-28T09:44:25Z", p:"time", veh:"Vega-C", who:"Avio S.p.A",
-   mission:"IRIDE 1", orbit:"Low Earth Orbit", status:"Payload Deployed",
-   brief:"First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."},
-  {site:"vsfb", net:"2026-12-30T01:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"vsfb", net:"2026-12-30T01:28:11Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
   {site:"vsfb", net:"2027-01-02T17:38:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
@@ -475,9 +472,6 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-02-28T00:00:00Z", p:"month", veh:"New Glenn", who:"Blue Origin",
    mission:"Raven-1", orbit:"Geostationary Transfer Orbit", status:"To Be Determined",
    brief:"The first mission of Raven (formerly known as Blue Ring), Blue Origin's all-in-one, high-powered hybrid solar electric and chemical propelled spacecraft, will test the spacecraft's operations in Geostationary Transfer Orbit (GTO), as well as subsequent operations after reaching Geostationary Orbit (GEO)."},
-  {site:"kou", net:"2027-03-31T00:00:00Z", p:"month", veh:"Ariane 62 Block 2", who:"Arianespace",
-   mission:"PLATO", orbit:"Sun-Earth L2", status:"To Be Determined",
-   brief:"Plato, for PLAnetary Transits and Oscillations of stars, is a European Space Agency (ESA) mission with 26 cameras to study terrestrial exoplanets in orbits up to the habitable zone of Sun-like stars."},
   {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Crew-14", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program."},
@@ -535,6 +529,9 @@ const LAUNCHES = [
   {site:"sdsc", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Vikram-I", who:"Skyroot Aerospace",
    mission:"NILA III & SCOPE", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Second launch of Skyroot Aerospace's Vikram-I launch vehicle."},
+  {site:"kou", net:"2027-04-30T00:00:00Z", p:"month", veh:"Ariane 62 Block 2", who:"Arianespace",
+   mission:"PLATO", orbit:"Sun-Earth L2", status:"To Be Determined",
+   brief:"Plato, for PLAnetary Transits and Oscillations of stars, is a European Space Agency (ESA) mission with 26 cameras to study terrestrial exoplanets in orbits up to the habitable zone of Sun-like stars."},
   {site:"ccsfs", net:"2027-04-30T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Bandwagon 6 (Dedicated Mid-Inclination Rideshare)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers."},
@@ -586,6 +583,9 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"Vulcan", who:"United Launch Alliance",
    mission:"USSF-95", orbit:"Medium Earth Orbit", status:"To Be Determined",
    brief:"First satellite of a medium Earth orbit missile-warning and missile-tracking constellation."},
+  {site:"ccsfs", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"Vulcan VC4L", who:"United Launch Alliance",
+   mission:"Dream Chaser CRS 2 Flight 1", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"First flight of the Dream Chaser Spaceplane, on a free-flying mission in Low Earth Orbit."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 28 Dec 2026';
+    : '<b>Snapshot</b> · 29 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
