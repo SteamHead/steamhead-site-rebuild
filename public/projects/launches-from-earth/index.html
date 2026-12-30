@@ -406,20 +406,20 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2026-12-30T01:28:11Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"vsfb", net:"2027-01-04T00:11:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
-  {site:"vsfb", net:"2027-01-02T17:38:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"Go for Launch",
-   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"tan", net:"2027-01-10T23:00:00Z", p:"time", veh:"H3-30", who:"Mitsubishi Heavy Industries",
    mission:"IGS Optical Time Diversification 1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite."},
+  {site:"vsfb", net:"2027-01-12T18:20:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"NROL-159", orbit:"Low Earth Orbit", status:"Go for Launch",
+   brief:"Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
   {site:"wen", net:"2027-01-16T14:00:00Z", p:"time", veh:"Long March 12", who:"China Aerospace Science and Technology Corporation",
    mission:"SatNet LEO Group TBD?", orbit:"Low Earth Orbit", status:"To Be Confirmed",
    brief:"A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group."},
   {site:"ccsfs", net:"2027-01-19T19:35:00Z", p:"time", veh:"Atlas V N22", who:"United Launch Alliance",
-   mission:"Starliner-1", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   mission:"Starliner-1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program."},
   {site:"x5", net:"2027-01-22T06:00:00Z", p:"time", veh:"Kii-based Advanced & Instant ROcket System", who:"Space One",
    mission:"JSDF SDA Demonstration satellite", orbit:"Sun-Synchronous Orbit", status:"Go for Launch",
@@ -439,6 +439,9 @@ const LAUNCHES = [
   {site:"vsfb", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"NROL-195", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."},
+  {site:"vsfb", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Starlink Group 15-19", orbit:"Low Earth Orbit", status:"To Be Determined",
+   brief:"A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."},
   {site:"sdsc", net:"2027-01-31T00:00:00Z", p:"month", veh:"SSLV", who:"Indian Space Research Organization",
    mission:"AayulSAT-1A & others", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Ride-share launch of multiple satellites, including the in-orbit refueling demonstration satellite AayulSAT-1A from OrbitAID Aerospace."},
@@ -583,9 +586,6 @@ const LAUNCHES = [
   {site:"ccsfs", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"Vulcan", who:"United Launch Alliance",
    mission:"USSF-95", orbit:"Medium Earth Orbit", status:"To Be Determined",
    brief:"First satellite of a medium Earth orbit missile-warning and missile-tracking constellation."},
-  {site:"ccsfs", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"Vulcan VC4L", who:"United Launch Alliance",
-   mission:"Dream Chaser CRS 2 Flight 1", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"First flight of the Dream Chaser Spaceplane, on a free-flying mission in Low Earth Orbit."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 29 Dec 2026';
+    : '<b>Snapshot</b> · 30 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
