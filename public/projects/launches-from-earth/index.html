@@ -406,9 +406,15 @@ const SITES = [
 /* precision: 'time' exact T-0 · 'day' a known day · 'month' / 'quarter' a window
    est: true  → the date is our estimate, not a published target            */
 const LAUNCHES = [
-  {site:"vsfb", net:"2027-01-04T00:11:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+  {site:"ccsfs", net:"2027-01-07T23:49:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"Amazon Leo (LF-05)", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
+  {site:"vsfb", net:"2027-01-08T23:02:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"USSF-494", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."},
+  {site:"vsfb", net:"2027-01-10T02:45:00Z", p:"time", veh:"Falcon 9 Block 5", who:"SpaceX",
+   mission:"USSF-xxx (\"R-10\")", orbit:"Low Earth Orbit", status:"To Be Confirmed",
+   brief:"Note: USSF designation TBD."},
   {site:"tan", net:"2027-01-10T23:00:00Z", p:"time", veh:"H3-30", who:"Mitsubishi Heavy Industries",
    mission:"IGS Optical Time Diversification 1", orbit:"Low Earth Orbit", status:"Go for Launch",
    brief:"The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite."},
@@ -430,9 +436,6 @@ const LAUNCHES = [
   {site:"kou", net:"2027-01-31T00:00:00Z", p:"month", veh:"Ariane 62", who:"Arianespace",
    mission:"Metop-SG B1", orbit:"Sun-Synchronous Orbit", status:"To Be Determined",
    brief:"Second of EUMETSAT's second generation of Metop weather satellites."},
-  {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
-   mission:"Amazon Leo (LF-05)", orbit:"Low Earth Orbit", status:"To Be Determined",
-   brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
   {site:"ccsfs", net:"2027-01-31T00:00:00Z", p:"month", veh:"Falcon 9 Block 5", who:"SpaceX",
    mission:"Amazon Leo (LF-06)", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon."},
@@ -583,9 +586,6 @@ const LAUNCHES = [
   {site:"sax", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"SR75", who:"HyImpulse",
    mission:"Flight 2", orbit:"Suborbital", status:"To Be Determined",
    brief:"Test flight of HyImpulse's SR75 sounding rocket."},
-  {site:"ccsfs", net:"2027-06-30T00:00:00Z", p:"quarter", veh:"Vulcan", who:"United Launch Alliance",
-   mission:"USSF-95", orbit:"Medium Earth Orbit", status:"To Be Determined",
-   brief:"First satellite of a medium Earth orbit missile-warning and missile-tracking constellation."},
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 30 Dec 2026';
+    : '<b>Snapshot</b> · 31 Dec 2026';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
