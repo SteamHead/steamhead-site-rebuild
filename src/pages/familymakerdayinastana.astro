@@ -16,7 +16,8 @@
     small copy of their Instagram profile mark on their partner card.
   - RoboCode: Instagram only. No address (they move in January 2027).
   - The two shops and the American Corner get Yandex map links (James's
-    choice).
+    choice). AmperMarket, where all the electronics were bought, links to
+    its own website; address from ampermarket.kz/contacts/ (2026-12-31).
   - No attendance numbers or age ranges for the two pre-events.
   - SteamHead writes as Network School attendees, never on its behalf.
   - Carrie checked the station PDFs: everything in them is shareable.
@@ -56,6 +57,7 @@ const MAPS = {
   stationery: 'https://yandex.com/maps/org/stationery_store/105292517296/?ll=71.409840%2C51.098770&z=16',
   absolute: 'https://yandex.com/maps/org/absolute/132866910399/?ll=71.422264%2C51.093736&z=16',
 };
+const AMPERMARKET = 'https://ampermarket.kz/';
 
 type Lang = 'en' | 'ru' | 'kk';
 const LANGS: { code: Lang; label: string }[] = [
@@ -140,10 +142,11 @@ const T = {
       },
     ],
     shopsH: 'Where we bought supplies',
-    shopsLead: 'Two shops whose staff were friendly and helpful from start to finish.',
+    shopsLead: 'Two shops whose staff were friendly and helpful from start to finish, and AmperMarket for all of our electronics.',
     shops: [
       { name: 'Stationery Store', addr: 'Uly Dala Avenue, 5/2', map: 'stationery' },
       { name: 'Absolute', addr: 'Mangilik El Avenue, 51/5', map: 'absolute' },
+      { name: 'AmperMarket', addr: 'Abay Avenue, 95', site: AMPERMARKET },
     ],
     mapLink: 'Open in Yandex Maps',
 
@@ -308,10 +311,11 @@ const T = {
       },
     ],
     shopsH: 'Где мы покупали материалы',
-    shopsLead: 'В обоих магазинах нас встретили приветливо и помогли со всем.',
+    shopsLead: 'В двух магазинах нас встретили приветливо и помогли со всем, а всю электронику мы купили в AmperMarket.',
     shops: [
       { name: 'Канцелярский магазин', addr: 'проспект Улы Дала, 5/2', map: 'stationery' },
       { name: 'Absolute', addr: 'проспект Мангилик Ел, 51/5', map: 'absolute' },
+      { name: 'AmperMarket', addr: 'проспект Абая, 95', site: AMPERMARKET },
     ],
     mapLink: 'Открыть в Яндекс Картах',
 
@@ -476,10 +480,11 @@ const T = {
       },
     ],
     shopsH: 'Материалдарды қайдан алдық',
-    shopsLead: 'Екі дүкенде де бізді жылы қарсы алып, барынша көмектесті.',
+    shopsLead: 'Екі дүкенде бізді жылы қарсы алып, барынша көмектесті, ал электрониканың бәрін AmperMarket дүкенінен алдық.',
     shops: [
       { name: 'Кеңсе тауарлары дүкені', addr: 'Ұлы Дала даңғылы, 5/2', map: 'stationery' },
       { name: 'Absolute', addr: 'Мәңгілік Ел даңғылы, 51/5', map: 'absolute' },
+      { name: 'AmperMarket', addr: 'Абай даңғылы, 95', site: AMPERMARKET },
     ],
     mapLink: 'Яндекс Картадан ашу',
 
@@ -716,7 +721,8 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
                   <div>
                     <p class="fmd-shop__name">{s.name}</p>
                     <p class="fmd-shop__addr">{s.addr}</p>
-                    <a class="fmd-map" href={MAPS[s.map as keyof typeof MAPS]} target="_blank" rel="noopener">{t.mapLink}</a>
+                    {s.map && <a class="fmd-map" href={MAPS[s.map as keyof typeof MAPS]} target="_blank" rel="noopener">{t.mapLink}</a>}
+                    {s.site && <a class="fmd-map" href={s.site} target="_blank" rel="noopener">{new URL(s.site).hostname}</a>}
                   </div>
                 </div>
               ))}
@@ -1093,7 +1099,7 @@ const fmt = (n: number) => (n < 0.1 ? '<0.1' : n.toFixed(1));
     transform: translateY(-50%);
   }
 
-  /* map links and the two shops */
+  /* map links and the shops */
   .fmd-map { font-size: var(--text-sm); font-weight: 700; }
   .fmd-map::after { content: ' ↗'; }
   .fmd-shops {
