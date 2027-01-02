@@ -512,7 +512,7 @@ const LAUNCHES = [
    mission:"WSF-M2 & BLAZE-2 (USSF-178)", orbit:"Polar Orbit", status:"To Be Determined",
    brief:"Second Weather System Follow-on (WSF) satellite."},
   {site:"sdsc", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"Launch Vehicle Mark-3 (GSLV Mk III)", who:"Indian Space Research Organization",
-   mission:"Gaganyaan-1", orbit:"Low Earth Orbit", status:"To Be Determined",
+   mission:"Gaganyaan G1", orbit:"Low Earth Orbit", status:"To Be Determined",
    brief:"First uncrewed orbital test flight of the Gaganyaan capsule."},
   {site:"ccsfs", net:"2027-03-31T00:00:00Z", p:"quarter", veh:"New Glenn", who:"Blue Origin",
    mission:"BlueBird 17-19 (Block 2 #12-14)", orbit:"Low Earth Orbit", status:"To Be Determined",
@@ -1022,7 +1022,7 @@ async function tryLive(){
 function stamp(){
   $('#feed').innerHTML = dataMode==='live'
     ? '<b>Live feed</b> · Launch Library'
-    : '<b>Snapshot</b> · 1 Jan 2027';
+    : '<b>Snapshot</b> · 2 Jan 2027';
 }
 
 /* Manual refresh. The snapshot is rebuilt daily by CI, but launch times move
